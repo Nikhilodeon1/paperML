@@ -22,15 +22,15 @@ Exchanging the two rates therefore leaves $R_a$, the trajectory of $(G,I,X)$ and
 \end{proposition}
 
 This is the flip-flop ambiguity of oral pharmacokinetics \citep{boxenbaum1998flipflop,yanez2011flipflop} in the gut cascade.
-It does not make the information matrix singular at a point with $\ke\ne\ka$; it makes the likelihood a function of the unordered pair, so a profile over $\ke$ has two equal minima unless the swapped point lies outside the box.
-The boxes are asymmetric, so the swap partner of an upper-pinned estimate often lies outside, and the symmetry cannot by itself explain flat profiles.
+At a point with $\ke\ne\ka$ the information matrix stays nonsingular, and the likelihood becomes a function of the unordered pair, so a profile over $\ke$ has two equal minima unless the swapped point lies outside the box.
+The boxes are asymmetric, so the swap partner of an upper-pinned estimate often lies outside, and the symmetry alone is too weak to explain flat profiles.
 
 \begin{proposition}[Breaking by residual intestinal content]
 \label{prop:breaking}
-If $Q_0>0$, the two orderings differ by $Q_0\bigl(\ka e^{-\ka t}-\ke e^{-\ke t}\bigr)$ in $R_a(t)$, which integrates to zero: residual content changes the timing of appearance, linearly in $Q_0$, and not the total mass.
+If $Q_0>0$, the two orderings differ by $Q_0\bigl(\ka e^{-\ka t}-\ke e^{-\ke t}\bigr)$ in $R_a(t)$, which integrates to zero: residual content changes the timing of appearance, linearly in $Q_0$, while the total mass stays fixed.
 \end{proposition}
 
 Numerically, the largest glucose change under exchange grows from $\resGutSweepMaxHalf$\,mg\,dL$^{-1}$ at $0.5\%$ residual content to $\resGutSweepMaxFive$ at $5\%$ and $\resGutSweepMaxTen$ at $10\%$ (Figure~\ref{fig:gutsweep} in Appendix~\ref{app:results}), against $\resGutSweepMaxZero$ for an empty gut.
 
 These statements describe any linear two-compartment cascade, and they make three predictions that the data can contradict: the centroid should bound $\tau_1$, a gut model without the symmetry should be recoverable, and a known residue should make the rates identifiable.
-Section~\ref{sec:results} finds that none of the three holds in full, which points to the information in the data, and not to the symmetry, as the main limit.
+Section~\ref{sec:results} finds each of the three only partly true, which points to the information in the data as the main limit and to the symmetry as a secondary one.

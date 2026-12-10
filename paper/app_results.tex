@@ -97,7 +97,7 @@ than the exchange symmetry.
 
 \paragraph{Estimates on bounds.}
 With converged profiles at the primary box, the estimates of $\ke$ and $\ka$ lie within $1\%$ of the box width of a bound
-in \resPinnedFracKeOne\% and \resPinnedFracKaOne\% of the \resRealIaucN{} CGMacros subjects, and those of $\SI$ in
+in \resPinnedFracKeOne\% of the \resRealIaucN{} CGMacros subjects for $\ke$ and \resPinnedFracKaOne\% for $\ka$, and those of $\SI$ in
 \resPinnedFracSIOne\%. Doubling the box lowers the fractions for $\ke$ and $\ka$ to \resPinnedFracKeTwo\% and
 \resPinnedFracKaTwo\%, and four times the box to \resPinnedFracKeFour\% and \resPinnedFracKaFour\%; they never reach zero
 (Table~\ref{tab:cohortresults}). Figure~\ref{fig:gutsweep}b shows the same pattern for the first-stage estimates, including
@@ -119,9 +119,9 @@ deliver the observed area at any admissible timing, so the fit pushes the rates 
 The Shanghai cohort (\resRepShanghaiOneN{} subjects, $15$-minute sensor, dietary records) and the cohort with
 standardized meals (\resRepHallOneN{} subjects) show the same picture (Table~\ref{tab:cohortresults}). No interval for $\ke$ or $\ka$ is bounded in either cohort at the primary or the double box.
 The weakest Fisher direction has $|\cos|\ge0.8$ with the exchange direction in \resRepShanghaiOneCosine\% of Shanghai subjects and \resRepHallOneCosine\% of standardized-meal subjects. Most estimates in these cohorts sit on a bound at the
-primary box, so only \resRepShanghaiOneInteriorKe{} and \resRepShanghaiOneInteriorKa{} Shanghai subjects and
-\resRepHallOneInteriorKe{} and \resRepHallOneInteriorKa{} subjects of the other cohort are interior for $\ke$ and
-$\ka$. The replication rests on the Fisher alignment and the flat profiles, not on the interior fractions.
+primary box: \resRepShanghaiOneInteriorKe{} Shanghai subjects are interior for $\ke$ and \resRepShanghaiOneInteriorKa{} for $\ka$,
+and \resRepHallOneInteriorKe{} standardized-meal subjects for $\ke$ and \resRepHallOneInteriorKa{} for $\ka$. The replication
+therefore rests on the Fisher alignment and the flat profiles rather than on interior fractions.
 
 \input{generated/cohort_results}
 
@@ -156,8 +156,8 @@ as a function of residual intestinal content, as a percentage of the meal (shade
 Table~\ref{tab:prediction} gives the held-out iAUC error of every cell and Figure~\ref{fig:prediction} the paired
 differences. With $\SI$ only, gradient fitting and grid search differ by \resDiffGradOneVsGridOne{}
 (\resDiffGradOneVsGridOneLow{} to \resDiffGradOneVsGridOneHigh). The training loss of the gradient fit is within one
-percent of the grid minimum in \resGapWithinTolerance\% of folds, and a budget of $500$ steps changes no
-verdict (difference \resStepsGradThreeFiveHundredVsGridThree{}, interval
+percent of the grid minimum in \resGapWithinTolerance\% of folds, and a budget of $500$ steps leaves every
+equivalence conclusion unchanged (difference \resStepsGradThreeFiveHundredVsGridThree{}, interval
 \resStepsGradThreeFiveHundredVsGridThreeLow{} to \resStepsGradThreeFiveHundredVsGridThreeHigh). The trace objective is
 \resDiffGradThreeTraceVsGradThree{} (\resDiffGradThreeTraceVsGradThreeLow{} to \resDiffGradThreeTraceVsGradThreeHigh)
 worse than the iAUC objective on iAUC error. It improves what it targets: the held-out trace error falls from
@@ -219,7 +219,7 @@ The sensitivity of the iAUC to $\ke$ and $\ka$, relative to its sensitivity to $
 $\resWinNinetyLinKe$ and $\resWinNinetyLinKa$ for $\ke$ and $\ka$ in the linearized model. At the three-hour window
 used here the ratios are $\resWinOneEightyLinKe$ and $\resWinOneEightyLinKa$, and at six hours
 $\resWinThreeSixtyLinKe$ and $\resWinThreeSixtyLinKa$. The nonlinear engine agrees at three
-hours ($\resWinOneEightyNlKe$, $\resWinOneEightyNlKa$) but shows slight non-monotonicity at $6$\,h due to the softplus baseline floor. A shorter window increases timing sensitivity relative to $\SI$ while reducing $\SI$ sensitivity. Testing this directly in profile likelihood across $T\in\{60, 90, 120, 180\}$\,min on CGMacros (primary box, converged protocol) shows that shortening the window moves gut-rate estimates off the upper bound (\resWinProfSixtyKeInt{} and \resWinProfSixtyKaInt{} interior for $\ke$ and $\ka$ at $60$\,min; \resWinProfNinetyKeInt{} and \resWinProfNinetyKaInt{} at $90$\,min; \resWinProfOneTwentyKeInt{} and \resWinProfOneTwentyKaInt{} at $120$\,min; \resBoxOneKeInt{} and \resBoxOneKaInt{} at $180$\,min), yet no subject has a bounded interval for $\ke$ or $\ka$ at any window, while bounded $\SI$ intervals drop from \resProfileIaucSIInteriorBoundedOne{} of \resProfileIaucSIInteriorNOne{} at $180$\,min to \resWinProfOneTwentySIBd{} of \resWinProfOneTwentySIInt{} ($120$\,min), \resWinProfNinetySIBd{} of \resWinProfNinetySIInt{} ($90$\,min), and \resWinProfSixtySIBd{} of \resWinProfSixtySIInt{} ($60$\,min).
+hours ($\resWinOneEightyNlKe$, $\resWinOneEightyNlKa$) but shows slight non-monotonicity at $6$\,h due to the softplus baseline floor. A shorter window increases timing sensitivity relative to $\SI$ while reducing $\SI$ sensitivity. Testing this directly in profile likelihood across $T\in\{60, 90, 120, 180\}$\,min on CGMacros (primary box, converged protocol) shows that shortening the window moves gut-rate estimates off the upper bound (\resWinProfSixtyKeInt{} and \resWinProfSixtyKaInt{} interior for $\ke$ and $\ka$ at $60$\,min; \resWinProfNinetyKeInt{} and \resWinProfNinetyKaInt{} at $90$\,min; \resWinProfOneTwentyKeInt{} and \resWinProfOneTwentyKaInt{} at $120$\,min; \resBoxOneKeInt{} for $\ke$ and \resBoxOneKaInt{} for $\ka$ at $180$\,min), yet every interval for $\ke$ and $\ka$ stays open at every window, while bounded $\SI$ intervals drop from \resProfileIaucSIInteriorBoundedOne{} of \resProfileIaucSIInteriorNOne{} at $180$\,min to \resWinProfOneTwentySIBd{} of \resWinProfOneTwentySIInt{} ($120$\,min), \resWinProfNinetySIBd{} of \resWinProfNinetySIInt{} ($90$\,min), and \resWinProfSixtySIBd{} of \resWinProfSixtySIInt{} ($60$\,min).
 
 \begin{figure}[tbp]
 \centering
@@ -265,8 +265,8 @@ directly at the true value with the same solver and restarts and, separately, fr
 the two kept). Table~\ref{tab:attruth} gives the result at the estimated noise and at a quarter of it. At the estimated
 noise the two readings put the same number of subjects above the cutoff for $\tau_1$ and differ by one for $p$. At a
 quarter of the noise the profiles are narrow relative to the grid spacing, linear interpolation overstates the excess,
-and the grid places the truth outside the interval in \resAtTruthQuarterTauOverstates{} ($\tau_1$) and
-\resAtTruthQuarterPOverstates{} ($p$) subjects where the direct solve does not. These checks were planned before the
+and the grid places the truth outside the interval in \resAtTruthQuarterTauOverstates{} subjects for $\tau_1$ and
+\resAtTruthQuarterPOverstates{} for $p$ where the direct solve places it inside. These checks were planned before the
 runs (the decision rules in the repository); the earlier-protocol checks that follow are kept because they show why the
 grid and inner solver were changed.
 
@@ -291,19 +291,19 @@ negative log-likelihood units against the profile's reference, and the cutoff is
 
 \paragraph{Re-estimating the noise model.}
 Every profile uses a noise model estimated from the residuals of a pilot fit of the same data and held fixed along the
-profile. Rebuilding it from the residuals at the final polished estimate (random truths, seed $0$) changes the
-coverage of $\tau_1$ from \resVarFixedZeroCover{} to \resVarFinalZeroCover{} of $45$ with exact carbohydrate, from
-\resVarFixedQuarterCover{} to \resVarFinalQuarterCover{} at a CV of $0.25$ and from \resVarFixedThreeQuarterCover{} to
-\resVarFinalThreeQuarterCover{} at $0.75$, and the median log width at $0.75$ from \resVarFixedThreeQuarterWidth{} to
-\resVarFinalThreeQuarterWidth. The pilot and final noise estimates differ little because the fit absorbs most of the
+profile. Rebuilding it from the residuals at the final polished estimate (random truths, seed $0$) gives $\tau_1$
+coverage of \resVarFinalZeroCover, \resVarFinalQuarterCover{} and \resVarFinalThreeQuarterCover{} of $45$ at a CV of $0$,
+$0.25$ and $0.75$; with the pilot noise model the counts are \resVarFixedZeroCover, \resVarFixedQuarterCover{} and
+\resVarFixedThreeQuarterCover. The median log width at $0.75$ is \resVarFinalThreeQuarterWidth{} with the rebuilt model
+(pilot: \resVarFixedThreeQuarterWidth). The pilot and final noise estimates differ little because the fit absorbs most of the
 logging error into the parameters rather than the residuals. A sandwich (robust) variance, computed on the earlier
 $15$-point protocol with fitted truths, inflates the $\tau_1$ standard error by a median factor of
 \resSandThreeQuarterInflation{} at a CV of $0.75$ but raises profile coverage only from \resSandThreeQuarterNaive\% to
-\resSandThreeQuarterProfile\% (Wald intervals with the sandwich variance: \resSandThreeQuarterWald\%), against
-\resSandZeroNaive\% and \resSandZeroProfile\% with exact carbohydrate. Re-estimating the noise does not repair the
-profile coverage, and neither does the sandwich within the profile criterion; symmetric Wald intervals with the sandwich
-variance recover much of it, at the cost of ignoring the box and the asymmetry of the profile. We did not rerun the
-sandwich under the converged protocol, and we read it as a direction for an error-aware likelihood, not as a result.
+\resSandThreeQuarterProfile\% (Wald intervals with the sandwich variance: \resSandThreeQuarterWald\%); with exact
+carbohydrate the naive profile covers in \resSandZeroNaive\% and the sandwich profile in \resSandZeroProfile\%. Neither
+re-estimating the noise nor the sandwich within the profile criterion repairs the coverage; symmetric Wald intervals with
+the sandwich variance recover much of it, at the cost of ignoring the box and the asymmetry of the profile. The sandwich
+ran only under the earlier protocol, so we read it as a direction for an error-aware likelihood.
 
 \paragraph{A graded control for the held-out targets.}
 Table~\ref{tab:dose} sets both gut rates to the truth times a factor $m$ (clipped to the box) on the random-truth

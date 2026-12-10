@@ -260,7 +260,7 @@ def plan_table(verdicts: dict) -> None:
              "\\midrule", "\\multicolumn{2}{l}{\\emph{Held-out prediction}} \\\\"] + prediction + [
              "\\bottomrule", "\\end{tabularx}",
              "\\caption{The ten hypotheses fixed in version control before any analysis was run, with the outcome of each "
-             "rule as computed under the protocol the plan specified. Each row states the claim the plan expected, so ``met'' means the claim held and ``not met'' that it did not. Of the five primary endpoints "
+             "rule as computed under the protocol the plan specified. Each row states the claim the plan expected, so ``met'' means the result reached the threshold the plan set for that claim. Of the five primary endpoints "
              f"($\\dagger$), {NUMBER_WORDS[tally['not met']]} were not met, {NUMBER_WORDS[tally['met']]} was met, and "
              f"{NUMBER_WORDS[tally['inconclusive']]} was inconclusive. The timing of the plan is reported by the authors "
              "and cannot be checked under anonymous review. Every analysis not listed here is exploratory, and the "
