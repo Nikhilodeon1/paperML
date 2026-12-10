@@ -52,6 +52,14 @@ def _iauc_config(replica: dict, **extra) -> dict:
     return {**profile_lik.default_config(), "objective": "iauc", "bounds_scale": 1.0, "replica": replica, **extra}
 
 
+def _median_interval(values, *seed_parts) -> list[float]:
+    """Percentile bootstrap interval of a median over subjects (its own random stream, so no other interval moves)."""
+    values = np.asarray(values, dtype=float)
+    rng = _rng(*seed_parts)
+    draws = np.median(values[rng.integers(0, len(values), size=(N_BOOT, len(values)))], axis=1)
+    return [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))]
+
+
 def parameter_errors(row: dict) -> dict | None:
     """Absolute log errors of the iAUC maximum-likelihood estimate against the replica truth."""
     truth = (row.get("replica_truth") or {}).get("theta_true")
@@ -127,6 +135,7 @@ def prediction_vs_parameters(replica: dict, exact_replica: dict | None = None) -
     out = {"n": n, "replica": replica,
            "median_grad3_mae": float(np.median(mae)), "median_floor": float(np.median(floor_v)),
            "median_ratio_to_floor": float(np.median(ratio)),
+           "median_ratio_to_floor_ci95": _median_interval(ratio, "r1ratio", json.dumps(replica, sort_keys=True)),
            "median_personal_mean_mae": float(np.median([r["personal_mean_mae"] for r in rows
                                                         if r["personal_mean_mae"] is not None])),
            "median_rms_log_error": float(np.median(rms)), "median_timing_rms_log_error": float(np.median(timing)),

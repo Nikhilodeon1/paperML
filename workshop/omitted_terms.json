@@ -1,0 +1,14 @@
+{
+  "1": {
+    "largest_change_mg_dl": 0.06739044189453125,
+    "lowest_glucose_mg_dl": 84.95689392089844
+  },
+  "2": {
+    "largest_change_mg_dl": 7.198966979980469,
+    "lowest_glucose_mg_dl": 60.71211242675781
+  },
+  "4": {
+    "largest_change_mg_dl": 16.186790466308594,
+    "lowest_glucose_mg_dl": 9.387094497680664
+  }
+}

@@ -181,9 +181,11 @@ def _replica_cached(cohort: str, min_meals: int, unit: str, seed: int, cgm: bool
     perturb = json.loads(perturb_key) if perturb_key else None
     if generator == "dalla_man":
         from evaluation import dm_generator
-        if carb_cv > 0 or carb_bias > 0 or residual or perturb:
-            raise ValueError("the Dalla Man generator runs with exact carbohydrate and no other change")
-        parameters = dm_generator.sample_parameters(unit)
+        # Decision rule R23: the logging error of CV `carb_cv` may be added to the logged load (it is applied below,
+        # after the generator has used the true load), and the replica seed selects the parameter draw.
+        if carb_bias > 0 or residual or perturb:
+            raise ValueError("the Dalla Man generator runs with no systematic bias, residue or perturbation")
+        parameters = dm_generator.sample_parameters(unit, draw=int(seed))
         clean, tau1 = dm_generator.simulate(subject, parameters)
         truth = {"tau1_dm": tau1, "tau1_dm_plus_td": tau1 + float(parameters["Td"])}
         # The Dalla Man gut takes the carbohydrate load alone, so the fitted model must not blunt it by fat or fibre.

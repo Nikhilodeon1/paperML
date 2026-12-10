@@ -1,0 +1,267 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\usepackage{booktabs}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+% Numbers of the paper, generated from the stored results (inlined: the kit allows a single source file).
+\newcommand{\figPvpRhoIauc}{0.16}
+\newcommand{\figPvpRhoPeak}{0.49}
+\newcommand{\figPvpRhoTrace}{0.74}
+\newcommand{\resCohortCgmSubjects}{45}
+\newcommand{\resDeltaThreshold}{1.92}
+\newcommand{\resEigMedianOne}{$3.9\times10^{-8}$}
+\newcommand{\resEigMedianThree}{$1.5\times10^{1}$}
+\newcommand{\resEigMedianTwo}{$7.1\times10^{-3}$}
+\newcommand{\resFloorPeakRandomZeroThreeRatio}{1.10}
+\newcommand{\resGainPct}{7}
+\newcommand{\resNegZeroFastRefitIauc}{1.03}
+\newcommand{\resNegZeroFastRefitPeak}{1.12}
+\newcommand{\resNegZeroSlowRefitIauc}{1.02}
+\newcommand{\resNegZeroSlowRefitPeak}{1.34}
+\newcommand{\resOverlapMedianGap}{4.8}
+\newcommand{\resOverlapWithinFour}{37}
+\newcommand{\resPeakGradThree}{47.5}
+\newcommand{\resPeakPersonalMean}{41.0}
+\newcommand{\resPvpRandomZeroRatio}{1.03}
+\newcommand{\resPvpRandomZeroTiming}{0.53}
+\newcommand{\resTraceRmseGradThree}{35.9}
+\newcommand{\resTraceRmsePersonalMean}{32.0}
+\newcommand{\wsBasal}{90}
+\newcommand{\wsBoxRange}{up to four times as wide}
+\newcommand{\wsBoxRows}{$1\times$ & 4 & 0 & 4 & 0 & 23 & 2 \\ $2\times$ & 13 & 0 & 5 & 0 & 34 & 7 \\ $4\times$ & 35 & 0 & 21 & 0 & 40 & 10 \\}
+\newcommand{\wsClearance}{0.16}
+\newcommand{\wsCoverQuarterMax}{37}
+\newcommand{\wsCoverQuarterMin}{32}
+\newcommand{\wsCoverThreeQuarterMax}{13}
+\newcommand{\wsCoverThreeQuarterMin}{6}
+\newcommand{\wsCoverZeroMax}{44}
+\newcommand{\wsCoverZeroMin}{43}
+\newcommand{\wsFitPosPct}{3}
+\newcommand{\wsFitQuarterBdCover}{10}
+\newcommand{\wsFitQuarterBounded}{22}
+\newcommand{\wsFitQuarterCover}{32}
+\newcommand{\wsFitQuarterRho}{0.79}
+\newcommand{\wsFitQuarterShift}{0.06}
+\newcommand{\wsFitThreeQuarterBdCover}{2}
+\newcommand{\wsFitThreeQuarterBounded}{28}
+\newcommand{\wsFitThreeQuarterCover}{6}
+\newcommand{\wsFitThreeQuarterRho}{0.72}
+\newcommand{\wsFitThreeQuarterShift}{0.19}
+\newcommand{\wsFitThreeQuarterWidth}{0.16}
+\newcommand{\wsFitZeroBdCover}{6}
+\newcommand{\wsFitZeroBounded}{6}
+\newcommand{\wsFitZeroCover}{44}
+\newcommand{\wsFitZeroRho}{0.79}
+\newcommand{\wsFitZeroShift}{0.02}
+\newcommand{\wsFitZeroWidth}{0.13}
+\newcommand{\wsHiddenFour}{16}
+\newcommand{\wsHiddenTwo}{7}
+\newcommand{\wsLibreAny}{52}
+\newcommand{\wsLibreMost}{30}
+\newcommand{\wsMeals}{1640}
+\newcommand{\wsMealsBreakfast}{436}
+\newcommand{\wsMealsDinner}{455}
+\newcommand{\wsMealsLunch}{435}
+\newcommand{\wsMealsSnack}{314}
+\newcommand{\wsMedianMultQuarter}{0.97}
+\newcommand{\wsMedianMultThreeQuarter}{0.80}
+\newcommand{\wsN}{45}
+\newcommand{\wsOldIaucGrid}{15}
+\newcommand{\wsPOne}{0.026}
+\newcommand{\wsPThree}{$1.3\times10^{-5}$}
+\newcommand{\wsPTwo}{0.028}
+\newcommand{\wsRandAQuarterBdCover}{25}
+\newcommand{\wsRandAQuarterBounded}{33}
+\newcommand{\wsRandAQuarterCover}{34}
+\newcommand{\wsRandAQuarterRho}{0.90}
+\newcommand{\wsRandAQuarterShift}{0.06}
+\newcommand{\wsRandAThreeQuarterBdCover}{11}
+\newcommand{\wsRandAThreeQuarterBounded}{23}
+\newcommand{\wsRandAThreeQuarterCover}{13}
+\newcommand{\wsRandAThreeQuarterRho}{0.70}
+\newcommand{\wsRandAThreeQuarterShift}{0.21}
+\newcommand{\wsRandAThreeQuarterWidth}{0.27}
+\newcommand{\wsRandAZeroBdCover}{35}
+\newcommand{\wsRandAZeroBounded}{37}
+\newcommand{\wsRandAZeroCover}{43}
+\newcommand{\wsRandAZeroRho}{0.93}
+\newcommand{\wsRandAZeroShift}{0.03}
+\newcommand{\wsRandAZeroWidth}{0.32}
+\newcommand{\wsRandBQuarterBdCover}{28}
+\newcommand{\wsRandBQuarterBounded}{33}
+\newcommand{\wsRandBQuarterCover}{37}
+\newcommand{\wsRandBQuarterRho}{0.93}
+\newcommand{\wsRandBQuarterShift}{0.04}
+\newcommand{\wsRandBThreeQuarterBdCover}{6}
+\newcommand{\wsRandBThreeQuarterBounded}{25}
+\newcommand{\wsRandBThreeQuarterCover}{10}
+\newcommand{\wsRandBThreeQuarterRho}{0.74}
+\newcommand{\wsRandBThreeQuarterShift}{0.24}
+\newcommand{\wsRandBThreeQuarterWidth}{0.23}
+\newcommand{\wsRandBZeroBdCover}{34}
+\newcommand{\wsRandBZeroBounded}{35}
+\newcommand{\wsRandBZeroCover}{43}
+\newcommand{\wsRandBZeroRho}{0.94}
+\newcommand{\wsRandBZeroShift}{0.02}
+\newcommand{\wsRandBZeroWidth}{0.29}
+\newcommand{\wsRandPosPct}{47}
+\newcommand{\wsRateErrCentreA}{0.25}
+\newcommand{\wsRateErrCentreB}{0.27}
+\newcommand{\wsRateErrFitB}{0.46}
+\newcommand{\wsRateErrPopulationA}{0.23}
+\newcommand{\wsRateErrPopulationB}{0.28}
+\newcommand{\wsRateWorseThanCentreA}{44}
+\newcommand{\wsRateWorseThanCentreB}{38}
+\newcommand{\wsRatioOnePeakA}{1.03}
+\newcommand{\wsRatioOnePeakB}{1.01}
+\newcommand{\wsRatioOneTraceA}{1.05}
+\newcommand{\wsRatioOneTraceB}{1.05}
+\newcommand{\wsRatioThreePeakA}{1.10}
+\newcommand{\wsRatioThreePeakB}{1.11}
+\newcommand{\wsRatioThreeTraceA}{1.15}
+\newcommand{\wsRatioThreeTraceB}{1.15}
+\newcommand{\wsRealPBd}{32}
+\newcommand{\wsRealPInt}{34}
+\newcommand{\wsRealTauBd}{24}
+\newcommand{\wsRealTauInt}{29}
+\newcommand{\wsSecretion}{0.16}
+\setcounter{secnumdepth}{1}
+
+\title{A Held-Out Score Does Not Validate a Glucose Twin's Parameters}
+\author{
+    Anonymous Submission
+}
+\affiliations{
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+A good score on held-out meals is a natural reason to trust what a model reports. We test that reason for one claim: that a physiological parameter fitted by a glucose twin measures the person. We fit a Bergman-type simulator to meals recorded with continuous glucose monitors and to simulated replicas with known parameters. When the target is the incremental area under the glucose curve (iAUC), no profile-likelihood interval for gastric emptying or carbohydrate absorption is bounded. Held-out iAUC does not show this: on replicas with a carbohydrate logging error of coefficient of variation (CV) 0.25, fits with both rates pinned to wrong extremes stay within a median factor of \resNegZeroFastRefitIauc{} of the true model's error (random-truth seed 0). From the full trace with exact inputs, 95\% intervals for the summed transit time of the two rates contain the truth in \wsCoverZeroMin{} to \wsCoverZeroMax{} of \wsN{} simulated subjects across three truth sets. At a CV of 0.25, \wsCoverQuarterMin{} to \wsCoverQuarterMax{} do; at 0.75, only \wsCoverThreeQuarterMin{} to \wsCoverThreeQuarterMax. With random truths, the estimates shift while the intervals do not widen, and the number of bounded intervals can rise or fall with where the truths lie. We list evidence to collect before showing a fitted parameter as a measurement.
+\end{abstract}
+
+\section{Introduction}
+
+An application that tells a person their gastric emptying is slow presents a fitted parameter as a measurement of that person. Before such an application is deployed, the number in it has to mean what its name says. A natural piece of evidence is that the model predicts meals it has not seen. That score constrains whatever combination of parameters drives the prediction. It need not constrain each one, because an optimizer returns a value for every parameter whether or not the data determine it.
+
+The system is a mechanistic simulator, not an agent. The deployment decision is whether to show the parameter, and the serious failure is a wrong physiological claim. We measure no human outcome. The case lets us compare each piece of evidence with what it is taken to show, because the true parameters of a simulated replica are known.
+
+Identifiability analysis asks what noise-free or finite, noisy data determine \citep{cobelli1980parameter,wieland2021structural}. The profile likelihood diagnoses this \citep{raue2009structural}, fitted biological models often constrain only parameter combinations \citep{gutenkunst2007universally}, and flip-flop kinetics hides which of two serial rates is slower \citep{boxenbaum1998flipflop}. Models of postprandial response are often evaluated by how well they predict it \citep{zeevi2015personalized}. A closely related study calibrates personal glucose models on oral glucose tolerance tests with continuous glucose monitoring and plasma insulin, and reports better practical identifiability with monitored than with venous glucose \citep{erdos2024leveraging}. Our meals were eaten in free-living conditions; breakfasts and lunches had designed compositions, and dinners were self-selected. We have no meal-time insulin, and we test intervals on simulations with known parameters.
+
+\paragraph{Contributions.} (1) The iAUC does not determine the two gut rates, and held-out iAUC does not reveal it. (2) The full trace can recover a combination of the rates when inputs are exact. With truths drawn at random, error in logged carbohydrate moves the estimate without widening its interval. (3) A count of bounded intervals can rise or fall under the same input error, so it is not evidence that the intervals can be believed. We list checks to run instead.
+
+\section{Setting}\label{sec:setting}
+
+\paragraph{Data.} We use CGMacros \citep{das2025cgmacros,gutierrezosuna2025cgmacros}: \resCohortCgmSubjects{} subjects with at least ten meals. According to the dataset descriptions, breakfasts were protein shakes and lunches were restaurant meals, designed to cover a range of macronutrient contents, and participants chose their own dinners. Of the \wsMeals{} meals, \wsMealsBreakfast{} are labelled breakfast, \wsMealsLunch{} lunch, and \wsMealsDinner{} dinner; the other \wsMealsSnack{} are snacks, which the descriptions do not cover. The released one-minute rows are linear interpolations between sensor readings. For every subject we use the Dexcom G6 Pro, which reads every 5 minutes, and average rows into 5-minute bins from 30 minutes before to 180 minutes after each meal. A bin mixes neighboring readings, which correlates neighboring errors. Where Dexcom rows are missing we use the Libre Pro (every 15 minutes, also interpolated): \wsLibreAny{} meal windows contain such rows, and \wsLibreMost{} consist mostly of them.
+
+\paragraph{Model.} Each meal is simulated alone with a Bergman-type model \citep{bergman1979} and a two-compartment gut:
+\begin{eqnarray}
+\dot Q_1 &=& -k_e Q_1 + m,\quad \dot Q_2 = k_e Q_1 - k_a Q_2,\nonumber\\
+\dot G &=& -(p_1 + X)\,G + p_1 G_b + k_a Q_2 / V_g,\nonumber\\
+\dot I &=& -n\,(I - I_b) + \gamma\,[G - G_b]_+,\nonumber\\
+\dot X &=& -p_2 X + p_3 S_I\,(I - I_b).\nonumber
+\end{eqnarray}
+$Q_1$ and $Q_2$ are stomach and intestinal glucose (mg), $G$ plasma glucose (mg\,dL$^{-1}$), $I$ plasma insulin ($\mu$U\,mL$^{-1}$), $X$ remote insulin action, and time is in minutes. The meal input $m$ is a Gaussian pulse (standard deviation 2 minutes) totaling 900 mg per gram of logged carbohydrate, which, by a heuristic of ours, we divide by $1+0.08F+0.005L$ for $F$ grams of fiber and $L$ of fat. The personal parameters are insulin sensitivity $S_I$, gastric emptying rate $k_e$, and absorption rate $k_a$. The primary box confines $S_I$ to $[0.3,1.6]$, and $k_e$ and $k_a$ to $[0.015,0.04]$ and $[0.012,0.032]$ min$^{-1}$; iAUC profiles also use boxes two and four times as wide, scaled about its center in log space. Fixed for all fits: $p_1=\wsPOne$ and $p_2=\wsPTwo$ min$^{-1}$, $p_3=$ \wsPThree{} min$^{-2}$ per $\mu$U\,mL$^{-1}$, $n=\wsClearance$ min$^{-1}$, $\gamma=\wsSecretion$ $\mu$U\,mL$^{-1}$\,min$^{-1}$ per mg\,dL$^{-1}$, $I_b=10$, $G_b=\wsBasal$, and $V_g=1.6$ dL per kg of body weight. $S_I$ multiplies $p_3$ (1 is the population value). Simulations start 30 minutes before the meal at $G_b$ and $I_b$, with $X=0$ and an empty gut; the positive part is smoothed. Liver and fasting terms in the code, not shown above, change glucose by less than 0.1 mg\,dL$^{-1}$ over a window anywhere we checked in the primary box (corners and center). At corners of the boxes two and four times as wide they change it by up to \wsHiddenTwo{} and \wsHiddenFour{} mg\,dL$^{-1}$; every fit includes them.
+
+\paragraph{Targets and intervals.} Let $y(t)$ be glucose minus its mean over the 30 minutes before the meal. The iAUC is $\int_0^T \max(y,0)\,dt$ with $T=180$ minutes; the trace is $y$ itself, negative values included, at the 5-minute samples. Residuals are Gaussian with a variance per subject and target, fixed after a first fit, and trace residuals are whitened for first-order autocorrelation. For the trace we fit $S_I$, $\tau_1=1/k_e+1/k_a$ (the summed transit time), and $p=1/(k_e k_a)$. The gut reaches glucose only through $k_a Q_2$, which from an empty gut is unchanged when the rates are exchanged, so even a noise-free trace cannot say which rate is which, apart from box limits. Profiles use L-BFGS-B on a 29-point grid, restarted from two other points where the line search fails. A 95\% interval holds values within \resDeltaThreshold{} of the minimum negative log-likelihood \citep{raue2009structural}. It is \emph{bounded} if the likelihood closes it on both sides inside the box, and \emph{covers} if, clipped to the box, it contains the truth. An estimate is \emph{interior} if it lies more than 1\% of the box from both edges.
+
+\paragraph{Replicas and held-out scores.} A replica simulates each subject's meals from known parameters and adds AR(1) sensor noise matched to the subject's residuals. Truths are drawn at random in the box (two seeds) or set to the fitted values. Input error multiplies each logged carbohydrate by unit-mean lognormal noise with a stated CV; data come from the true load. A unit mean is not a unit median: the median multiplier is \wsMedianMultThreeQuarter{} at CV 0.75 and \wsMedianMultQuarter{} at 0.25, so our test mixes scatter with typical under-logging, and we did not separate them. Held-out scores use five repeats of five-fold cross-validation within subject. Prediction replicas use random truths and CV 0.25, and we divide each fit's error by the true model's error. That reference is not a lower bound, because a fit can absorb input error through $S_I$.
+
+\section{The Area Does Not Determine the Gut Rates}
+
+An area keeps little of how a meal arrives: over long windows it depends on the delivered mass and not the rates. We form the Fisher information $F=J^\top J$, with $J$ the derivatives of noise-weighted residuals with respect to $\log S_I$, $\log k_e$, and $\log k_a$ at the first-stage maximum-likelihood estimate. Under the iAUC the median eigenvalues of $F$ are \resEigMedianOne{}, \resEigMedianTwo{}, and \resEigMedianThree{}, so one direction is nearly flat. On real data, no profile interval for $k_e$ or $k_a$ is bounded in boxes \wsBoxRange{} (Table~\ref{tab:box}). In the primary box most rate estimates lie on a wall, where no interval can close, so the wider boxes are more informative. Whether $S_I$ has a closed interval depends on a search range that a user never sees. We did not profile $\tau_1$ under the iAUC in the final protocol, so iAUC and trace results are stated for different quantities; in earlier profiles on a \wsOldIaucGrid{}-point grid, $\tau_1$ was bounded on real data for none of the \wsN{} subjects.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{$k_e$} & \multicolumn{2}{c}{$k_a$} & \multicolumn{2}{c}{$S_I$} \\
+box & int. & bd. & int. & bd. & int. & bd. \\
+\midrule
+\wsBoxRows
+\bottomrule
+\end{tabular}
+\caption{Subjects (of \wsN{}) with an interior estimate (int.) and a bounded 95\% interval (bd.) under the iAUC, by box width.}
+\label{tab:box}
+\end{table}
+
+\section{What the Held-Out Score Misses}
+
+On real data the twin is a modest predictor: its held-out iAUC error is \resGainPct\% below that of the subject's own mean, and it is worse than that mean on peak time (\resPeakGradThree{} versus \resPeakPersonalMean{} minutes) and on the trace (\resTraceRmseGradThree{} versus \resTraceRmsePersonalMean{} mg\,dL$^{-1}$).
+
+\paragraph{The trained target.} With random truths, the three-parameter fit has a median held-out iAUC error \resPvpRandomZeroRatio{} times the true model's, although its median root mean square (RMS) log error in the rates is \resPvpRandomZeroTiming{} (seed 0). A guess using no data does better on the rates: the box center has a median error of \wsRateErrCentreA{} (seed 1: \wsRateErrCentreB, against \wsRateErrFitB{} for the fit), and the fit's error is larger in \wsRateWorseThanCentreA{} of \wsN{} subjects (seed 1: \wsRateWorseThanCentreB). We also pinned $(k_e,k_a)$ to the slowest and fastest corners of the box and refitted only $S_I$ on each training fold. On seed 0, the median ratios are \resNegZeroSlowRefitIauc{} (slow) and \resNegZeroFastRefitIauc{} (fast): a twin with a wrong gut in either direction scores as well on this target.
+
+\paragraph{Unused targets.} A target the fit did not use sees part of the error. For peak time on seed 0, median ratios are \resFloorPeakRandomZeroThreeRatio{} for the fit and \resNegZeroSlowRefitPeak{} and \resNegZeroFastRefitPeak{} for the slow and fast corners; on the trace, the corners do not separate from the fit in the median. Passing such a target does not show that the rates were estimated. Fitting $S_I$ alone, with population rates for everyone, gives \wsRatioOnePeakA{} on peak time and \wsRatioOneTraceA{} on the trace (seed 1: \wsRatioOnePeakB{} and \wsRatioOneTraceB), below the three-parameter fit's \wsRatioThreePeakA{} and \wsRatioThreeTraceA{} (seed 1: \wsRatioThreePeakB{} and \wsRatioThreeTraceB). Population rates are also closer to the truths in the median (error \wsRateErrPopulationA, seed 1: \wsRateErrPopulationB), but none was estimated from the person. Across subjects, the fit's iAUC ratio is weakly related to its rate error (Spearman $\rho$ \figPvpRhoIauc, seeds pooled), whereas its peak-time (\figPvpRhoPeak) and trace (\figPvpRhoTrace) ratios rise with it (Figure~\ref{fig:prediction}). On real data the true model's error is unknown, so none of these ratios can be computed.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig_prediction}
+\caption{Held-out error over the true model's error against rate error, on random-truth replicas with carbohydrate CV 0.25 (two seeds); all fits use the iAUC. Filled marks: fit of $S_I$, $k_e$, $k_a$; hollow: $S_I$ alone with population rates. Both are placed at the three-parameter fit's rate error for that subject; the hollow fits' own rate error is not plotted. $\rho_s$: Spearman correlation for the three-parameter fit. Dashed: true model.}
+\label{fig:prediction}
+\end{figure*}
+
+\section{What an Interval Count Misses}
+
+On real CGMacros traces, the $\tau_1$ interval is bounded in \wsRealTauBd{} of \wsRealTauInt{} interior subjects and the $p$ interval in \wsRealPBd{} of \wsRealPInt. These counts rest on interpolated, bin-averaged samples, which the AR(1) whitening was not designed for. Replicas add AR(1) noise directly on the 5-minute grid, so their coverage does not test this.
+
+\paragraph{Coverage.} With exact carbohydrate, the $\tau_1$ interval covers the truth in \wsRandAZeroCover{} of \wsN{} subjects on random-truth seed 0 (seed 1: \wsRandBZeroCover), a best case because the fitted model generated the data. Coverage falls as logging error grows on all three truth sets (Table~\ref{tab:sweep}): \wsCoverQuarterMin{} to \wsCoverQuarterMax{} of \wsN{} cover at CV 0.25 and \wsCoverThreeQuarterMin{} to \wsCoverThreeQuarterMax{} of \wsN{} at 0.75. On seed 0 the median signed log error of $\tau_1$ grows from \wsRandAZeroShift{} to \wsRandAThreeQuarterShift, toward slower absorption; we have not established why. With random truths the median interval does not widen: from exact inputs to CV 0.75 its log width goes from \wsRandAZeroWidth{} to \wsRandAThreeQuarterWidth{} (seed 1: \wsRandBZeroWidth{} to \wsRandBThreeQuarterWidth). With fitted truths it widens slightly, from \wsFitZeroWidth{} to \wsFitThreeQuarterWidth, while coverage still falls. The likelihood treats the logged load as exact, so its interval has no term for doubt about the input.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llccccc}
+\toprule
+truths & CV & cov. & bd. & bd. cov. & shift & rank $\rho$ \\
+\midrule
+random 0 & 0 & \wsRandAZeroCover & \wsRandAZeroBounded & \wsRandAZeroBdCover & \wsRandAZeroShift & \wsRandAZeroRho \\
+ & 0.25 & \wsRandAQuarterCover & \wsRandAQuarterBounded & \wsRandAQuarterBdCover & \wsRandAQuarterShift & \wsRandAQuarterRho \\
+ & 0.75 & \wsRandAThreeQuarterCover & \wsRandAThreeQuarterBounded & \wsRandAThreeQuarterBdCover & \wsRandAThreeQuarterShift & \wsRandAThreeQuarterRho \\
+random 1 & 0 & \wsRandBZeroCover & \wsRandBZeroBounded & \wsRandBZeroBdCover & \wsRandBZeroShift & \wsRandBZeroRho \\
+ & 0.25 & \wsRandBQuarterCover & \wsRandBQuarterBounded & \wsRandBQuarterBdCover & \wsRandBQuarterShift & \wsRandBQuarterRho \\
+ & 0.75 & \wsRandBThreeQuarterCover & \wsRandBThreeQuarterBounded & \wsRandBThreeQuarterBdCover & \wsRandBThreeQuarterShift & \wsRandBThreeQuarterRho \\
+fitted & 0 & \wsFitZeroCover & \wsFitZeroBounded & \wsFitZeroBdCover & \wsFitZeroShift & \wsFitZeroRho \\
+ & 0.25 & \wsFitQuarterCover & \wsFitQuarterBounded & \wsFitQuarterBdCover & \wsFitQuarterShift & \wsFitQuarterRho \\
+ & 0.75 & \wsFitThreeQuarterCover & \wsFitThreeQuarterBounded & \wsFitThreeQuarterBdCover & \wsFitThreeQuarterShift & \wsFitThreeQuarterRho \\
+\bottomrule
+\end{tabular}
+\caption{$\tau_1$ on replicas of \wsN{} subjects: intervals covering the truth (cov.), bounded intervals (bd.), bounded intervals that cover (bd.\ cov.), median signed log error (shift), and rank correlation of estimates with truths.}
+\label{tab:sweep}
+\end{table}
+
+\paragraph{Bounded counts mislead.} An open interval counts as covering if its clipped range holds the truth. Among bounded intervals alone, coverage on seed 0 falls from \wsRandAZeroBdCover{} of \wsRandAZeroBounded{} with exact inputs to \wsRandAThreeQuarterBdCover{} of \wsRandAThreeQuarterBounded{} at CV 0.75, and with fitted truths from \wsFitZeroBdCover{} of \wsFitZeroBounded{} to \wsFitThreeQuarterBdCover{} of \wsFitThreeQuarterBounded. With random truths the bounded count falls as error grows. At fitted truths, the bounded count rose from \wsFitZeroBounded{} to \wsFitQuarterBounded{} while coverage fell from \wsFitZeroCover{} to \wsFitQuarterCover{} of \wsN. Fitted truths sit near the lower edge of the box (median \wsFitPosPct\% of its width above it; random truths, \wsRandPosPct\%), where many intervals are open below when inputs are exact. A shift toward larger $\tau_1$ moves those estimates off the edge and closes the intervals. A developer who saw more bounded intervals could read worse inputs as better data. Subject ordering holds up better than coverage in these simulations: seed-0 rank correlation goes from \wsRandAZeroRho{} to \wsRandAThreeQuarterRho. Real data cannot test this.
+
+\section{Evidence Needed Before Showing a Parameter}
+
+Our results suggest four checks for a developer who intends to show a fitted physiological parameter. Each needs only the simulator and the meal records.
+\begin{enumerate}
+\item Report which quantity is shown, what was held fixed to estimate it, and its profile interval with the box that defines it.
+\item Score a held-out target that the fit did not use. It may expose some error, but passing it does not validate a parameter.
+\item Simulate replicas with the expected input error and with truths spread through the box as well as at the fitted values, and report coverage and interval width, not only the number of bounded intervals.
+\item Where only an ordering of people survives those replicas, present an ordering, if anything, and not a physiological value.
+\end{enumerate}
+More generally, accuracy in predicting the next observation is not by itself evidence for a latent quantity shown to a user.
+
+\section{Limitations}
+
+All results are for one small cohort and one Bergman-type simulator with fixed constants, a fixed basal glucose, and no sensor lag; we did not test another gut model. The logging error is independent unit-mean lognormal noise whose CV is assumed, not measured in this cohort. We apply one input-error CV to all meals, although error likely differs by meal type, and a CV also lowers the typical logged load. We did not test a method that models input error. We did not refit on the sensors' own readings. Replicas reuse the \wsN{} meal schedules, use at most two seeds per truth set, and start each meal from an empty gut, although the median gap between logged meals is \resOverlapMedianGap{} hours and \resOverlapWithinFour\% of gaps are under four hours. We measured no human outcome and do not show that showing an unreliable parameter harms anyone. We did not test whether these findings carry over to AI agents.
+
+\section*{Ethical Statement}
+
+All data are public and de-identified, and we collected none. The simulator is a research model that has not been validated for clinical use, and nothing here should inform a medical decision.
+
+\paragraph{Use of generative AI.} We used a large-language-model coding assistant (Claude Code, Anthropic) to write and run analysis code, to generate the scripts that insert stored results into the text and figures, and to draft and edit the manuscript. The authors directed the research and take full responsibility for the content, including its claims and references.
+
+\bibliography{refs}
+
+\end{document}

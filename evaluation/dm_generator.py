@@ -18,9 +18,10 @@ SENSOR_MIN = 210.0                 # the replica window
 MOMENT_MIN = 450.0                 # long enough for the appearance moment
 
 
-def sample_parameters(subject_id: str) -> dict:
+def sample_parameters(subject_id: str, draw: int = 0) -> dict:
+    """The subject's Dalla Man parameters; `draw` > 0 gives an independent draw from the same distribution."""
     from evaluation.a27_misspecified_dalla_man import _sample_dm_params
-    return _sample_dm_params(subject_id)
+    return _sample_dm_params(subject_id, draw)
 
 
 def simulate(subject: Subject, parameters: dict) -> tuple[np.ndarray, float]:

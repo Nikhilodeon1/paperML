@@ -3,7 +3,8 @@ import importlib
 import json
 
 from evaluation import profile_lik, stage2_queue
-from evaluation.manifest import other_sweeps, phase21_sweeps, profile_sweeps, stage2_sweeps, stage3_sweeps
+from evaluation.manifest import (other_sweeps, phase21_sweeps, profile_sweeps, stage2_sweeps, stage3_sweeps,
+                                 stage4_sweeps)
 
 
 def test_every_sweep_uses_the_one_converged_protocol():
@@ -19,7 +20,7 @@ def test_every_sweep_uses_the_one_converged_protocol():
 def test_pods_partition_the_sweeps():
     queued = [name for names in stage2_queue.PODS.values() for name in names]
     assert sorted(queued) == sorted(stage2_queue.all_sweeps())
-    parts = (phase21_sweeps(), stage2_sweeps(), stage3_sweeps(), other_sweeps())
+    parts = (phase21_sweeps(), stage2_sweeps(), stage3_sweeps(), stage4_sweeps(), other_sweeps())
     assert len(stage2_queue.all_sweeps()) == sum(map(len, parts)), "a name is used twice"
 
 
@@ -66,6 +67,6 @@ def test_sweeps_are_distinct_to_the_result_matcher():
         payload = {**{k: config.get(k) for k in ("objective", "bounds_scale", "cohort", "parameterization", "replica",
                                                  "carb_scale", *profile_lik.VARIANT_KEYS)},
                    "inner_solver": "lbfgsb", "lbfgsb_restarts": 2, "grid_points": 29,
-                   "polish": {"start_values": [0] * 6}, "inner_steps": config["steps"]}
+                   "noise_source": config.get("noise_source", "pilot"), "polish": {"start_values": [0] * 6}, "inner_steps": config["steps"]}
         matched = [other for other, c in sweeps.items() if profile_lik._matches(payload, c)]
         assert matched == [name], (name, matched)

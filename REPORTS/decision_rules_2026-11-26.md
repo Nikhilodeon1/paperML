@@ -157,3 +157,79 @@ correlation at CV 0.75 is at least 0.6 on both random-truth seeds.
   inside the fitted model. It is run on the noise-free and noisy Dalla Man replicas only. `p2` is not freed.
   *Window sweep:* iAUC at 60, 90 and 120 minutes, primary box; 180 minutes is the main run. If any `k_e` or `k_a`
   interval is bounded at a shorter window, the statement "at windows from 60 to 180 minutes" is replaced by the counts.
+
+## Change record
+
+- **28 November 2026, after the runs; no rule or threshold changed.** The rules script stopped at R11 because the
+  noise-free Dalla Man sweeps have profiles classed bounded although no grid point lies below the threshold: without
+  noise those profiles are narrower than the grid spacing (`dm_clean`: 1 profile; `dm_clean_lag`: 10). The stored
+  endpoints of such a profile are inverted and are not an interval. R11 and R16 read only the point estimates of the
+  noise-free sweeps (the pseudo-true value), so the script now skips the interval check for those two loads. It still
+  applies to every sweep whose intervals are read. No interval, coverage, or bounded count of a noise-free sweep may be
+  reported.
+
+## Stage 4: checks asked for by the second mock review
+
+Recorded 9 December 2026, before any of these sweeps was run or opened. They answer the review in
+`REPORTS/mock_review_tmlr_2026-12-09.md`. All sweeps are the converged protocol; names are in `evaluation.manifest`
+(`stage4_sweeps`). Sweeps run on the authors' machine, not on the pods; results are gitignored as before.
+
+- **R20. Does the converged protocol agree with direct solves at the truth?** Sweeps `fit0.0_s0` (estimated noise, exact
+  carbohydrate) and `fit0.0_s0_noise0.25` (a quarter of the noise). For each subject and each of `tau1` and `p`, the excess
+  of the profile at the true value is read off the stored grid and also computed directly (L-BFGS-B, other coordinates
+  free, started at the estimate and at the truth). The converged protocol "agrees" at a noise level if the grid reading
+  exceeds the cutoff 1.92 in no more subjects than the direct solve plus two (of 45), for both coordinates. If it
+  agrees at the estimated noise and not at a quarter of it, the paper states that coverage counts hold at the estimated
+  noise only and gives both counts. If it does not agree at the estimated noise, the corrected (direct-solve) counts are
+  reported next to every coverage count of Section 5.4 and the abstract's wording is changed to match them.
+- **R21. Variances re-estimated per fit.** Sweeps `rand0.0_s0_final`, `rand0.25_s0_final` and `rand0.75_s0_final`
+  (`noise_source = final`: the noise model is rebuilt from the residuals of the fit being profiled). If `tau1` coverage
+  at CV 0.75 is at least 36 of 45 (80%), the paper says that the undercoverage under logging error comes from fixing the
+  variances, and the abstract is changed to say so. Otherwise the paper says that re-estimating the variances does not
+  restore coverage. Independently, "the intervals do not widen" is kept only if the median log width at CV 0.75 is below
+  1.2 times the width at CV 0 under re-estimation; otherwise the sentence says they widen when the variances are
+  re-estimated and not when fixed. The earlier-protocol sandwich-variance check (A24) is reported as such, whatever it shows.
+- **R22. Two more random-truth seeds.** Sweeps `rand{0.0,0.25,0.75}_s{2,3}`. Every statement of R19 is re-evaluated over
+  four seeds. "Close to nominal with exact inputs" stays only if `tau1` covers in at least 41 of 45 on every seed; else
+  the counts per seed are given and the phrase is dropped. "Coverage falls with logging error" stays only if coverage at
+  CV 0.75 is below the exact-input coverage on every seed. "Bounded counts fall from CV 0 to 0.75 on random truths"
+  stays only if it holds on every seed. Otherwise each is replaced by the range over seeds.
+- **R23. Dalla Man generator.** Sweeps `dm_clean_s1` and `dm_cgm_s1` (a second draw of generator parameters, stream seed 1)
+  and `dm_cgm_cv0.25` (seed 0 with logged carbohydrate error of CV 0.25). The 33-minute median shift is restated as a
+  range over the two draws; it is kept as "tens of minutes" only if the median absolute difference between the
+  pseudo-true Bergman `tau1` and the generator's `tau1` exceeds 15 minutes on both draws. Coverage of the pseudo-true
+  value with and without logging error is reported, and no claim is made about their order unless the counts differ by
+  more than five of 45.
+- **R24. A positive control for the held-out iAUC (new analysis A27).** On the random-truth replicas of seeds 0 and 1, both
+  rates are set to the true value times a factor m in {1.25, 1.5, 2, 3} (clipped to the box), `S_I` is refitted on the
+  training folds as for the corners, and the held-out iAUC, peak time and trace errors are divided by the reference error
+  as in Table 3, with bootstrap intervals over subjects. "Held-out area error does not reveal wrong rates" stays as
+  written if the median iAUC ratio at m = 2 is at most 1.10 on both seeds. If it is above 1.10 at some m at or below 2,
+  the statement names the smallest such m on each seed as the size of rate error the held-out area detects. Intervals for
+  every ratio of Table 3 are added whatever they show.
+- **R25. The S_I bias on the exact-model replica.** The signed log error of `S_I` on `rand0.0_s0` and `rand0.0_s1` is
+  tabulated by tercile of the true `S_I`, by whether the `tau1` estimate is on the wall of the box, and by tercile of the
+  subject's number of meals. Reporting only: the sentence "cause not established" is replaced by a named cause only if one
+  of these splits moves the median bias by at least 0.1 in log units between its extreme groups.
+- **R26. The ordering claim.** The abstract and conclusion state which truth set the correlation 0.9 belongs to, and add the
+  fitted-truth value, whatever else is found.
+
+- **9 December 2026, R25 extended after one look at stored numbers; no threshold changed.** After R25 was written, the
+  median signed log error of `S_I` on the exact-input iAUC replicas was read from the stored sweeps at three sensor-noise
+  scales (`iauc_rep_exact`, `iauc_rep_noise0.5`, `iauc_rep_noise0.25`): -0.20, -0.01 and +0.05. That is a split by sensor
+  noise, which R25 did not list, and it moves the bias by more than 0.1, so the rule's own criterion names sensor noise
+  as the cause. To test the mechanism (the iAUC keeps only the positive part of the excursion, so noise inflates it),
+  `evaluation/iauc_rectification.py` (A29) measures the ratio of the observed iAUC to the noise-free iAUC at the same
+  three scales. The tercile and meal-count splits on the trace replicas were also read (bias -0.07 to -0.16 within
+  groups, no split above 0.1 that held on both seeds) and are not reported as a cause. The paper says which of these was
+  planned and which was added.
+- **9 December 2026, A27 inputs.** A27 (`evaluation/converged_at_truth.py`) takes the sweeps `fit0.0_s0` and
+  `fit0.0_s0_noise0.25`. It was smoke-tested on one subject of `fit0.0_s0` (excess at the true value 0.12 on the grid and
+  0.06 directly for `p`) before the full run; that subject is included in the full run.
+- **9 December 2026, R23 code fix before any valid R23 result.** The first `dm_clean_s1` and `dm_cgm_s1` runs drew the
+  same Dalla Man parameters as seed 0, because the generator seeded its draw by subject alone; their pseudo-true values
+  equal those of `dm_clean`, so they were a second noise draw, not a second parameter draw. `dm_cgm_cv0.25` failed
+  because the generator refused any logging error. `dm_generator.sample_parameters` now takes a draw number (draw 0 is
+  the unchanged stream of every earlier run; the replica seed selects it), and the Dalla Man replica now accepts a
+  logging error, applied to the logged load after the generator has used the true load. The three result directories
+  were moved out of `results/` and the three sweeps are rerun. R23 itself is unchanged.

@@ -1,10 +1,10 @@
-"""Numbers and statement checks of the workshop paper.
+"""Numbers, the sweep figure, and the statement checks of the workshop papers.
 
 Final mode reads only complete sweeps of the converged protocol (the same registry as the journal paper) and stops if a
 sweep is incomplete or if a sentence the paper prints is no longer true of the numbers. Draft mode reads the earlier
 stored runs, so the text can be written and laid out before the reruns exist. A draft is never to be submitted.
 
-Run:  python workshop_b2e/ws_numbers.py [--draft]      # writes ws_numbers.json
+Run:  python workshop/ws_numbers.py [--draft]      # writes ws_numbers.json and figures/fig_trace.pdf
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
+import review_numbers  # noqa: E402
 from evaluation import manifest, profile_lik, rules  # noqa: E402
 from evaluation.recalibration import _rows  # noqa: E402
 
@@ -95,11 +96,13 @@ def numbers(draft: bool) -> tuple[dict, dict, dict]:
             }
             narrow = [r for r in rows if rules.is_bounded(r, "log_tau1")
                       and math.log(np.divide(*rules.clipped_interval(r, "log_tau1")[::-1])) <= 0.5]
+            bounded_rows = [r for r in rows if rules.is_bounded(r, "log_tau1")]
+            block["bdCover"] = sum(rules.covers(r, "log_tau1") for r in bounded_rows)
             block["narrow"], block["narrowCover"] = len(narrow), sum(rules.covers(r, "log_tau1") for r in narrow)
             blocks[label, cv] = block
             prefix = f"ws{label}{word}"
             for field, fmt in (("cover", "d"), ("coverP", "d"), ("bounded", "d"), ("narrow", "d"),
-                               ("narrowCover", "d"), ("shift", ".2f"), ("width", ".2f"), ("rho", ".2f")):
+                               ("narrowCover", "d"), ("bdCover", "d"), ("shift", ".2f"), ("width", ".2f"), ("rho", ".2f")):
                 macros[prefix + field[0].upper() + field[1:]] = format(block[field], fmt)
     macros["wsFitPosPct"] = format(100 * blocks["Fit", 0.0]["position"], ".0f")
     macros["wsRandPosPct"] = format(100 * blocks["RandA", 0.0]["position"], ".0f")
@@ -128,16 +131,44 @@ def statements(raw: dict, blocks: dict) -> dict[str, bool]:
     }
 
 
+def figure(blocks: dict) -> None:
+    from evaluation.figs_workshop import BLACK, BLUE, GREY, ORANGE, _plt, _save
+    plt = _plt()
+    fig, axes = plt.subplots(2, 1, figsize=(3.0, 3.3), sharex=True)
+    series = (("RandA", "random truths, seed 0", BLUE, "o", "-", True),
+              ("RandB", "random truths, seed 1", BLACK, "s", "--", False),
+              ("Fit", "fitted truths", ORANGE, "^", ":", True))
+    for ax, field, label in zip(axes, ("cover", "bounded"), ("covers truth (%)", "bounded (%)")):
+        for truth, name, color, marker, line, filled in series:
+            x = sorted(CV)
+            y = [100 * blocks[truth, cv][field] / SUBJECTS for cv in x]
+            ax.plot(x, y, color=color, marker=marker, ls=line, ms=4.5, mfc=color if filled else "white", label=name)
+        ax.set_ylim(0, 105)
+        ax.set_ylabel(label)
+        ax.set_xticks(sorted(CV))
+    axes[0].axhline(95, color=GREY, lw=0.7, ls="-.")
+    axes[1].set_xlabel("logging error (CV)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=1, bbox_to_anchor=(0.55, -0.15))
+    for ax, letter in zip(axes, "ab"):
+        ax.text(-0.22, 1.02, letter, transform=ax.transAxes, fontsize=10, fontweight="bold")
+    fig.tight_layout()
+    _save(fig, "fig_trace")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draft", action="store_true")
     args = ap.parse_args(argv)
     macros, raw, blocks = numbers(args.draft)
-    failed = [text for text, holds in statements(raw, blocks).items() if not holds]
+    added, checks = review_numbers.extra(blocks)
+    macros.update(added)
+    failed = [text for text, holds in {**statements(raw, blocks), **checks}.items() if not holds]
     for text in failed:
         print(f"STATEMENT NO LONGER HOLDS: {text}")
     if failed and not args.draft:
         raise SystemExit("rewrite the sentences above before building the final paper")
+    figure(blocks)
     OUT.write_text(json.dumps({"draft": args.draft, "boxes": raw["boxes"], "macros": macros}, indent=2), encoding="utf-8")
     print(f"{'DRAFT' if args.draft else 'FINAL'}: wrote {len(macros)} numbers; {len(failed)} statements failing")
     return 0

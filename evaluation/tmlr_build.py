@@ -23,9 +23,9 @@ from evaluation.results_io import ROOT
 PAPER = ROOT / "paper"
 USED = re.compile(r"\\(res[A-Za-z]+)")
 DEFINED = re.compile(r"\\(?:new|provide)command\{\\(res[A-Za-z]+)\}")
-GENERATED = ("results_macros.tex", "pending_macros.tex", "spec_table.tex", "preamble_defs.tex", "amendment16_macros.tex",
+GENERATED = ("results_macros.tex", "pending_macros.tex", "spec_table.tex", "preamble_defs.tex", "amendment16_macros.tex", "rerun_macros.tex",
              "amendment17_macros.tex")
-DEFINING = ("results_macros.tex", "amendment16_macros.tex", "amendment17_macros.tex")
+DEFINING = ("results_macros.tex", "amendment16_macros.tex", "amendment17_macros.tex", "rerun_macros.tex")
 
 
 def manuscript_files() -> list:

@@ -1,13 +1,14 @@
-"""Build the single-file AAAI submission from `paper_src.tex`.
+"""Build the single-file AAAI submission of one venue from `paper_<venue>.tex`.
 
 The AAAI kit requires one .tex file with no \\input, so this script inlines every macro the paper uses (the generated
 result macros of the main manuscript and the numbers of the workshop figures), copies the style files, the figures and a
 bibliography made of verified entries, and compiles with pdflatex and bibtex.
 
-Run:  python workshop_b2e/build.py            # writes workshop_b2e/build/Anonymous.tex and .pdf
+Run:  python workshop/build.py caleai|b2e            # writes workshop/build/<venue>/Anonymous.tex and .pdf
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import shutil
@@ -17,11 +18,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-BUILD = HERE / "build"
+VENUES = ("caleai", "b2e")
 KIT = HERE / "AuthorKit27"
 NAME = "Anonymous"
 KEYS = ("zeevi2015personalized", "berry2020human", "bergman1979", "dallaman2007", "raue2009structural",
-        "yamaoka1978statistical", "cutler1978theory", "das2025cgmacros",
+        "yamaoka1978statistical", "cutler1978theory", "das2025cgmacros", "gutierrezosuna2025cgmacros",
         "cobelli1980parameter", "miao2011identifiability", "wieland2021structural", "gutenkunst2007universally",
         "erdos2024leveraging", "eisenberg2014determining", "boxenbaum1998flipflop")
 DIGITS = {"0": "Zero", "1": "One", "2": "Two", "3": "Three", "4": "Four", "5": "Five", "6": "Six", "7": "Seven",
@@ -72,7 +73,7 @@ def result_macros() -> dict[str, str]:
 def workshop_numbers() -> dict:
     path = HERE / "ws_numbers.json"
     if not path.exists():
-        raise SystemExit("run `python workshop_b2e/ws_numbers.py [--draft]` first")
+        raise SystemExit("run `python workshop/ws_numbers.py [--draft]` first")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -92,27 +93,51 @@ def flatten(src: str) -> str:
     return src.replace("%%MACROS%%", "\n".join(lines))
 
 
-def bibliography() -> str:
+def cited_keys(source: str) -> set[str]:
+    return {k.strip() for group in re.findall(r"\\cite[a-z]*(?:\[[^\]]*\])*\{([^}]*)\}", source) for k in group.split(",")}
+
+
+def bibliography(source: str) -> str:
+    """The verified entries this source cites; a citation outside KEYS stops the build."""
+    cited = cited_keys(source)
+    if cited - set(KEYS):
+        raise SystemExit("cited but not in KEYS: " + ", ".join(sorted(cited - set(KEYS))))
     source = (ROOT / "paper" / "references.bib").read_text(encoding="utf-8")
     blocks = re.split(r"\n(?=@\w+\s*\{)", source)
-    chosen = [b for b in blocks if any(re.match(rf"@\w+\s*\{{\s*{k}\s*,", b) for k in KEYS)]
+    chosen = [b for b in blocks if any(re.match(rf"@\w+\s*\{{\s*{k}\s*,", b) for k in cited)]
     found = {re.match(r"@\w+\s*\{\s*([^,\s]+)", b).group(1) for b in chosen}
-    if found != set(KEYS):
-        raise SystemExit("bibliography entries missing: " + ", ".join(sorted(set(KEYS) - found)))
+    if found != cited:
+        raise SystemExit("bibliography entries missing: " + ", ".join(sorted(cited - found)))
     return "\n".join(chosen)
 
 
-def main() -> int:
+def source_of(venue: str) -> str:
+    return (HERE / f"paper_{venue}.tex").read_text(encoding="utf-8")
+
+
+def build_dir(venue: str) -> Path:
+    return HERE / "build" / venue
+
+
+def venue_argument(argv=None) -> str:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("venue", choices=VENUES)
+    return ap.parse_args(argv).venue
+
+
+def main(argv=None) -> int:
+    venue = venue_argument(argv)
+    BUILD = build_dir(venue)
     if BUILD.exists():
         shutil.rmtree(BUILD, ignore_errors=True)       # a viewer or shell may hold the folder open on Windows
     (BUILD / "figures").mkdir(parents=True, exist_ok=True)
     for style in ("aaai2027.sty", "aaai2027.bst"):
         shutil.copy(KIT / style, BUILD / style)
     name = output_name()
-    source = (HERE / "paper_src.tex").read_text(encoding="utf-8")
+    source = source_of(venue)
     for figure in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{figures/(\w+)\}", source):     # only what is used
         shutil.copy(HERE / "figures" / f"{figure}.pdf", BUILD / "figures" / f"{figure}.pdf")
-    (BUILD / "refs.bib").write_text(bibliography(), encoding="utf-8")
+    (BUILD / "refs.bib").write_text(bibliography(source), encoding="utf-8")
     (BUILD / f"{name}.tex").write_text(flatten(source), encoding="utf-8")
     for command in (["pdflatex", "-interaction=nonstopmode", f"{name}.tex"], ["bibtex", name],
                     ["pdflatex", "-interaction=nonstopmode", f"{name}.tex"], ["pdflatex", "-interaction=nonstopmode", f"{name}.tex"]):

@@ -112,6 +112,23 @@ def stage3_sweeps() -> dict[str, dict]:
     return out
 
 
+def stage4_sweeps() -> dict[str, dict]:
+    """The checks of decision rules R20 to R23 (second mock review): a quarter-noise replica for the direct-solve
+    comparison, variances re-estimated per fit, two more random-truth seeds and a second Dalla Man draw."""
+    out = {"fit0.0_s0_noise0.25": converged(_replica(0, carb_cv=0.0, cgm_scale=0.25))}
+    for cv in (0.0, 0.25, 0.75):
+        out[f"rand{cv}_s0_final"] = converged({"seed": 0, "cgm": True, "carb_cv": cv, "truth": "random"},
+                                              noise_source="final")
+    for seed in (2, 3):
+        for cv in (0.0, 0.25, 0.75):
+            out[f"rand{cv}_s{seed}"] = converged({"seed": seed, "cgm": True, "carb_cv": cv, "truth": "random"})
+    generator = {"seed": 1, "carb_cv": 0.0, "generator": "dalla_man"}
+    out["dm_clean_s1"] = converged({**generator, "cgm": False})
+    out["dm_cgm_s1"] = converged({**generator, "cgm": True})
+    out["dm_cgm_cv0.25"] = converged({"seed": 0, "carb_cv": 0.25, "generator": "dalla_man", "cgm": True})
+    return out
+
+
 def other_sweeps() -> dict[str, tuple[str, dict]]:
     """Sweeps of other analyses: name to (module, configuration)."""
     from evaluation import dalla_man_identifiability as dm
@@ -121,7 +138,7 @@ def other_sweeps() -> dict[str, tuple[str, dict]]:
 
 
 def profile_sweeps() -> dict[str, dict]:
-    return {**phase21_sweeps(), **stage2_sweeps(), **stage3_sweeps()}
+    return {**phase21_sweeps(), **stage2_sweeps(), **stage3_sweeps(), **stage4_sweeps()}
 
 
 @lru_cache(maxsize=None)

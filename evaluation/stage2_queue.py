@@ -41,6 +41,11 @@ PODS = {
        + [f"iauc_pert_{c}_{f:g}" for c in PERTURBED for f in (0.7, 1.3)]
        + ["window60", "window90", "window120", "dm_real_iauc"],
 }
+# Stage 4 (second mock review, decision rules R20 to R23): run on the authors' machine, not on the pods; in the order of
+# how much each changes a claim.
+PODS[4] = ["fit0.0_s0_noise0.25", "rand0.75_s0_final", "rand0.0_s0_final", "rand0.25_s0_final",
+           "rand0.0_s2", "rand0.0_s3", "rand0.75_s2", "rand0.75_s3", "rand0.25_s2", "rand0.25_s3",
+           "dm_clean_s1", "dm_cgm_s1", "dm_cgm_cv0.25"]
 UNIT_TIMEOUT = 7200
 
 

@@ -268,28 +268,33 @@ def fig3_fractions():
 # F4
 # --------------------------------------------------------------------------------------------------
 
+def _converged_share(rows, key):
+    """Bounded share among interior estimates, with its Wilson interval, from a converged sweep."""
+    from evaluation import rules
+    from evaluation.rerun_macros import wilson
+    inner = rules.interior(rows, key)
+    if not inner:
+        return None
+    k = rules.n_bounded(inner, key)
+    return k / len(inner), wilson(k, len(inner))
+
+
 def fig4_replica():
     p8, p9 = _p8(), _p9()
     plt = _plt()
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.85), gridspec_kw={"width_ratios": [1.3, 1.0, 1.1]})
-    # (a) S_I bounded among interior: real, replica seeds, pooled
+    # (a) S_I bounded among interior: real, replica seeds, pooled (converged protocol)
+    from evaluation import rules
     ax = axes[0]
-    p2 = _p2().get("profile_likelihood", {}).get("1x", {}).get("S_I_bounded_among_interior_for_S_I")
     bars = []
-    if p2:
-        bars.append(("Real", p2["fraction"], p2["wilson"], C["grey"]))
-    seeds = p9.get("h17", {}).get("per_seed", {})
-    for seed, d in sorted(seeds.items()):
-        si = d.get("S_I_interior_bounded") if d.get("n") else None
-        if si:
-            bars.append((f"S{seed}", si["fraction"], si["wilson"], C["iauc"]))
-    pooled = p9.get("h17", {}).get("pooled_S_I_interior_bounded")
-    if pooled:
-        bars.append(("Pool", pooled["fraction"], pooled["wilson"], C["black"]))
-    if not seeds:
-        si = p8.get("h13", {}).get("S_I_interior_bounded")
-        if si:
-            bars.append(("Rep", si["fraction"], si["wilson"], C["iauc"]))
+    real = _converged_share(rules.complete_rows("iauc_box1"), rules.SI)
+    bars.append(("Real", real[0], real[1], C["grey"]))
+    seed_rows = [rules.complete_rows(f"iauc_rep_s{seed}") for seed in range(5)]
+    for seed, rows in enumerate(seed_rows):
+        share = _converged_share(rows, rules.SI)
+        bars.append((f"S{seed}", share[0], share[1], C["iauc"]))
+    pooled = _converged_share([r for rows in seed_rows for r in rows], rules.SI)
+    bars.append(("Pool", pooled[0], pooled[1], C["black"]))
     for i, (label, f, w, color) in enumerate(bars):
         _wilson_bars(ax, i, f, w, color, width=0.62)
     ax.set_xticks(range(len(bars)))
@@ -300,23 +305,19 @@ def fig4_replica():
     ax.set_ylim(0, 100)
     _panel(ax, "a")
 
-    # (b) random-truth recovery by tercile of the true value
+    # (b) random-truth recovery by tercile of the true value (converged protocol, two seeds pooled)
     ax = axes[1]
-    recovery = p9.get("h6_synthetic", {}).get("recovery", {})
+    synth = rules.complete_rows("iauc_synth_s0") + rules.complete_rows("iauc_synth_s1")
     drawn = False
     for j, (parameter, color) in enumerate((("insulin_sensitivity", C["iauc"]), ("gastric_emptying", C["iauc_centroid"]),
                                              ("carb_absorption", C["trace"]))):
-        r = recovery.get(parameter)
-        if not r:
-            continue
-        for t, tercile in enumerate(("low", "middle", "high")):
-            d = r["terciles"][tercile]
-            if d["fraction"] is None:
+        ranked = sorted(synth, key=lambda r: r["replica_truth"]["theta_true"][parameter])
+        for t, part in enumerate(np.array_split(np.arange(len(ranked)), 3)):
+            share = _converged_share([ranked[k] for k in part], parameter)
+            if share is None:
                 continue
             x = t + (j - 1) * 0.27
-            # the rates are never bounded and have few interior subjects, so their upper Wilson limits reach far up the
-            # axis; draw those whiskers faintly so that they do not hide the bars of S_I
-            _wilson_bars(ax, x, d["fraction"], d["wilson"], color, width=0.25,
+            _wilson_bars(ax, x, share[0], share[1], color, width=0.25,
                          label=PARAM[parameter] if t == 0 else None,
                          whisker_alpha=1.0 if parameter == "insulin_sensitivity" else 0.3)
             drawn = True
@@ -595,9 +596,9 @@ def figA2_generic_rank():
 
 def figA3_dalla_man():
     from evaluation import dalla_man_identifiability as dm
-    block = dm.summarize()
-    rows = list(largest_matching(dm.ANALYSIS_ID, lambda p: True).values())
-    if not block.get("n_subjects"):
+    from evaluation import rules
+    rows = rules.complete_rows("dm_real_iauc")                 # the converged protocol
+    if not rows:
         return None
     plt = _plt()
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.6))
@@ -609,10 +610,11 @@ def figA3_dalla_man():
     ax.set_ylabel(r"$\log_{10}$ Fisher eigenvalue")
     _panel(ax, "a")
     ax = axes[1]
-    names = [n for n in ("Vmx", "kabs", "kmax", "kmin") if n in block["parameters"]]
+    from evaluation.rerun_macros import wilson
+    names = ["Vmx", "kabs", "kmax", "kmin"]
     for i, n in enumerate(names):
-        d = block["parameters"][n]
-        _wilson_bars(ax, i, d["fraction"], d["wilson"], C["iauc"], width=0.6)
+        k = sum(r["profiles"][n]["classification"]["verdict"] == "identifiable" for r in rows)
+        _wilson_bars(ax, i, k / len(rows), wilson(k, len(rows)), C["iauc"], width=0.6)
     ax.set_xticks(range(len(names)))
     ax.set_xticklabels([r"$V_{mx}$", r"$k_{abs}$", r"$k_{max}$", r"$k_{min}$"][:len(names)])
     ax.set_ylabel("bounded 95% interval\n(% of subjects)")

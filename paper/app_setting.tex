@@ -11,7 +11,7 @@ interpolation, so every trace objective reads only the real samples.
 
 \input{generated/cohorts}
 
-CGMacros records carbohydrate in a photographed, nutritionist-coded log. The Shanghai cohort has a free-text dietary
+CGMacros logged meals with photographs and an app; its breakfasts and lunches had designed compositions, and the dataset descriptions do not say how the values for self-selected meals were obtained. The Shanghai cohort has a free-text dietary
 record, and we estimate carbohydrate from the food name and weight by keyword. That estimate has its own error, which is
 one reason for the carbohydrate-error experiments of Section~\ref{sec:si}. In the standardized-meal cohort the meals are
 known by construction. The window is the observation window of the iAUC, and it is shorter in the last cohort.
@@ -43,3 +43,27 @@ Fractions of subjects carry Wilson intervals. Paired differences carry subject-l
 equivalence. Ten hypotheses with their thresholds were fixed in version control before the analyses were run
 (Table~\ref{tab:plan}); every other analysis is exploratory. The full record, with each later analysis and when it was
 declared, is kept with the code.
+
+\input{generated/plan}
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X l}
+\toprule
+experiment & data and truth & question & section \\
+\midrule
+iAUC profiles & real data, three box widths and windows & are $\ke$, $\ka$, $\SI$ bounded under the area? & \ref{sec:timing}, \ref{sec:si} \\
+$\SI$ replicas & simulated from fitted or random truths, logging error of CV $0.25$, perturbed constants & is $\SI$ bounded and does its interval cover the truth? & \ref{sec:si} \\
+held-out prediction & real data; random-truth replicas with CV $0.25$ & does held-out error reveal wrong rates? & \ref{sec:prediction} \\
+wrong-corner fits & random-truth replicas, rates pinned to a box corner & how well does a fit with wrong rates predict? & \ref{sec:prediction} \\
+trace profiles & real data; replicas from fitted or random truths, CV $0$ to $0.75$ & are $\tau_1$ and $p$ bounded, and do intervals cover the truth? & \ref{sec:more} \\
+calibrated logs & random-truth replicas, regression-calibrated loads & does correcting typical under-logging restore coverage? & \ref{sec:more} \\
+residual gut & random-truth replicas with a known gut residue & does breaking the exchange symmetry bound the rates? & \ref{sec:more} \\
+isolated meals, basal glucose & real data, restricted or re-baselined & do these approximations matter? & \ref{sec:more} \\
+Dalla Man & real data (six-parameter fit); Dalla Man generator & does a different gut model change the answer or the target? & \ref{sec:dm} \\
+\bottomrule
+\end{tabularx}
+\caption{The experiments at a glance. A \emph{replica} simulates each subject's real meals from known true parameters and adds sensor noise matched to the subject; \emph{fitted} truths are the subject's estimates and \emph{random} truths are drawn through the box. Every profile uses the converged protocol of Section~\ref{sec:more}.}
+\label{tab:experiments}
+\end{table}
+

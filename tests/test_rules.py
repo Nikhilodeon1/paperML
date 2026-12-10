@@ -98,6 +98,17 @@ def test_interval_handles_rate_and_log_boxes():
 
 
 def test_a_rule_with_an_incomplete_sweep_is_withheld(monkeypatch):
-    monkeypatch.setattr(rules, "complete_rows", lambda name: None)
+    monkeypatch.setattr(rules, "complete_rows", lambda name, intervals=True: None)
     outcomes = rules.evaluate()
     assert outcomes and all(o["status"] == "waiting for data" for o in outcomes.values())
+
+
+def test_interval_check_is_skipped_only_on_request(monkeypatch):
+    from evaluation import manifest, rules
+    monkeypatch.setattr(manifest, "check", lambda config: {})
+    monkeypatch.setattr(manifest, "is_complete", lambda report: True)
+    monkeypatch.setattr(manifest, "spurious_bounded", lambda rows: [("s", "log_tau1")])
+    monkeypatch.setattr(rules, "_rows", lambda config: [{"subject_id": "s"}])
+    with pytest.raises(RuntimeError):
+        rules.complete_rows("dm_clean")
+    assert rules.complete_rows("dm_clean", intervals=False) == [{"subject_id": "s"}]

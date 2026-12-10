@@ -40,11 +40,11 @@ carbohydrate absorption & $\ka$ & $0.022$ & $[0.012,\,0.032]$ & intestine $\to$ 
 \label{sec:observables}
 
 A \emph{meal record} comprises a CGM window around one meal plus logged carbohydrate, fat, and fiber.
-Observables are computed from the baseline-subtracted excursion $y(t)=[G(t)-\bar G_{\mathrm{pre}}]_+$, where $\bar G_{\mathrm{pre}}$ is the mean glucose in the $30$\,min before the meal:
+Observables are computed from the baseline-subtracted excursion $y(t)=G(t)-\bar G_{\mathrm{pre}}$, where $\bar G_{\mathrm{pre}}$ is the mean glucose in the $30$\,min before the meal; the iAUC and the centroid use its positive part $[y]_+$:
 \begin{itemize}
-\item \emph{iAUC}: $\int_0^T y\,dt$ over the post-meal window ($T=180$\,min in CGMacros and Shanghai; $145$\,min in the standardized-meal cohort; Table~\ref{tab:cohorts} in Appendix~\ref{app:setting}).
-\item \emph{Centroid}: $\int_0^T t\,y\,dt \,/ \int_0^T y\,dt$, the temporal center of mass of the excursion.
-\item \emph{Trace}: the baseline-subtracted curve at the cohort's native sampling resolution.
+\item \emph{iAUC}: $\int_0^T [y]_+\,dt$ over the post-meal window ($T=180$\,min in CGMacros and Shanghai; $145$\,min in the standardized-meal cohort; Table~\ref{tab:cohorts} in Appendix~\ref{app:setting}).
+\item \emph{Centroid}: $\int_0^T t\,[y]_+\,dt \,/ \int_0^T [y]_+\,dt$, the temporal center of mass of the excursion.
+\item \emph{Trace}: $y$ itself, negative values included, at the $5$\,min samples of the window (for Shanghai, its real $15$\,min samples).
 \end{itemize}
 These form an observable \emph{ladder} (iAUC, iAUC with centroid, full trace).
 Smooth versions (softplus/softmax, sharpness $10$) supply gradients and agree with hard evaluation forms within $1\%$ on real excursions.
@@ -84,7 +84,7 @@ The \emph{exchange tangent} $(1/\ka,\,-1/\ke)$ in $(\log\ke,\log\ka)$ is the dir
 Generic numerical rank of $J$ across random draws (tolerance $10^{-6}$) separates ill-conditioning from rank deficiency, while StructuralIdentifiability.jl \citep{dong2023differential} tests symbolic identifiability under alternative initial-gut assumptions.
 
 \paragraph{Replica and synthetic controls.}
-In the \emph{true-model replica}, each subject's prediction-fit estimate (moved at least $5\%$ inside the box) is the ground truth; real meals are simulated from that truth, corrupted with first-order autoregressive (AR($1$)) CGM noise matching the subject's empirical residual variance and lag-$1$ correlation, and fed to the estimator with lognormal carbohydrate logging error (unit mean, $\mathrm{CV}=0.25$).
+In the \emph{true-model replica}, each subject's prediction-fit estimate (moved at least $5\%$ inside the box) is the ground truth; real meals are simulated from that truth, corrupted with first-order autoregressive (AR($1$)) CGM noise matching the subject's empirical residual variance and lag-$1$ correlation, and fed to the estimator with lognormal carbohydrate logging error (unit mean, $\mathrm{CV}=0.25$ unless stated). A unit mean is not a unit median: the median multiplier is \resMedianMultThreeQuarter{} at a CV of $0.75$ and \resMedianMultQuarter{} at $0.25$, so the typical logged load is below the true one, and the sweeps of Section~\ref{sec:more} mix scatter with typical under-logging.
 In the \emph{synthetic study}, truths are drawn independently and uniformly inside the box.
 The replica's fitted truths sit near the upper bound of the rates, and therefore near one edge of the range searched in the combined coordinates of Section~\ref{sec:more}, so we also draw replica truths at random through the box (\emph{random-truth replica}).
 Both controls evaluate coverage conditional on their simulation assumptions and give no independent physiological validation.
@@ -92,11 +92,10 @@ Both controls evaluate coverage conditional on their simulation assumptions and 
 An interval open to the box edge covers the truth almost for free, so we also report the share of bounded intervals, the coverage of bounded intervals narrower than $0.5$ in log units, and the median interval score.
 
 \paragraph{Cohorts, cross-validation, and statistics.}
-We use CGMacros \citep{das2025cgmacros}, a Shanghai type~$2$ diabetes cohort \citep{zhao2023shanghai}, and a standardized-meal cohort \citep{hall2018glucotypes}, retaining subjects with at least $10$ meals ($5$ for the standardized-meal cohort): \resCohortCgmSubjects, \resCohortShanghaiSubjects, and \resCohortHallSubjects{} subjects.
-The Shanghai carbohydrates are estimated by keyword from free-text dietary records and its sensor samples every $15$ minutes, so that cohort carries both a larger logging error and a coarser trace than CGMacros; we use it only for replication.
+We use CGMacros \citep{das2025cgmacros,gutierrezosuna2025cgmacros}, a Shanghai type~$2$ diabetes cohort \citep{zhao2023shanghai}, and a standardized-meal cohort \citep{hall2018glucotypes}, retaining subjects with at least $10$ meals ($5$ for the standardized-meal cohort): \resCohortCgmSubjects, \resCohortShanghaiSubjects, and \resCohortHallSubjects{} subjects.
+CGMacros breakfasts were protein shakes and its lunches restaurant meals, both designed to cover a range of macronutrient contents, and participants chose their own dinners; \resMealsSnack{} of its \resMealsAll{} meals are snacks, which the dataset descriptions do not cover. We use the \dexcomname{}, which reads every $5$ minutes, for every subject. The released files give one row per minute, linearly interpolated between readings, and we average the rows into $5$-minute bins around each meal, so a bin mixes neighboring readings and neighboring errors are correlated by construction; \resLibreAny{} meal windows contain rows from the second sensor (Libre Pro, every $15$ minutes, interpolated likewise), \resLibreMost{} of them mostly. The Shanghai carbohydrates are estimated by keyword from free-text dietary records and its sensor samples every $15$ minutes, so that cohort carries both a larger logging error and a coarser trace than CGMacros. Its records also list the patients' medications, which we do not model, so a fitted sensitivity there is not a measure of untreated physiology; we use that cohort only to ask whether intervals are bounded and whether the pattern repeats, and never to interpret $\SI$.
 Held-out prediction uses $5$ repeats of $5$-fold within-subject cross-validation with identical SHA-256-seeded folds across methods.
 Two fits are called equivalent when the $90\%$ bootstrap interval of their paired difference lies inside a margin (two one-sided tests; \citealp{schuirmann1987comparison}). The margin is $150$\,mg\,dL$^{-1}$\,min, which is \resMarginShareGain\% of the gain of the three-parameter fit over the personal mean, so Section~\ref{sec:prediction} also reports the differences themselves.
 Proportions report $95\%$ Wilson intervals \citep{wilson1927probable}, paired differences report subject-level BCa bootstrap intervals \citep{efron1987better}, and test families use Holm correction \citep{holm1979simple}.
-Ten hypotheses were fixed in version control before any analysis (Table~\ref{tab:plan}). Every other analysis was added after earlier results had been seen and is exploratory; the full record is kept with the code. Cohort and protocol details are in Appendix~\ref{app:setting}.
+Ten hypotheses were fixed in version control before any analysis (Table~\ref{tab:plan} in Appendix~\ref{app:setting}). Every other analysis was added after earlier results had been seen and is exploratory; the full record is kept with the code. Cohort and protocol details, and a table of every experiment (Table~\ref{tab:experiments}), are in Appendix~\ref{app:setting}.
 
-\input{generated/plan}

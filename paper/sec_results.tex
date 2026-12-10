@@ -2,7 +2,7 @@
 \label{sec:results}
 
 Proportions carry $95\%$ Wilson intervals and paired differences carry $95\%$ subject-level BCa bootstrap intervals.
-Everything below is exploratory except the ten hypotheses of Table~\ref{tab:plan}. Appendix~\ref{app:results} holds the supporting tables.
+Everything below is exploratory except the ten hypotheses of Table~\ref{tab:plan} (Appendix~\ref{app:setting}). Appendix~\ref{app:results} holds the supporting tables.
 
 \subsection{The gut rates are not bounded under iAUC}
 \label{sec:timing}\label{sec:structural}
@@ -12,7 +12,7 @@ The weakest eigenvector of the timing block lies along the exchange tangent $(1/
 The alignment is not specific to iAUC, since it is also found under the full trace (\resCosineTraceOne); what iAUC changes is the size of the smallest eigenvalue.
 Recomputing the spectrum at a solver tolerance of $10^{-8}$ for all \resTolN{} subjects changes the eigenvalues by a median of \resTolMedianRelChange\% (largest change \resTolMaxRelChange\%) and keeps the cosine above \resTolMinCosine.
 
-These iAUC profiles use the earlier protocol of Appendix~\ref{app:spec}, with a $15$-point grid and a fixed-step inner solver.
+These iAUC profiles use the converged protocol of Section~\ref{sec:more}, in rate coordinates with the grid stopping at the box edge (Appendix~\ref{app:spec}).
 Table~\ref{tab:box} counts bounded profile intervals for the three parameters under iAUC at three box widths.
 No interval for $\ke$ or $\ka$ is bounded at any width.
 At the primary box only \resBoxOneKeInt{} and \resBoxOneKaInt{} subjects have an interior estimate, so that row cannot support a fraction; at twice the width the counts are \resBoxTwoKeInt{} and \resBoxTwoKaInt, and at four times \resBoxFourKeInt{} and \resBoxFourKaInt.
@@ -52,20 +52,13 @@ Consecutive meals in the logs are only approximately isolated (median gap \resOv
 Under the iAUC at the primary box, $\SI$ is bounded for \resProfileIaucSIInteriorBoundedOne{} of the \resProfileIaucSIInteriorNOne{} subjects with an interior estimate (\resProfileIaucSIInteriorFracOne\%, Wilson interval \resProfileIaucSIInteriorFracOneLow--\resProfileIaucSIInteriorFracOneHigh\%), which is \resRealIaucSIBoundedAll{} of \resRealIaucN{} subjects overall.
 The count depends on the prior range: it is \resBoxTwoSIBdAllCount{} of \resBoxTwoSIInt{} interior subjects at $2\times$ (Table~\ref{tab:box}), because a wider box lets more profiles close while also changing which subjects are interior.
 On the true-model replica, with the subject's own noise and a $25\%$ carbohydrate error, the interval is bounded for \resSeedsSIBounded\% of interior subjects pooled over five seeds (\resSeedsSIBoundedCount{} of \resSeedsSIInterior{}, subject-clustered interval \resClustSILow--\resClustSIHigh\%) and never for $\ke$ or $\ka$.
-With true values drawn at random through the box the bounded share falls with the true $\SI$ (\resSynthTercileSILow\%, \resSynthTercileSIMid\% and \resSynthTercileSIHigh\% across terciles of $90$ subjects), because the response saturates (Figure~\ref{fig:replica}).
+With true values drawn at random through the box the bounded share falls with the true $\SI$ (\resSynthTercileSILow\%, \resSynthTercileSIMid\% and \resSynthTercileSIHigh\% across terciles of $90$ subjects), because the response saturates (Figure~\ref{fig:replica} in Appendix~\ref{apx:main}).
 Halving or quartering the replica noise raises the share on seed $0$ from \resNoiseOneIaucSI\% to \resNoiseHalfIaucSI\% and \resNoiseQuarterIaucSI\%.
-The estimate is also biased downward on the unperturbed replica (median signed log error \resPertBaseBias), and the bias is the same without carbohydrate error (\resExactSIBias, with \resExactSIPinned{} of \resExactSIN{} estimates on a bound), so the logging error does not cause it.
+The estimate is also biased downward on the unperturbed replica (median signed log error \resPertBaseBias), and the bias is the same without carbohydrate error (\resExactSIBias, with \resExactSIPinned{} of \resExactSIN{} estimates on a bound), so the logging error does not cause it. Estimates on a bound do not explain it either: among interior estimates the median is \resPertInteriorBias. Sensor noise does: at half and a quarter of the noise the median is \resSIBiasHalf{} and \resSIBiasQuarter. Because the iAUC keeps only the positive part of the excursion, noise raises the observed area above the noise-free area of the same trace (median \resRectPercentFull\% at the estimated noise, \resRectPercentHalf\% and \resRectPercentQuarter\% at half and a quarter), and a lower $\SI$ fits the larger area. This split by noise level was added after the plan for this check was written (Appendix~\ref{apx:numerics}).
 
 The fixed constants matter in a way the interval cannot show.
 Insulin secretion $\gamma$ and the action gain $p_3$ enter the glucose equations only through the product $\gamma\,p_3\,\SI$, so $\hat\SI$ estimates that product and not an isolated sensitivity; multiplying either constant by $0.7$ in the replica truth leaves the interval no less often bounded (\resPertGammaDownSIBounded\% against \resPertBaseSIBounded\%) while the interval covers the truth for only \resPertGammaDownSICover\% of subjects.
-Perturbing $p_1$, $p_2$ and $n$ in the generator and not in the fit would test the remaining constants; we did not run it (Section~\ref{sec:limits}).
-
-\begin{figure}[tbp]
-\centering
-\safefigure[width=0.74\linewidth]{f4_replica}
-\caption{Identifiability of $\SI$ under exact-model controls. \textbf{(a)} Share of interior subjects with a bounded $\SI$ interval under iAUC on real data and five replica seeds (dotted: $50\%$). \textbf{(b)} Random-truth synthetic study: bounded fraction by tercile of the true value for $\SI$, $\ke$ and $\ka$ (thin grey lines: $95\%$ Wilson upper bounds where none is bounded). \textbf{(c)} Ratio of held-out iAUC error on replica data to that on real data across noise settings (dashed: $0.7$ and $0.9$).}
-\label{fig:replica}
-\end{figure}
+Perturbing $p_1$, $p_2$ and $n$ in the generator and not in the fit, by factors of $0.7$ and $1.3$, changes the coverage of $\SI$ by at most \resPertPOnePTwoNMaxCover{} points and its median signed log error by at most \resPertPOnePTwoNMaxShift. Of all \resPertNTotal{} perturbations (five constants, two factors each), \resPertNMaterial{} meet the preset threshold of $15$ points of coverage or $0.2$ of signed error, and none makes an interval for $\ke$ or $\ka$ bounded.
 
 \subsection{Held-out iAUC prediction does not reveal the unidentified rates}
 \label{sec:prediction}
@@ -84,26 +77,28 @@ Fitting the rates from the iAUC makes the held-out peak time and trace worse tha
 
 \paragraph{The true-parameter reference and a negative control.}
 On a replica the held-out error of the model with the true parameters is known, and we use it as a reference. It is not a lower bound: under logging error a fit can absorb part of the error through $\SI$ and predict better than the true parameters do.
-On the two random-truth replicas, the three-parameter fit has a median held-out iAUC error of \resPvpRandomZeroRatio{} times the reference (seed $0$) and \resPvpRandomOneRatio{} times (seed $1$), while the median root-mean-square log error of $\ke$ and $\ka$ is \resPvpRandomZeroTiming{} and \resPvpRandomOneTiming.
+On the two random-truth replicas, all with a carbohydrate logging error of CV $0.25$, the three-parameter fit has a median held-out iAUC error of \resPvpRandomZeroRatio{} times the reference (seed $0$) and \resPvpRandomOneRatio{} times (seed $1$), while the median root-mean-square log error of $\ke$ and $\ka$ is \resPvpRandomZeroTiming{} and \resPvpRandomOneTiming. A guess that uses no data does better on the rates: the center of the box has a median error of \resGuessCentreErrA{} (seed $1$: \resGuessCentreErrB), against \resGuessFitErrA{} and \resGuessFitErrB{} for the fit, and the fit's error is the larger one in \resGuessWorseA{} of \resRealIaucN{} subjects (seed $1$: \resGuessWorseB).
 The correlation across subjects between the ratio and the timing error is weak, and its interval straddles zero (Table~\ref{tab:floor}).
 To see how much timing error the iAUC can hide, we pinned $(\ke,\ka)$ to the slowest and fastest corners of the box and refitted $\SI$ on each training fold.
 On seed $0$ the median iAUC ratio to the reference is \resNegZeroSlowRefitIauc{} for the slow corner and \resNegZeroFastRefitIauc{} for the fast one, compared with \resPvpRandomZeroRatio{} for the fitted rates; on seed $1$ the ratio is \resNegOneSlowRefitIauc{} for the slow corner, and for the fast corner it is \resNegOneFastRefitIauc.
 The $95\%$ bootstrap intervals over subjects of the two seed-$0$ medians are \resNegZeroSlowRefitIaucLow--\resNegZeroSlowRefitIaucHigh{} (slow corner) and \resNegZeroFastRefitIaucLow--\resNegZeroFastRefitIaucHigh{} (fast corner).
+As a graded control we set both rates to the truth times $m\in\{1.25, 1.5, 2, 3\}$ and refitted $\SI$ the same way: at $m=1$ the iAUC ratio is \resDoseIaucOneSeedZero{} and at $m=3$ (median log error \resDoseErrThreeSeedZero) it is \resDoseIaucThreeSeedZero{} (\resDoseIaucThreeSeedZeroLow--\resDoseIaucThreeSeedZeroHigh), while the trace ratio rises from \resDoseTraceOneSeedZero{} to \resDoseTraceThreeSeedZero{} (\resDoseTraceThreeSeedZeroLow--\resDoseTraceThreeSeedZeroHigh) and the peak-time ratio from \resDosePeakOneSeedZero{} to \resDosePeakThreeSeedZero{}; seed~$1$ agrees (Appendix~\ref{apx:numerics}).
+The held-out area does not detect rate errors of this size, and the trace does.
 Of the two other held-out targets, only the peak time discriminates, and only partly: its ratio is \resFloorPeakRandomZeroThreeRatio{} for the fit, \resNegZeroSlowRefitPeak{} for the slow corner and \resNegZeroFastRefitPeak{} for the fast one, and for the fit it rises with the timing error (Spearman $\rho$ \resFloorPeakRandomZeroThreeRho).
 The median trace ratio is about \resFloorTraceRandomZeroThreeRatio{} for the fit and for both corners, so it does not tell the wrong corners from the fit.
 Across the subjects of the fit, however, the trace ratio rises with the timing error more clearly than the peak-time ratio does (Table~\ref{tab:floor}).
-Both targets therefore carry information on replicas. None of these ratios can be computed on real data, where the true model's error is unknown.
+Both targets therefore carry information on replicas, but passing an unused target does not show that the rates were estimated: fitting $\SI$ alone with population rates gives median ratios of \resFloorPeakRandomZeroOneRatio{} on peak time and \resFloorTraceRandomZeroOneRatio{} on the trace (seed $1$: \resFloorPeakRandomOneOneRatio{} and \resFloorTraceRandomOneOneRatio), below the three-parameter fit's \resFloorPeakRandomZeroThreeRatio{} and \resFloorTraceRandomZeroThreeRatio{} (seed $1$: \resFloorPeakRandomOneThreeRatio{} and \resFloorTraceRandomOneThreeRatio). The population rates are also closer to the truths in the median (error \resGuessPopErrA, seed $1$: \resGuessPopErrB), but none was estimated from the person. None of these ratios can be computed on real data, where the true model's error is unknown.
 
 \begin{table}[tbp]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{random truths, seed $0$} & \multicolumn{2}{c}{random truths, seed $1$} \\
 held-out target and model & ratio to reference & Spearman $\rho$ [$95\%$ CI] & ratio to reference & Spearman $\rho$ [$95\%$ CI] \\
 \midrule
-iAUC, $3$-parameter fit & \resPvpRandomZeroRatio & \resPvpRandomZeroRhoTimingRatio{} [\resPvpRandomZeroRhoTimingRatioLow, \resPvpRandomZeroRhoTimingRatioHigh] & \resPvpRandomOneRatio & \resPvpRandomOneRhoTimingRatio{} [\resPvpRandomOneRhoTimingRatioLow, \resPvpRandomOneRhoTimingRatioHigh] \\
-peak time, $3$-parameter fit & \resFloorPeakRandomZeroThreeRatio & \resFloorPeakRandomZeroThreeRho{} [\resFloorPeakRandomZeroThreeRhoLow, \resFloorPeakRandomZeroThreeRhoHigh] & \resFloorPeakRandomOneThreeRatio & \resFloorPeakRandomOneThreeRho{} [\resFloorPeakRandomOneThreeRhoLow, \resFloorPeakRandomOneThreeRhoHigh] \\
-trace, $3$-parameter fit & \resFloorTraceRandomZeroThreeRatio & \resFloorTraceRandomZeroThreeRho{} [\resFloorTraceRandomZeroThreeRhoLow, \resFloorTraceRandomZeroThreeRhoHigh] & \resFloorTraceRandomOneThreeRatio & \resFloorTraceRandomOneThreeRho{} [\resFloorTraceRandomOneThreeRhoLow, \resFloorTraceRandomOneThreeRhoHigh] \\
+iAUC, $3$-parameter fit & \resPvpRandomZeroRatio{} [\resPvpRandomZeroRatioLow, \resPvpRandomZeroRatioHigh] & \resPvpRandomZeroRhoTimingRatio{} [\resPvpRandomZeroRhoTimingRatioLow, \resPvpRandomZeroRhoTimingRatioHigh] & \resPvpRandomOneRatio{} [\resPvpRandomOneRatioLow, \resPvpRandomOneRatioHigh] & \resPvpRandomOneRhoTimingRatio{} [\resPvpRandomOneRhoTimingRatioLow, \resPvpRandomOneRhoTimingRatioHigh] \\
+peak time, $3$-parameter fit & \resFloorPeakRandomZeroThreeRatio{} [\resFloorPeakRandomZeroThreeRatioLow, \resFloorPeakRandomZeroThreeRatioHigh] & \resFloorPeakRandomZeroThreeRho{} [\resFloorPeakRandomZeroThreeRhoLow, \resFloorPeakRandomZeroThreeRhoHigh] & \resFloorPeakRandomOneThreeRatio{} [\resFloorPeakRandomOneThreeRatioLow, \resFloorPeakRandomOneThreeRatioHigh] & \resFloorPeakRandomOneThreeRho{} [\resFloorPeakRandomOneThreeRhoLow, \resFloorPeakRandomOneThreeRhoHigh] \\
+trace, $3$-parameter fit & \resFloorTraceRandomZeroThreeRatio{} [\resFloorTraceRandomZeroThreeRatioLow, \resFloorTraceRandomZeroThreeRatioHigh] & \resFloorTraceRandomZeroThreeRho{} [\resFloorTraceRandomZeroThreeRhoLow, \resFloorTraceRandomZeroThreeRhoHigh] & \resFloorTraceRandomOneThreeRatio{} [\resFloorTraceRandomOneThreeRatioLow, \resFloorTraceRandomOneThreeRatioHigh] & \resFloorTraceRandomOneThreeRho{} [\resFloorTraceRandomOneThreeRhoLow, \resFloorTraceRandomOneThreeRhoHigh] \\
 \midrule
 iAUC, slow / fast corner ($\SI$ refit) & \resNegZeroSlowRefitIauc{} / \resNegZeroFastRefitIauc & n/a & \resNegOneSlowRefitIauc{} / \resNegOneFastRefitIauc & n/a \\
 peak time, slow / fast corner ($\SI$ refit) & \resNegZeroSlowRefitPeak{} / \resNegZeroFastRefitPeak & n/a & \resNegOneSlowRefitPeak{} / \resNegOneFastRefitPeak & n/a \\
@@ -111,7 +106,7 @@ trace, slow / fast corner ($\SI$ refit) & \resNegZeroSlowRefitTrace{} / \resNegZ
 peak / trace, $\SI$ alone (population rates) & \resFloorPeakRandomZeroOneRatio{} / \resFloorTraceRandomZeroOneRatio & n/a & \resFloorPeakRandomOneOneRatio{} / \resFloorTraceRandomOneOneRatio & n/a \\
 \bottomrule
 \end{tabular}
-\caption{Median held-out error as a ratio to the error of the true-parameter model on random-truth replicas, with the Spearman correlation (and $95\%$ interval) of the ratio against the root mean squared log error of $\ke$ and $\ka$. The lower block pins $(\ke,\ka)$ to the slowest $(0.015,0.012)$ or fastest $(0.040,0.032)$ box corner with $\SI$ refitted on the iAUC, and shows the $\SI$-only fit with population rates.}
+\caption{Median held-out error as a ratio to the error of the true-parameter model on random-truth replicas with a carbohydrate logging error of CV $0.25$ (fits: with a $95\%$ bootstrap interval over subjects), with the Spearman correlation (and $95\%$ interval) of the ratio against the root mean squared log error of $\ke$ and $\ka$. The lower block pins $(\ke,\ka)$ to the slowest $(0.015,0.012)$ or fastest $(0.040,0.032)$ box corner with $\SI$ refitted on the iAUC, and shows the $\SI$-only fit with population rates.}
 \label{tab:floor}
 \end{table}
 
@@ -124,13 +119,13 @@ The Dalla Man meal model \citep{dallaman2007} has a nonlinear, three-compartment
 Fitted to the same iAUC records, its Fisher information has median effective rank \resDmRankMedian{} of six parameters, no interval for $k_{abs}$, $k_{max}$ or $k_{min}$ is bounded, and the estimates sit on a bound for \resDmPinnedKabs, \resDmPinnedKmax{} and \resDmPinnedKmin{} of \resDmN{} subjects.
 A gut without the symmetry is therefore not recovered either, which supports the reading that the iAUC lacks the information.
 
-The same model serves as a generator.
-We simulated traces from it for the \resMisspecN{} CGMacros meal schedules with exact carbohydrates, sampled Dalla Man parameters (one distribution; median mean appearance time $\tau_{1,\mathrm{DM}}$ of \resMisspecTrueTauMed{}\,min), matched subject weights and AR($1$) CGM noise, and fitted the Bergman-type simulator.
+We also use the same model as a generator.
+We simulated traces from it for the \resMisspecN{} CGMacros meal schedules with exact carbohydrates, sampled Dalla Man parameters (one distribution; median mean appearance time $\tau_{1,\mathrm{DM}}$ of \resMisspecTrueTauMed{}\,min), matched subject weights and AR($1$) CGM noise, and fitted the Bergman-type simulator with the converged protocol.
 The Bergman intervals for $\tau_1$ are bounded in \resMisspecTauBd{} of \resMisspecN{} subjects and cover $\tau_{1,\mathrm{DM}}$ in \resMisspecCovDm\%.
 That is close to definitional, because Bergman's $\tau_1$ is not the Dalla Man appearance time: it absorbs the sensor lag, the fixed insulin-action constants and the gut structure the model lacks.
 Under misspecification a maximum-likelihood fit converges to a pseudo-true value, which we obtained by fitting the Bergman model to the noise-free Dalla Man output.
-That value has a median of \resPtMedianPseudo{}\,min against \resPtMedianDm{}\,min for $\tau_{1,\mathrm{DM}}$, a median per-subject difference, the model bias, of \resPtBias{}\,min (\resPtBiasTd{}\,min if the sensor lag is added), and all \resPtTied{} pseudo-true fits sit at equal rates $\ke=\ka$.
-The estimator itself lands within \resPtAbsGap{}\,min of its pseudo-true value, but the intervals are narrow (median log width \resPtWidth) and cover it in \resPtCoversPseudo{} of the \resPtBounded{} bounded cases.
-So there are two shortfalls: the model biases the target by tens of minutes, and in this run the intervals also cover the estimator's own target well below the nominal rate.
-Subject order is preserved (Spearman $\rho$ of \resPtRhoEstPseudo{} between estimate and pseudo-true value, \resMisspecRhoDm{} against $\tau_{1,\mathrm{DM}}$), so $\hat\tau_1$ can rank subjects when it cannot measure timing.
-These intervals come from the exact-domain profiles of the earlier protocol (a $15$-point grid), so the coverage of the pseudo-true value is probably understated; a Bergman variant with sensor lag and a free $p_2$, a Dalla Man-on-Dalla-Man replica and a second generator distribution were not run.
+That value has a median of \resPtMedianPseudo{}\,min against \resPtMedianDm{}\,min for $\tau_{1,\mathrm{DM}}$, a median per-subject difference, the model bias, of \resPtBias{}\,min (\resPtBiasTd{}\,min if the generator's sensor lag is added to its appearance time), and all \resPtTied{} pseudo-true fits sit at equal rates $\ke=\ka$.
+The estimator lands within \resPtAbsGap{}\,min of its pseudo-true value, the intervals are narrow (median log width \resPtWidth), and they cover it in \resPtCoversPseudo{} of the \resPtBounded{} bounded cases.
+Subject order is preserved against the pseudo-true value (Spearman $\rho$ of \resPtRhoEstPseudo) and less so against $\tau_{1,\mathrm{DM}}$ (\resMisspecRhoDm), so $\hat\tau_1$ can rank subjects when it cannot measure timing.
+Adding a first-order sensor lag of $10$\,min to the fitted Bergman model lowers the bias to \resPtLagBias{}\,min (pseudo-true median \resPtLagMedianPseudo{}\,min against \resPtLagMedianDm{}\,min for the generator) without removing it, and the intervals still cover their pseudo-true value in \resPtLagCoversPseudo{} of \resPtLagBounded{} cases.
+An independent second draw of generator parameters gives the same picture (bias \resDmDrawOneBias{}\,min, pseudo-true covered in \resDmDrawOneCoversPseudo{} of \resPtBounded), and with a logging error of CV $0.25$ the intervals cover the pseudo-true value in \resDmCvCoversPseudo{} of \resDmCvN. We did not run a Dalla Man-on-Dalla-Man replica.

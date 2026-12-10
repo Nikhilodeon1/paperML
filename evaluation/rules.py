@@ -170,8 +170,13 @@ def rank(rows, key) -> float:
                            [math.log(r["profiles"][key]["truth"]) for r in rows])[0])
 
 
-def complete_rows(name: str) -> list[dict] | None:
-    """The rows of a registered sweep, or None unless it is complete."""
+def complete_rows(name: str, intervals: bool = True) -> list[dict] | None:
+    """The rows of a registered sweep, or None unless it is complete.
+
+    `intervals=False` is only for a caller that reads point estimates: it skips the check on interval classification.
+    Without noise a profile can be narrower than the grid spacing; then no grid point lies below the threshold and the
+    stored endpoints are not an interval.
+    """
     if name in manifest.other_sweeps():
         if not manifest.is_complete(manifest.check_other(name)):
             return None
@@ -183,7 +188,7 @@ def complete_rows(name: str) -> list[dict] | None:
     if not manifest.is_complete(manifest.check(config)):
         return None
     rows = _rows(config)
-    if manifest.spurious_bounded(rows):
+    if intervals and manifest.spurious_bounded(rows):
         raise RuntimeError(f"{name}: a profile is classed bounded with no in-box point below the threshold")
     return rows
 
@@ -192,8 +197,8 @@ class _Waiting(Exception):
     pass
 
 
-def _need(name: str) -> list[dict]:
-    rows = complete_rows(name)
+def _need(name: str, intervals: bool = True) -> list[dict]:
+    rows = complete_rows(name, intervals)
     if rows is None:
         raise _Waiting(name)
     return rows
@@ -282,7 +287,7 @@ def _e_r10():
 
 def _dm_numbers(suffix: str) -> dict:
     noisy = {r["subject_id"]: r for r in _need(f"dm_cgm{suffix}")}
-    clean = {r["subject_id"]: r for r in _need(f"dm_clean{suffix}")}
+    clean = {r["subject_id"]: r for r in _need(f"dm_clean{suffix}", intervals=False)}  # theta_ml only
     ids = sorted(noisy)
     pseudo = {i: math.exp(clean[i]["theta_ml"]["log_tau1"]) for i in ids}
     truth = {i: noisy[i]["profiles"]["log_tau1"]["truth"] for i in ids}

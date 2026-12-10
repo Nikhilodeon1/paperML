@@ -148,19 +148,20 @@ def cohort_results_table() -> None:
     label = {"cgmacros": "CGMacros", "shanghai": "Shanghai", "hall": "Standardized meals"}
     for cohort in ("cgmacros", "shanghai", "hall"):
         for box in (1.0, 2.0):
+            from evaluation import rules
             fisher = ladder.a4_results("iauc", box, cohort=cohort)
-            profile = profile_lik.summarize({**profile_lik.default_config(), "objective": "iauc",
-                                             "bounds_scale": box, "cohort": cohort})
-            if not fisher or not profile.get("n_subjects"):
+            sweep = f"iauc_box{box:g}" if cohort == "cgmacros" else f"iauc_{cohort}_box{box:g}"
+            converged = rules.complete_rows(sweep)                  # converged profiles; one bound tolerance
+            if not fisher or not converged:
                 continue
-            n = len(fisher)
-            pinned = {p: np.mean([r["fit"]["at_bound"].get(p) is not None for r in fisher.values()])
-                      for p in ("insulin_sensitivity", "gastric_emptying", "carb_absorption")}
+            n = len(converged)
+            keys = ("insulin_sensitivity", "gastric_emptying", "carb_absorption")
+            pinned = {p: np.mean([r["distance_to_bound"][p] <= rules.INTERIOR for r in converged]) for p in keys}
+            par = {p: {"fraction": rules.n_bounded(converged, p) / n} for p in keys}
+            interior = {p: len(rules.interior(converged, p)) for p in keys}
             cos = np.array([ladder.trade_off_cosine(r["timing_block"]["weak_direction"],
                                                     r["theta_ml"]["gastric_emptying"],
                                                     r["theta_ml"]["carb_absorption"]) for r in fisher.values()])
-            par = profile["parameters"]
-            interior = profile["interior_for_parameter"]
             rows.append(
                 f"{label[cohort]} & ${box:g}\\times$ & {n} & {_pct(pinned['insulin_sensitivity'])} / "
                 f"{_pct(pinned['gastric_emptying'])} / {_pct(pinned['carb_absorption'])} & "
@@ -174,9 +175,10 @@ def cohort_results_table() -> None:
            "$|\\cos|\\ge0.8$ (\\%) \\\\\n"
            " & & & $\\SI$ / $\\ke$ / $\\ka$ & $\\SI$ / $\\ke$ / $\\ka$ & & \\\\\n\\midrule\n" + "\n".join(rows) +
            "\n\\bottomrule\n\\end{tabular}\n\\caption{Replication of the identifiability result on three cohorts, "
-           "iAUC objective. The last column is the share of subjects whose weakest timing Fisher direction has "
-           "an absolute cosine of at least $0.8$ with the exchange direction. Interior counts are subjects whose "
-           "estimate of the parameter is more than one percent of the box width from both bounds.}\n"
+           "iAUC objective, converged profiles. An estimate is on a bound when it lies within one percent of the box width "
+           "of a bound, so the interior counts are the complement. The last column, from the first-stage fits, is the share of "
+           "subjects whose weakest timing Fisher direction has "
+           "an absolute cosine of at least $0.8$ with the exchange direction.}\n"
            "\\label{tab:cohortresults}\n\\end{table}\n")
     _write("cohort_results.tex", tex)
 
@@ -258,7 +260,7 @@ def plan_table(verdicts: dict) -> None:
              "\\midrule", "\\multicolumn{2}{l}{\\emph{Held-out prediction}} \\\\"] + prediction + [
              "\\bottomrule", "\\end{tabularx}",
              "\\caption{The ten hypotheses fixed in version control before any analysis was run, with the outcome of each "
-             "rule as computed under the protocol the plan specified. Of the five primary endpoints "
+             "rule as computed under the protocol the plan specified. Each row states the claim the plan expected, so ``met'' means the claim held and ``not met'' that it did not. Of the five primary endpoints "
              f"($\\dagger$), {NUMBER_WORDS[tally['not met']]} were not met, {NUMBER_WORDS[tally['met']]} was met, and "
              f"{NUMBER_WORDS[tally['inconclusive']]} was inconclusive. The timing of the plan is reported by the authors "
              "and cannot be checked under anonymous review. Every analysis not listed here is exploratory, and the "

@@ -44,6 +44,14 @@ COORDS = (("tau1", "log_tau1"), ("p", "log_p"))
 # R7 and R8
 # --------------------------------------------------------------------------------------------------
 
+def _median_ci(values, *seed_parts) -> list[float]:
+    """Percentile bootstrap interval of a median over subjects (its own random stream, so no other interval moves)."""
+    values = np.asarray(values, dtype=float)
+    rng = _rng(*seed_parts)
+    draws = np.median(values[rng.integers(0, len(values), size=(N_BOOT, len(values)))], axis=1)
+    return [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))]
+
+
 def _config(replica: dict | None, steps: int) -> dict:
     return _coords({"steps": steps, **({"replica": replica} if replica else {})})
 
@@ -187,7 +195,8 @@ def peak_trace_vs_parameters(replica: dict) -> dict:
             fl = np.array([r[floor_key] for r in rows])
             ratio = fit / fl
             out[f"{cell}_{kind}"] = {"median_fit": float(np.median(fit)), "median_floor": float(np.median(fl)),
-                                     "median_ratio": float(np.median(ratio))}
+                                     "median_ratio": float(np.median(ratio)),
+                                     "median_ratio_ci95": _median_ci(ratio, f"r9ratio{cell}{kind}", json.dumps(replica, sort_keys=True))}
             point = _spearman(timing, ratio)
             draws = []
             for _ in range(N_BOOT):

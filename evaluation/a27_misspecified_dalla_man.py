@@ -51,8 +51,11 @@ def _seed_for(sid: str, salt: str = "a27_dm_v1") -> int:
     return int.from_bytes(h[:8], "little") % (2**32 - 1)
 
 
-def _sample_dm_params(sid: str) -> dict:
-    rng = np.random.default_rng(_seed_for(sid, "a27_dm_params"))
+def _sample_dm_params(sid: str, draw: int = 0) -> dict:
+    """One parameter draw per subject. Draw 0 is the stream of every earlier run; draw k > 0 is an independent
+    draw from the same distribution (decision rule R23)."""
+    salt = "a27_dm_params" if draw == 0 else f"a27_dm_params_draw{draw}"
+    rng = np.random.default_rng(_seed_for(sid, salt))
     vmx = float(np.clip(0.047 * np.exp(rng.normal(0.0, 0.25)), 0.015, 0.120))
     kabs = float(np.clip(0.045 * np.exp(rng.normal(0.0, 0.25)), 0.022, 0.090))
     kmax = float(np.clip(0.0558 * np.exp(rng.normal(0.0, 0.20)), 0.032, 0.095))

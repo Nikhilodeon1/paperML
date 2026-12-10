@@ -560,6 +560,9 @@ def _phase13_macros(p13: dict) -> dict:
                                  ("median_ka_log_error", "Ka", ".2f"), ("floor_exact_median", "FloorExact", ".0f")):
             if d.get(field) is not None:
                 m[f"resPvp{tag}{name}"] = {"value": d[field], "fmt": fmt}
+        if d.get("median_ratio_to_floor_ci95"):
+            m[f"resPvp{tag}RatioLow"] = {"value": d["median_ratio_to_floor_ci95"][0], "fmt": ".2f"}
+            m[f"resPvp{tag}RatioHigh"] = {"value": d["median_ratio_to_floor_ci95"][1], "fmt": ".2f"}
         for x, xname in (("rms", "Rms"), ("timing", "Timing"), ("si", "SI")):
             for y, yname in (("mae", "Mae"), ("ratio", "Ratio")):
                 c = d.get(f"spearman_{x}_{y}")
@@ -681,6 +684,9 @@ def _phase14_macros(p14: dict) -> dict:
                 m[f"resFloor{name}{tag}{word}Fit"] = {"value": c["median_fit"], "fmt": fmt}
                 m[f"resFloor{name}{tag}{word}Floor"] = {"value": c["median_floor"], "fmt": fmt}
                 m[f"resFloor{name}{tag}{word}Ratio"] = {"value": c["median_ratio"], "fmt": ".2f"}
+                if c.get("median_ratio_ci95"):
+                    m[f"resFloor{name}{tag}{word}RatioLow"] = {"value": c["median_ratio_ci95"][0], "fmt": ".2f"}
+                    m[f"resFloor{name}{tag}{word}RatioHigh"] = {"value": c["median_ratio_ci95"][1], "fmt": ".2f"}
                 rho = c["spearman_timing_ratio"]
                 m[f"resFloor{name}{tag}{word}Rho"] = _ci(rho["estimate"], rho["ci95"][0], rho["ci95"][1], ".2f")
         for kind, name in (("peak", "Peak"), ("trace", "Trace")):

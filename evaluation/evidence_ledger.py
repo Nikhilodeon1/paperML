@@ -15,12 +15,15 @@ import subprocess
 from collections import defaultdict
 
 from evaluation.results_io import ROOT
+from evaluation.tmlr_build import DEFINING, GENERATED
 
 PAPER = ROOT / "paper"
 OUT = PAPER / "ledger" / "EVIDENCE_LEDGER.md"
-SKIP = {"results_macros.tex", "pending_macros.tex", "preamble_defs.tex"}
+# Every generated file is skipped as a place where macros are used. The defining files are read in order, so a value
+# renewed by a later file (the converged-protocol reruns) replaces the earlier one, as in LaTeX.
+SKIP = set(GENERATED)
 USE = re.compile(r"\\(res[A-Za-z]+)")
-DEFINE = re.compile(r"\\newcommand\{\\(res[A-Za-z]+)\}\{(.*?)\}\s*(?:%\s*(\S+))?\s*$", re.M)
+DEFINE = re.compile(r"\\(newcommand|renewcommand|providecommand)\{\\(res[A-Za-z]+)\}\{((?:[^{}]|\{[^{}]*\})*)\}(?:[ \t]*%[ \t]*(\S+))?", re.M)
 
 # the analysis each macro family comes from (prefix matches, first hit wins)
 FAMILY = [("resVerdict", "hypothesis verdicts (evaluation/hypotheses.py)"), ("resCount", "verdict tallies"),
@@ -44,7 +47,12 @@ def family(name: str) -> str:
 
 
 def main() -> int:
-    values = {n: (v.strip(), s) for n, v, s in DEFINE.findall((PAPER / "results_macros.tex").read_text(encoding="utf-8"))}
+    values = {}
+    for name in DEFINING:
+        for kind, n, v, s in DEFINE.findall((PAPER / name).read_text(encoding="utf-8")):
+            if kind == "providecommand" and n in values:          # \providecommand does nothing if already defined
+                continue
+            values[n] = (v.strip(), s or name.replace(".tex", ""))
     used: dict[str, set[str]] = defaultdict(set)
     for path in sorted(PAPER.glob("*.tex")):
         if path.name in SKIP:

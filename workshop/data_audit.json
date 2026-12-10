@@ -1,0 +1,14 @@
+{
+  "dexcom_linear_triples_pct": 83.22016103028888,
+  "meal_types": {
+    "breakfast": 436,
+    "dinner": 455,
+    "lunch": 435,
+    "snack": 314
+  },
+  "meals": 1640,
+  "subjects": 45,
+  "subjects_dexcom": 45,
+  "windows_mostly_libre": 30,
+  "windows_with_libre": 52
+}

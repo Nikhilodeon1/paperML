@@ -6,7 +6,7 @@ and a design that reads in grayscale (marker shape, line style and fill carry th
 Colours are dark enough for a contrast of at least 4.5:1 on white.
 
 Every number a figure shows is computed here from the stored results; the numbers that the text quotes are written to
-`workshop_b2e/figure_numbers.json` and enter the paper as macros.
+`workshop/figure_numbers.json` and enter the paper as macros.
 
 Run:  python -m evaluation.figs_workshop
 """
@@ -18,8 +18,8 @@ import numpy as np
 
 from evaluation.results_io import RESULTS, ROOT
 
-OUT = ROOT / "workshop_b2e" / "figures"
-NUMBERS = ROOT / "workshop_b2e" / "figure_numbers.json"
+OUT = ROOT / "workshop" / "figures"
+NUMBERS = ROOT / "workshop" / "figure_numbers.json"
 BLUE, ORANGE, GREEN, PURPLE, GREY, BLACK = "#00589B", "#A8420A", "#00704A", "#6B2D7A", "#595959", "#111111"
 COLUMN, FULL = 3.0, 6.2          # inches; included at 0.9 of the column and at 0.9 of the text width
 NUM: dict = {}
@@ -145,7 +145,8 @@ def figure_what_the_area_sees():
                         fontsize=9, color="white", fontweight="bold")
     for name, (ke, ka) in PAIRS.items():
         ax.plot(ke * 100, ka * 100, marker="o", ms=6, mfc="white", mec=BLACK, mew=1.0, ls="none")
-        ax.annotate(name, (ke * 100, ka * 100), xytext=(3, 3), textcoords="offset points", fontsize=9, fontweight="bold", color="white")
+        offset = (-11, 4) if name == "A" else (3, 3)                 # A sits at the right edge of the panel
+        ax.annotate(name, (ke * 100, ka * 100), xytext=offset, textcoords="offset points", fontsize=9, fontweight="bold", color="white")
     ax.set_xlabel(r"gastric emptying $k_e$ ($10^{-2}$ min$^{-1}$)")
     ax.set_ylabel(r"absorption $k_a$ ($10^{-2}$ min$^{-1}$)")
     cb = fig.colorbar(mesh, ax=ax, location="top", pad=0.03, fraction=0.075, aspect=18, ticks=[4100, 4500, 4900, 5200])
@@ -178,20 +179,18 @@ def figure_what_the_area_sees():
     ax.set_xlabel("minutes after the meal")
     ax.set_ylabel("vs. B (mg dL$^{-1}$)")
     ax.text(0.97, 0.06, r"grey band: $\pm$1 noise sd", transform=ax.transAxes, ha="right", va="bottom", fontsize=9, color=GREY)
-    # (c) Fisher eigenvalues under the iAUC, three cohorts
+    # (c) Fisher eigenvalues of the one cohort the paper reports: under the iAUC and under the trace
     ax = fig.add_subplot(gs[:, 2])
-    fills = {"cgmacros": ("#FFFFFF", ""), "shanghai": ("#BDBDBD", ""), "hall": ("#7A7A7A", "")}
-    labels = {"cgmacros": "CGMacros", "shanghai": "Shanghai", "hall": "Hall"}
-    width = 0.2
+    width = 0.3
     drawn = False
-    sets = [(cohort, "iauc", fills[cohort][0], "") for cohort in fills] + [("cgmacros", "trace", "#FFFFFF", "////")]
+    sets = [("cgmacros", "iauc", "#FFFFFF", ""), ("cgmacros", "trace", "#FFFFFF", "////")]
     for j, (cohort, objective, face, hatch) in enumerate(sets):
         rows = a4_results(objective, 1.0, cohort=cohort)
         if not rows:
             continue
         ev = np.array([r["fisher"]["eigenvalues"] for r in rows.values()])
         for i in range(3):
-            bp = ax.boxplot(np.log10(np.maximum(ev[:, i], 1e-16)), positions=[i + (j - 1.5) * width * 1.15], widths=width,
+            bp = ax.boxplot(np.log10(np.maximum(ev[:, i], 1e-16)), positions=[i + (j - 0.5) * width * 1.15], widths=width,
                             patch_artist=True, showfliers=False, medianprops={"color": BLACK, "lw": 1.2},
                             whiskerprops={"lw": 0.8}, capprops={"lw": 0.8}, boxprops={"lw": 0.8})
             bp["boxes"][0].set(facecolor=face, edgecolor=BLACK, hatch=hatch)

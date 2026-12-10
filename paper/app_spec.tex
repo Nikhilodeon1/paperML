@@ -2,15 +2,14 @@
 \label{app:spec}
 
 This appendix is generated from the code that ran: the constants, bounds, solver settings and loss terms are
-read out of the modules that execute during inference, so it cannot disagree with what was computed.
+read out of the modules that execute during inference, so the constants and settings listed are those used in the fits. The equations of Section~\ref{sec:model} are the part of the model that carries the postprandial dynamics; the remaining terms of the executed code are described below.
 
 \subsection{State, parameters and constants}
 
 The engine's state vector has twenty-one entries, of which eight are evolved in this stage: glucose,
 insulin, insulin action, stomach and gut glucose, glycogen, ketones and cumulative energy expenditure. The
 postprandial dynamics of glucose are carried by the first five (Section~\ref{sec:model}); the others
-enter the glucose equation only through terms that are numerically negligible for the initial state used
-(a glycogen level far above the threshold of the ketone drive).
+enter the glucose equation only through liver-output and fasting terms that are not shown in Eq.~\eqref{eq:glucose}. They change simulated glucose by less than \resHiddenOne\,mg\,dL$^{-1}$ over a window at the corners and center of the primary box, and by up to \resHiddenTwo{} and \resHiddenFour\,mg\,dL$^{-1}$ at corners of the boxes twice and four times as wide, where simulated glucose can fall far below the basal value; every fit includes them.
 
 \begin{table}[h]
 \centering\small
@@ -39,7 +38,7 @@ positive part $[x]_+^{\beta}=\beta^{-1}\log(1+e^{\beta x})$ with $\beta=10$,
 \iauc&=\int_{0}^{T}[G-\bar G_{\mathrm{pre}}]_+^{\beta}\,dt \quad (\text{trapezoid on the sample grid}),\\
 \mathrm{centroid}&=\int_0^T t\,[G-\bar G_{\mathrm{pre}}]_+^{\beta}\,dt\Big/\iauc,
 \end{align}
-and the trace is the vector of $[G-\bar G_{\mathrm{pre}}]_+^{\beta}$ at the samples of the window, of
+and the trace is the vector of the signed excursion $G-\bar G_{\mathrm{pre}}$ (no positive part) at the samples of the window, of
 length $T=180$\,min for CGMacros and Shanghai and $145$\,min for the cohort with standardized meals. The
 Shanghai trace uses every third sample, the real $15$-minute measurements.
 
@@ -52,8 +51,7 @@ observables, with frozen $\sigma_k$ and, for the trace, frozen autocorrelation $
 
 \subsection{Profile likelihood}
 
-The trace profiles of Section~\ref{sec:more} use the converged protocol described there. The other profiles in this
-version of the analysis, including all iAUC profiles, use the following earlier protocol.
+The profiles of Sections~\ref{sec:timing} to~\ref{sec:more} use the converged protocol of Section~\ref{sec:more}: L-BFGS-B at every grid point, a $29$-point grid, polished estimates, and a restart from two other points where the line search fails; rate-coordinate profiles stop the grid at the box edge. The checks of Appendix~\ref{apx:numerics} and the profiles restricted to feasible rates use the following earlier protocol.
 For each parameter the grid has $15$ log-spaced points over the box. At every point the other parameters
 are re-optimized with $100$ Adam steps in log coordinates started from the estimate (a warm start that keeps
 the inner optimum on one branch). The reference level is the lower of the loss at the estimate and the lowest

@@ -84,30 +84,30 @@ the linter, the number check and the full test suite, and tag one commit. I repo
    references only after you have done both.
 5. **One outside reader** for the abstract and Section 5.
 6. **Anonymity:** tell me the names and strings to forbid so I can build and check the anonymous package. It must leave
-   out git history, `*.failed.json`, `results_return/logs`, and `workshop_b2e/`, some of which contain your local user
+   out git history, `*.failed.json`, `results_return/logs`, and `workshop/`, some of which contain your local user
    path.
 7. **Submit** once there are no `[pending]` cells, no undefined references, and the checks in step 7 pass.
 
 ## Bench2Evidence short paper (due 1 December, anywhere on Earth = 2 December, 3:59 am PST)
 
 1. **Create an OpenReview profile now.** The venue warns that new profiles can take time to be approved.
-2. When the sweeps listed in `workshop_b2e/SUBMISSION_CHECKLIST.md` are complete, download the pod archives into
+2. When the sweeps listed in `workshop/checklist_b2e.md` are complete, download the pod archives into
    `paperML` and tell me. I merge them and run:
 
    ```powershell
-   python workshop_b2e/ws_numbers.py
+   python workshop/ws_numbers.py
    ```
 
    ```powershell
-   python workshop_b2e/build.py
+   python workshop/build.py b2e
    ```
 
    ```powershell
-   python workshop_b2e/package.py
+   python workshop/package.py b2e
    ```
 
    The first command stops if a sweep is incomplete or a sentence of the paper stops being true.
-3. Confirm the AI-use paragraph, rewrite the passages in `workshop_b2e/author_pass.md`, and submit
-   `workshop_b2e/submission/Anonymous.pdf`. **Never submit `Draft.pdf`.**
+3. Confirm the AI-use paragraph, rewrite the passages in `workshop/author_pass_caleai.md`, and submit
+   `workshop/submission/b2e/Anonymous.pdf`. **Never submit `Draft.pdf`.**
 
-Details and risks: `workshop_b2e/SUBMISSION_CHECKLIST.md`.
+Details and risks: `workshop/checklist_b2e.md`.
