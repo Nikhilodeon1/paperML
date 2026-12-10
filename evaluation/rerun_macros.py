@@ -114,6 +114,8 @@ def build() -> dict[str, str]:
         chunk = [ranked[i] for i in part]
         inner = rules.interior(chunk, SI)
         num(f"resSynthTercileSI{word}", 100 * rules.n_bounded(inner, SI) / len(inner))
+        num(f"resSynthTercileSI{word}Count", rules.n_bounded(inner, SI))
+        num(f"resSynthTercileSI{word}N", len(inner))
     for sweep, word in (("iauc_rep_s0", "One"), ("iauc_rep_noise0.5", "Half"), ("iauc_rep_noise0.25", "Quarter")):
         inner = rules.interior(need(sweep), SI)
         num(f"resNoise{word}IaucSI", 100 * rules.n_bounded(inner, SI) / len(inner))
@@ -124,7 +126,10 @@ def build() -> dict[str, str]:
     num("resExactSIPinned", on_bound(exact_rows, SI))
     num("resExactSIN", len(exact_rows))
     num("resPertBaseSIBounded", 100 * base["bounded_interior"] / base["interior"])
+    # x_gain (p3) enters only through the product gamma * p3 * S_I, so its perturbations repeat those of
+    # insulin_secretion exactly (third mock review); they are counted once.
     material = 0
+    met = []
     worst_cover = worst_shift = 0.0
     bounded_rates = 0
     for constant in PERTURBED:
@@ -132,7 +137,9 @@ def build() -> dict[str, str]:
             block = rules._si_block(need(f"iauc_pert_{constant}_{factor:g}"))
             cover_move = abs(block["coverage_pct"] - base["coverage_pct"])
             shift_move = abs(block["shift"] - base["shift"])
-            material += cover_move >= 15 or shift_move >= 0.2
+            if constant != "x_gain" and (cover_move >= 15 or shift_move >= 0.2):
+                material += 1
+                met.append((constant, factor))
             bounded_rates += sum(block["rate_bounded"])
             if constant in ("glucose_effectiveness", "x_decay", "insulin_clearance"):
                 worst_cover, worst_shift = max(worst_cover, cover_move), max(worst_shift, shift_move)
@@ -140,7 +147,10 @@ def build() -> dict[str, str]:
                 num("resPertGammaDownSIBounded", 100 * block["bounded_interior"] / block["interior"])
                 num("resPertGammaDownSICover", block["coverage_pct"])
     num("resPertNMaterial", material)
-    num("resPertNTotal", 10)
+    num("resPertNTotal", 2 * (len(PERTURBED) - 1))
+    names = {"glucose_effectiveness": "$p_1$", "x_decay": "$p_2$", "insulin_clearance": "$n$",
+             "insulin_secretion": "$\\gamma p_3$"}
+    m["resPertMetList"] = ", ".join(f"{names[c]} times ${f:g}$" for c, f in met) or "none"
     num("resPertRatesBounded", bounded_rates)
     num("resPertPOnePTwoNMaxCover", worst_cover)
     num("resPertPOnePTwoNMaxShift", worst_shift, ".2f")
@@ -225,6 +235,8 @@ def build() -> dict[str, str]:
     extra_macros(m)
     from evaluation import stage4
     m.update(stage4.macros())              # Stage 4: groups whose sweeps are not complete are skipped
+    from evaluation import stage5
+    m.update(stage5.macros())              # Stage 5: read from results/stage5_outcomes.json
     return m
 
 

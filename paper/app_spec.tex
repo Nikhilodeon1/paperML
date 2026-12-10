@@ -1,34 +1,45 @@
 \section{Model and estimation specification}
 \label{app:spec}
 
-This appendix is generated from the code that ran: the constants, bounds, solver settings and loss terms are
-read out of the modules that execute during inference, so the constants and settings listed are those used in the fits. The equations of Section~\ref{sec:model} are the part of the model that carries the postprandial dynamics; the remaining terms of the executed code are described below.
+The constants, bounds, and solver settings in this appendix are exported by a script from the modules that run during inference (Table~\ref{tab:spec}).
 
-\subsection{State, parameters and constants}
+\subsection{Full vector field}
 
-The engine's state vector has twenty-one entries, of which eight are evolved in this stage: glucose,
-insulin, insulin action, stomach and gut glucose, glycogen, ketones and cumulative energy expenditure. The
-postprandial dynamics of glucose are carried by the first five (Section~\ref{sec:model}); the others
-enter the glucose equation only through liver-output and fasting terms that are not shown in Eq.~\eqref{eq:glucose}. They change simulated glucose by less than \resHiddenOne\,mg\,dL$^{-1}$ over a window at the corners and center of the primary box, and by up to \resHiddenTwo{} and \resHiddenFour\,mg\,dL$^{-1}$ at corners of the boxes twice and four times as wide, where simulated glucose can fall far below the basal value; every fit includes them.
+The simulation starts $30$\,min before the meal and ends $180$\,min after it; as in the main text, time $t$ is measured from the meal.
+Besides the five states of Section~\ref{sec:model}, three states change during a simulation: liver glycogen $\Gamma$ (g), blood ketones $K$ (mmol\,L$^{-1}$), and cumulative energy expenditure $E$ (kcal).
+With $[x]_+=\beta^{-1}\log(1+e^{\beta x})$ for $\beta=10$, the logistic function $\sigma$, a fasting indicator $\phi=\sigma(10-I)$, and a low-glycogen indicator $\lambda=\sigma\bigl((350-\Gamma)/25-3\bigr)$, the full system is
+\begin{align}
+\dot Q_1 &= -\ke Q_1 + u(t), \qquad \dot Q_2 = \ke Q_1 - \ka Q_2, \nonumber\\
+\dot G &= -(p_1+X)\,G + p_1 G_b + \frac{\ka Q_2}{V_g}
+  + \underbrace{a_h[C-C_h]_+}_{\text{hepatic output}}
+  - \underbrace{0.6\,\phi\lambda}_{\text{ketogenic drain}}
+  + \underbrace{0.08\,\phi\,[G_n-G]_+}_{\text{gluconeogenesis}}, \nonumber\\
+\dot I &= -n(I-I_b) + \gamma[G-G_b]_+, \qquad
+\dot X = -p_2 X + p_3\,\SI\,(1-c_{\mathrm{circ}})(I-I_b), \label{eq:full}\\
+\dot\Gamma &= a_\Gamma\,\sigma\bigl(10(I-I_\Gamma)\bigr) - 0.14\,\phi, \qquad
+\dot K = a_K\,\phi\lambda - d_K(K-0.1), \qquad \dot E = \mathrm{RMR}. \nonumber
+\end{align}
+The meal input is $u(t)=M\,(s_m\sqrt{2\pi})^{-1}\exp\bigl(-t^2/(2s_m^2)\bigr)$ with glucose mass $M=1000\,f_c\,c/(1+0.08\,b+0.005\,f)$\,mg for $c$ grams of carbohydrate, $f$ of fat, and $b$ of fiber.
+The cortisol level $C=\max\bigl(4,\,9.5+5\cos(2\pi(h-8)/24)\bigr)\,\mu$g\,dL$^{-1}$ is held at its value for the meal's clock hour $h=8$, which gives $C=14.5$, below the threshold $C_h=15$, so the hepatic term is at most $10^{-4}$\,mg\,dL$^{-1}$\,min$^{-1}$.
+The initial state is $G=G_b$, $I=I_b$, $X=Q_1=Q_2=0$, $\Gamma=450$\,g, $K=0.1$\,mmol\,L$^{-1}$, and $E=0$.
+The circadian amplitude $c_{\mathrm{circ}}$ is $0$ in every fit, and $E$ feeds back into nothing.
+The remaining symbols and their values are in Table~\ref{tab:spec}.
+
+The three added terms of $\dot G$ depend on $G$, $I$, $\Gamma$, and the clock, and never on $Q_1$ or $Q_2$.
+The gut rates therefore enter the glucose equation only through the appearance rate $\ka Q_2$, whose transfer function from $u$ is symmetric in $(\ke,\ka)$, so Proposition~\ref{prop:exchange} holds for the full system~\eqref{eq:full}.
+The added terms change simulated glucose by less than \resHiddenOne\,mg\,dL$^{-1}$ over a window at the corners and center of the primary box, and by up to \resHiddenTwo{} and \resHiddenFour\,mg\,dL$^{-1}$ at corners of the boxes twice and four times as wide, where simulated glucose can fall far below the basal value; every fit includes them.
+For the trace coordinates the solver uses an equivalent realization of the gut, $\dot x_1=x_2$, $\dot x_2=-\ke\ka\,x_1-(\ke+\ka)\,x_2+u(t)$ with appearance rate $\ke\ka\,x_1$, which depends on the rates only through their sum and product and so has no square root at $\ke=\ka$.
 
 \begin{table}[h]
 \centering\small
 \input{spec_table}
-\caption{Upper block: the free parameters (rows one to three) and the non-fitted parameters of the model, with
-reference population values and inference bounds; body weight $W$ is populated from each subject's recorded weight
-rather than held constant across subjects (the listed $78$\,kg is the reference-profile default). Lower block: the fixed constants.}
+\caption{Parameters of Eq.~\eqref{eq:full}. Upper block: the three free parameters with their primary boxes, and the fixed parameters at their population values; $W$ is each subject's recorded weight ($78$\,kg is the default when none is recorded). Lower block: fixed constants.}
 \label{tab:spec}
 \end{table}
 
-\paragraph{Meal input.}
-A meal of $c$ grams of carbohydrate, $f$ of fat, and $b$ of fiber delivers a glucose mass
-$M=0.9\cdot 1000\,c\,/(1+0.08\,b+0.005\,f)$\,mg as a Gaussian rate pulse of width $2$\,min centered on the
-meal, integrating to $M$. The simulation lasts $210$\,min with the meal at $30$\,min and is saved every
-$5$\,min.
-
 \paragraph{Solver.}
 Tsit5 with a PID step-size controller (relative and absolute tolerance $10^{-4}$, at most $10^{4}$ steps),
-differentiated by reverse mode through the solver, in double precision.
+differentiated by reverse mode through the solver, in double precision, saved every $5$\,min.
 
 \subsection{Observables and loss}
 
@@ -50,15 +61,18 @@ $\tfrac12\sum_k r_k^2/\sigma_k^2$ over residuals $r_k$ of the stacked, weighted 
 observables, with frozen $\sigma_k$ and, for the trace, frozen autocorrelation $\rho$.
 
 \subsection{Profile likelihood}
+\label{app:profile}
 
-The profiles of Sections~\ref{sec:timing} to~\ref{sec:more} use the converged protocol of Section~\ref{sec:more}: L-BFGS-B at every grid point, a $29$-point grid, polished estimates, and a restart from two other points where the line search fails; rate-coordinate profiles stop the grid at the box edge. The checks of Appendix~\ref{apx:numerics} and the profiles restricted to feasible rates use the following earlier protocol.
-For each parameter the grid has $15$ log-spaced points over the box. At every point the other parameters
-are re-optimized with $100$ Adam steps in log coordinates started from the estimate (a warm start that keeps
-the inner optimum on one branch). The reference level is the lower of the loss at the estimate and the lowest
-profile value, so an estimate that is not an optimum is flagged and not silently moved. A grid point whose
-inner loss fell by more than $0.05$ over the last quarter of the steps is counted as unsettled and reported
-(it overstates the profile there, which flatters identifiability). For $\ke$ and $\ka$ six further points
-extend the grid to four times the upper bound; they enter no classification.
+Every profile in the main text uses the following procedure.
+The estimate is first refined by L-BFGS-B from six starting points (the estimate and five seeded random points in the box), and the best of these is kept.
+Each parameter is then fixed in turn at the $29$ points of a grid that is evenly spaced in log coordinates over the box.
+At every grid point L-BFGS-B minimizes over the other two parameters, working outward from the estimate and starting from the optimum at the neighboring grid point; where it stops without converging, it is run again from the points a quarter and three quarters of the way across the box, and the lowest value is kept.
+Rate-coordinate profiles stop the grid at the box edge.
+The reference level is the lower of the loss at the estimate and the lowest profile value.
+The interval is the set of grid values whose profile lies within $\delta=1.92$ of the reference, with linear interpolation between grid points; a side is open when the profile stays below the threshold up to the box edge.
+
+The tolerance check of Appendix~\ref{apx:numerics} and the profiles restricted to feasible rates use a cheaper procedure: a $15$-point grid, and $100$ Adam steps in log coordinates at each grid point, started from the estimate.
+A grid point whose inner loss fell by more than $0.05$ over the last quarter of those steps is counted as unsettled and reported, because it overstates the profile there.
 
 \subsection{Coordinates}
 
@@ -66,18 +80,21 @@ In $(\log\SI,\log\tau_1,\log p)$ the box is the rectangular hull of the image of
 deliberately: a tighter box would cut into the likelihood and manufacture identifiability), and the real-pole
 condition $\log p\le2\log\tau_1-\log 4$ is enforced by projection onto the tied-rate boundary $\ke=\ka$. Every
 coordinate fit records whether its implied rates fall inside the original box and whether it is on the
-boundary. The canonical engine integrates directly in $(\ke+\ka,\ke\ka)$ and never takes a square root of
-the rates.
+boundary.
 
-\subsection{Replica and synthetic study}
+\subsection{Replicas}
 
 The replica noise is first-order autoregressive with the lag-one correlation and innovation standard
 deviation of the residual of the real maximum-likelihood fit; when that estimate is unstable (innovation
 standard deviation outside $0.5$ to $60$\,mg\,dL$^{-1}$) the fallback is a marginal standard deviation of
-$10$\,mg\,dL$^{-1}$ and a correlation of $0.7$. Carbohydrate error is $\log$-normal,
-$\exp(\mathcal N(-\sigma^2/2,\sigma^2))$ with $\sigma^2=\log(1+\mathrm{CV}^2)$, so it has unit mean. The
-synthetic study draws $\SI$, $\ke$ and $\ka$ uniformly and independently over the box, at least $5\%$ of its
+$10$\,mg\,dL$^{-1}$ and a correlation of $0.7$, which was needed for \resNoiseFallback{} of the \resNoiseFallbackN{} CGMacros subjects. Carbohydrate error is $\log$-normal,
+$\exp(\mathcal N(-\sigma^2/2,\sigma^2))$ with $\sigma^2=\log(1+\mathrm{CV}^2)$, so it has unit mean, drawn independently for each meal. The
+random-truth replicas draw $\SI$, $\ke$ and $\ka$ uniformly and independently over the box, at least $5\%$ of its
 width from either bound, with a stream seeded by the subject and the seed.
+
+\paragraph{Regression calibration.}
+For a subject with logged loads $W_j=X_j U_j$ and known $\sigma^2$, $\log X_j$ is taken as normal across the subject's meals with mean $\mu=\overline{\log W}+\sigma^2/2$ and variance $v=\max(s^2_{\log W}-\sigma^2,\,v_{\min})$, where $s^2_{\log W}$ is the sample variance of the log loads.
+Each load is replaced by its conditional mean, $\exp\bigl(\mu+w(\log W_j+\sigma^2/2-\mu)+v(1-w)/2\bigr)$ with $w=v/(v+\sigma^2)$, which shrinks every log load toward the subject's mean.
 
 \subsection{Second model class}
 
@@ -86,6 +103,10 @@ compartments, delayed insulin action on endogenous production, a subcutaneous gl
 double precision with relative and absolute tolerance $10^{-6}$. The six fitted parameters and their boxes
 are in Table~\ref{tab:dm}; the basal glucose is the subject's mean pre-meal CGM value and the insulin
 secretion slope is fixed.
+
+When the Dalla Man model generates replicas, each subject's parameters are drawn once per seed:
+$V_{mx}=0.047\,e^{z_1}$, $k_{abs}=0.045\,e^{z_2}$, $k_{max}=0.0558\,e^{z_3}$, and $k_{min}=0.028\,e^{z_4}$ with independent $z_1,z_2,z_4\sim\mathcal N(0,0.25^2)$ and $z_3\sim\mathcal N(0,0.2^2)$, each clipped to $[0.015,0.120]$, $[0.022,0.090]$, $[0.032,0.095]$, and $[0.012,\min(0.050,0.85\,k_{max})]$; $T_d\sim\mathcal U(6,16)$\,min; $f=0.9$, $G_b=90$\,mg\,dL$^{-1}$, and the secretion slope is $0.14$.
+The generator sees the true carbohydrate load with fat and fiber set to zero, and the Bergman-type model is fitted with the same inputs.
 
 \begin{table}[h]
 \centering\small

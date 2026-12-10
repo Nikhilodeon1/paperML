@@ -10,21 +10,15 @@ Each parameter can still be loose, because an optimizer returns a value for ever
 Identifiability analysis separates what the data determine from what the estimator supplies \citep[see][for reviews]{cobelli1980parameter,miao2011identifiability,villaverde2016structural}.
 The ambiguities in question have long histories: flip-flop kinetics in oral absorption \citep{boxenbaum1998flipflop,yanez2011flipflop} and zero estimates of insulin sensitivity in minimal-model fits \citep{pillonetto2002minimal}.
 The closest recent study we know calibrates personalized models on oral glucose tolerance tests with CGM and plasma insulin, and reports better practical identifiability with CGM than with venous glucose \citep{erdos2024leveraging}.
-Our setting differs in what is observed and in how the answer is checked.
-The CGMacros meals were eaten in free-living conditions; breakfasts and lunches had designed compositions, and dinners were self-selected. There is no meal-time insulin, and every identifiability claim is tested against simulations whose true parameters we know.
+Our setting differs: free-living meals without meal-time insulin, and identifiability checked against simulations with known truth.
 
 We study a Bergman-type simulator, implemented in JAX with differentiable ODE solvers \citep{bradbury2018jax,kidger2021diffrax}, with three personalized parameters: insulin sensitivity $\SI$, gastric emptying $\ke$, and carbohydrate absorption $\ka$.
 We ask which of them are determined by two targets, the incremental area under the glucose curve (iAUC) and the full postprandial trace, and whether held-out prediction reveals the ones that are not.
-We keep apart two things that are easy to merge.
-A profile-likelihood interval is \emph{bounded} when the likelihood closes it inside the search range.
-It is \emph{calibrated} when intervals of that kind contain the true value as often as they claim to, which only data with known truth can show.
-Neither one establishes that a parameter fitted to real CGM data measures physiology.
-
-Our contributions are the following.
+We keep apart two properties of a profile-likelihood interval: it is \emph{bounded} when the likelihood closes it inside the search range, and \emph{calibrated} when intervals of that kind contain the true value as often as they claim to, which only data with known truth can show.
+The paper makes three contributions.
 \begin{enumerate}
-\item \textbf{The area leaves the gut rates undetermined, and held-out area error hides this.} No interval for $\ke$ or $\ka$ is bounded at windows from $60$ to $180$\,min (primary search range) or in search ranges up to four times the primary one (at $180$\,min). On simulated subjects with a carbohydrate logging error of CV $0.25$, fits with both rates pinned to wrong extremes and $\SI$ refitted stay within a median factor of \resNegZeroFastRefitIauc{} of the error of the true model. Of the other held-out targets we tried, only the time of the glucose peak separates these wrong rates from the fitted twin, and only in part (Sections~\ref{sec:timing} and~\ref{sec:prediction}).
+\item \textbf{The area leaves the gut rates undetermined, and held-out area error hides this.} No interval for $\ke$ or $\ka$ is bounded at windows from $60$ to $180$\,min (primary search range) or in search ranges up to four times the primary one (at $180$\,min). On simulated subjects with a carbohydrate logging error of CV $0.25$, fits with both rates pinned to wrong extremes and $\SI$ refitted stay within a median factor of \resNegZeroFastRefitIauc{} of the error of the true model. Held-out trace and peak-time errors do rise when both rates are scaled away from the truth, so the blind spot belongs to the area as a validation target (Sections~\ref{sec:timing} and~\ref{sec:prediction}).
 \item \textbf{The full trace can recover two rate combinations, and carbohydrate logging error takes that away.} With exact inputs, intervals for $\tau_1=1/\ke+1/\ka$ and $p=1/(\ke\ka)$ are close to nominal. With random truths, logging error moves the estimates while the intervals stay about as narrow. Because the same shift can close intervals or open them, a count of bounded intervals is a poor guide to which data are better (Section~\ref{sec:more}).
 \item \textbf{A different gut model moves the target itself.} When a Dalla Man model generates the data, the value of $\tau_1$ that the Bergman model converges to without noise differs from the generator's mean appearance time by a median of \resPtBias{}\,min. The order of subjects is largely preserved nonetheless (Section~\ref{sec:dm}).
 \end{enumerate}
-Ten hypotheses were fixed before any analysis, and Table~\ref{tab:plan} in Appendix~\ref{app:setting} reports all of them.
-Most results above come from analyses added later, which we treat as exploratory.
+Ten hypotheses were registered before any analysis (Table~\ref{tab:plan} in Appendix~\ref{app:setting}); most results above come from analyses added later and are exploratory.

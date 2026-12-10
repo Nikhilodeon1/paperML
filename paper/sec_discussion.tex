@@ -2,27 +2,21 @@
 \label{sec:discussion}
 
 \paragraph{What limits identification.}
-Section~\ref{sec:theory} gives three reasons to expect more than we found.
-The excursion centroid carries the first moment of the gut input, a gut model without the exchange symmetry has no mirror solution, and a known residue breaks the symmetry.
-The centroid bounded $\tau_1$ in a minority of subjects, the Dalla Man fit to the area bounded none of its gut rates, and a residue bounded the rates in only a few.
-We read this as a shortage of information in the targets, with the symmetry as a secondary problem.
+Each of the three checks suggested by Section~\ref{sec:theory} helped less than the theory alone would allow: the centroid bounded $\tau_1$ in a minority of subjects, the Dalla Man fit to the area bounded none of its gut rates, and a known residue bounded the rates in only a few.
+The centroid result is a weak test of the symmetry, because the centroid confounds $\tau_1$ with $\SI$; the other two remove the symmetry and still leave most rates unbounded.
+We therefore read the limit as a shortage of information in these targets at the observed noise, with the symmetry as a secondary problem.
 
 \paragraph{What the replicas add.}
-When the simulator generated the data and the carbohydrate values were exact, converged trace profiles for $\tau_1$ and $p$ were bounded for most random-truth subjects and covered at close to the nominal rate.
-The method can therefore recover these combinations, and their loss under logging error comes from the input error.
-The loss is a shift of the estimate while the width stays about the same.
-A likelihood that takes the logged load as exact treats every logged gram as known.
+Because the trace intervals are near nominal with exact carbohydrate, their loss of coverage under logging error is a property of the input rather than of the profile method; a shift of the estimate at about the same width is the pattern expected when a mismeasured input is treated as exact \citep{carroll2006measurement}.
 
-\paragraph{Recommendations.}
-For twins of this kind fitted to free-living CGM data we recommend the following.
+\paragraph{Recommendations for twins fitted to free-living CGM data.}
 \begin{itemize}
-\item Report $\ke$ and $\ka$ individually only with evidence beyond predictive accuracy. If timing is reported, report $\tau_1$, and describe it as a way to order subjects rather than as a measured transit time.
-\item Test the intervals on replicas that include a plausible input error, with truths spread through the search range as well as at the fitted values; the two gave bounded counts that moved in opposite directions.
+\item Report $\ke$ and $\ka$ individually only with evidence beyond predictive accuracy. If timing is reported, report $\tau_1$, describe it as a way to order subjects rather than as a measured transit time, and compare its ordering with that of a model-free feature such as the time to peak.
+\item Test the intervals on replicas that include a plausible input error, with truths spread through the box as well as at the fitted values; the two gave bounded counts that moved in opposite directions.
 \item Compare targets, solvers, or datasets on coverage and interval width where the truth is known, rather than on the number of bounded intervals.
-\item Score held-out targets that the fit did not use, and read a pass as evidence about prediction only. In our replicas the held-out trace and peak time rose with a known rate error while the held-out area stayed flat, yet population rates scored better on both than fitted ones.
+\item Score held-out targets that the fit did not use, and read a pass as evidence about prediction only. In our replicas population rates scored better on held-out trace and peak time than fitted ones.
 \end{itemize}
-Models that treat the carbohydrate content as uncertain, such as measurement-error likelihoods or simulation-extrapolation, are natural next steps.
-We tested only regression calibration of the logged load with the error level known, which recovered part of the coverage (Section~\ref{sec:more}).
+Of the remedies that treat the carbohydrate content as uncertain, we tested only regression calibration with the error level known, which recovered part of the coverage (Section~\ref{sec:more}).
 
 \subsection{Limitations}
 \label{sec:limits}
@@ -38,17 +32,15 @@ Real logging error may be biased or depend on meal type; we apply one coefficien
 \paragraph{Replica design.}
 The fitted truths come from one random seed and the random truths from four, all reusing the \resCRandZeroTauN{} CGMacros meal schedules and noise estimates.
 The simulated sensor noise is first-order autoregressive with parameters estimated from real residuals, which also absorb model misfit.
-The noise model is estimated from a pilot fit of each data set and held fixed while profiling; re-estimating it at the final estimate leaves $\tau_1$ coverage at a CV of $0.75$ at \resVarFinalThreeQuarterCover{} of \resCRandZeroTauN{} (Appendix~\ref{apx:numerics}).
 Each meal starts from an empty gut, although the median gap between logged meals is \resOverlapMedianGap\,h and \resOverlapWithinFour\% of gaps are shorter than $4$\,h; the replicas simulate isolated meals only, and a fit restricted to isolated meals leaves the conclusions unchanged (Section~\ref{sec:more}).
 
 \paragraph{Structural misspecification.}
 The second generator uses one distribution of Dalla Man parameters.
-Fitting a Dalla Man model to its own replica, freeing $p_2$ in the Bergman fit, and widening the generator distribution beyond a second draw remain to be done; a fixed $10$\,min sensor lag lowered the bias from \resPtBias{} to \resPtLagBias{}\,min.
+A Dalla Man fit to its own replica and a wider generator distribution remain to be done.
 
 \paragraph{Search range and cohorts.}
-The trace profiles search a rectangle in $(\log\tau_1,\log p)$ that contains rate pairs outside the primary box.
-Profiles restricted to the feasible rates ran only under the earlier, coarser protocol (Appendix~\ref{apx:numerics}).
-The cohorts are small, and the real CGMacros traces are interpolated, bin-averaged Dexcom readings; the fits and replicas use these bins rather than the irregular raw readings. Shanghai records its patients' medications, which the model omits.
+The trace profiles search a rectangle in $(\log\tau_1,\log p)$ that contains rate pairs outside the primary box; profiles restricted to the feasible rates used only the $15$-point procedure (Appendix~\ref{app:profile}).
+The cohorts are small, and the real CGMacros traces are interpolated, bin-averaged Dexcom readings; the fits and replicas use these bins rather than the irregular raw readings. Shanghai records its patients' medications, which the model omits, and CGMacros records none (results by HbA1c group are in Appendix~\ref{apx:main}).
 Many Shanghai and standardized-meal estimates lie on a bound, Shanghai carbohydrates are estimated from free-text records, and CGMacros windows end at $180$\,min.
 
 \subsection{Conclusion}
@@ -57,8 +49,8 @@ Many Shanghai and standardized-meal estimates lie on a bound, Shanghai carbohydr
 In a Bergman-type glucose twin fitted to postprandial CGM data, simulated subjects showed that predicting the held-out area almost as well as the true model does can leave the gut rates undetermined.
 The full trace recovered two combinations of those rates in simulations where the model and its inputs were exact.
 With carbohydrate logging error the estimates moved while the intervals stayed narrow, and bounded counts did not reveal it.
-Such parameters should be reported with coverage checked under realistic input error, or at most as rankings when the true values are widely spread.
-Whether a likelihood that models the input error, or a designed meal protocol, can restore calibrated timing from free-living data is open.
+Such parameters should be reported only with coverage checked under realistic input error, or as rankings compared with rankings read from the trace.
+Whether modeling the input error or a designed meal protocol restores calibrated timing is open.
 
 \subsubsection*{Broader Impact Statement}
 The simulator studied here is a research model and is not validated for clinical use.

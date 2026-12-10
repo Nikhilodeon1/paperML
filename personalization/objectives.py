@@ -88,6 +88,10 @@ class ObjectiveSpec:
     sensor_lag_min: float = 0.0
     parameterization: str = "rates"
     noise_structure: str = "homoskedastic"     # Amendment 6: "root" and "proportional": iAUC sensitivity models
+    # Decision rule R34: the CV of a per-meal lognormal, mean-one logging error that the trace likelihood integrates
+    # out by Gauss-Hermite quadrature. 0 is the published likelihood, which treats the logged load as exact.
+    carb_error_cv: float = 0.0
+    carb_error_nodes: int = 7
 
     def __post_init__(self):
         if self.noise_structure not in ("homoskedastic", "root", "proportional"):
@@ -112,6 +116,8 @@ class ObjectiveSpec:
                 raise ValueError(f"not fittable parameters: {unknown}; known: {list(TARGETS)}")
             if not self.free:
                 raise ValueError("at least one parameter must be free")
+        if self.carb_error_cv and (self.name != "trace" or self.parameterization == "rates"):
+            raise ValueError("the error-aware likelihood is defined for the trace objective in coordinates only")
         if self.normalization == "nll" and self.lam != 0.0:
             raise ValueError(
                 "a negative log-likelihood objective must be unregularized (lam = 0): the chi-square "
@@ -147,6 +153,7 @@ class ObjectiveSpec:
                 "theta_names": list(self.theta_names),
                 "whiten_trace": self.whiten_trace,
                 "noise_structure": self.noise_structure,
+                "carb_error_cv": self.carb_error_cv,
                 "legacy_full_window": self.legacy_full_window,
                 "window": {"meal_time_min": self.window.meal_time_min,
                            "pre_min": self.window.pre_min, "post_min": self.window.post_min,
@@ -316,7 +323,8 @@ def build_objective(spec: ObjectiveSpec, base, arrays: dict, observed: dict,
             return eqx.tree_at(
                 lambda m: (m.insulin_sensitivity, m.sigma1, m.c), canonical_base, (si, sigma1, c))
 
-        def _simulate(theta_free):
+        def _simulate(theta_free, carbs=None):
+            carbs = arrays["carbs"] if carbs is None else carbs
             params = _canonical_at(theta_free)
             lag = float(spec.sensor_lag_min)
             step = 1.0 if lag else window.step_min              # the lag is applied on a 1 minute grid
@@ -329,7 +337,7 @@ def build_objective(spec: ObjectiveSpec, base, arrays: dict, observed: dict,
                 from evaluation.variants import sensor_lag
                 return sensor_lag(glucose, step, lag)[:: int(round(window.step_min / step))]
 
-            return jax.vmap(one, in_axes=(0, 0, 0))(arrays["carbs"], arrays["fat"], arrays["fiber"])
+            return jax.vmap(one, in_axes=(0, 0, 0))(carbs, arrays["fat"], arrays["fiber"])
 
     def _predict(glucose):
         out = {}
@@ -377,7 +385,24 @@ def build_objective(spec: ObjectiveSpec, base, arrays: dict, observed: dict,
         raw = mask[:, None] * (predicted["trace"] - obs_trace)
         return (_whiten(raw, rho) / sigma_trace).ravel()
 
+    if spec.carb_error_cv:
+        # The logged load is the true load times M, log M ~ N(-s^2/2, s^2). The true load is the logged load times
+        # c = 1/M, log c ~ N(s^2/2, s^2); each meal's likelihood is averaged over c by Gauss-Hermite quadrature.
+        s2 = float(np.log1p(spec.carb_error_cv ** 2))
+        nodes, weights = np.polynomial.hermite.hermgauss(int(spec.carb_error_nodes))
+        factors = jnp.asarray(np.exp(0.5 * s2 + np.sqrt(2.0 * s2) * nodes))
+        log_weights = jnp.asarray(np.log(weights / np.sqrt(np.pi)))
+
+        def _meal_nll(theta_free, factor):
+            predicted = _predict(_simulate(theta_free, arrays["carbs"] * factor))
+            raw = mask[:, None] * (predicted["trace"] - obs_trace)
+            return 0.5 * jnp.sum((_whiten(raw, rho) / sigma_trace) ** 2, axis=1)       # one value per meal
+
     def loss(theta_free):
+        if spec.carb_error_cv and spec.normalization == "nll":
+            per_node = jnp.stack([_meal_nll(theta_free, f) for f in factors])          # nodes x meals
+            marginal = -jax.scipy.special.logsumexp(log_weights[:, None] - per_node, axis=0)
+            return jnp.sum(mask * marginal)
         residual = weighted_residuals(theta_free)
         if spec.normalization == "nll":
             fit = 0.5 * jnp.sum(residual ** 2)

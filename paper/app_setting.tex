@@ -20,7 +20,7 @@ known by construction. The window is the observation window of the iAUC, and it 
 \label{sec:cv}
 
 Held-out prediction uses $5$-fold cross-validation within subject, repeated $5$ times. Fold assignments are seeded by
-SHA-256 and identical for every method, so no method benefits from a favorable split. One unit is a subject and a
+the subject and repeat and are identical for every method, so no method benefits from a favorable split. One unit is a subject and a
 repeat, every meal is held out once, a subject's score is its mean over repeats, and every interval resamples
 \emph{subjects}. We compare gradient fitting with three parameters or with $\SI$ only, exhaustive grid search of the same
 loss (a $20\times8\times8$ grid, or a $41$-point grid), and the same under the full-trace objective. The baselines are
@@ -40,9 +40,8 @@ tied to a clinical decision would require an outcome beyond iAUC.
 
 Fractions of subjects carry Wilson intervals. Paired differences carry subject-level BCa bootstrap intervals
 ($\resBootstrapResamples$ resamples), Wilcoxon tests with Holm correction within families, and two one-sided tests for
-equivalence. Ten hypotheses with their thresholds were fixed in version control before the analyses were run
-(Table~\ref{tab:plan}); every other analysis is exploratory. The full record, with each later analysis and when it was
-declared, is kept with the code.
+equivalence. Ten hypotheses with their thresholds were registered before the analyses were run
+(Table~\ref{tab:plan}); every other analysis is exploratory.
 
 \input{generated/plan}
 
@@ -63,7 +62,7 @@ isolated meals, basal glucose & real data, restricted or re-baselined & do these
 Dalla Man & real data (six-parameter fit); Dalla Man generator & does a different gut model change the answer or the target? & \ref{sec:dm} \\
 \bottomrule
 \end{tabularx}
-\caption{The experiments at a glance. A \emph{replica} simulates each subject's real meals from known true parameters and adds sensor noise matched to the subject; \emph{fitted} truths are the subject's estimates and \emph{random} truths are drawn through the box. Every profile uses the converged protocol of Section~\ref{sec:more}.}
+\caption{The experiments at a glance. A \emph{replica} simulates each subject's real meals from known true parameters and adds sensor noise matched to the subject; \emph{fitted} truths are the subject's estimates and \emph{random} truths are drawn through the box. Unless stated otherwise, every profile uses the procedure of Appendix~\ref{app:profile}.}
 \label{tab:experiments}
 \end{table}
 

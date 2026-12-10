@@ -9,15 +9,17 @@ The rates enter Eqs.~\eqref{eq:glucose}--\eqref{eq:action} only through $R_a$.
 \label{prop:moments}
 For a unit instantaneous meal into an empty intestine ($Q_0=0$), the appearance density has mean $\tau_1=1/\ke+1/\ka$ and second moment $2\tau_1^2-2p$, with $p=1/(\ke\ka)$ and $p\le\tau_1^2/4$ (equality at $\ke=\ka$).
 Hence the first two moments fix the unordered pair $\{\ke,\ka\}$, and the first moment alone fixes only $\tau_1$.
-In the linearized glucose system, the iAUC over a window $T$ depends on the rates only through the mass delivered before $T$ and the tail of the response past $T$; as $T\to\infty$ it depends on neither.
+In the glucose system linearized about basal, the signed excursion area $\int_0^T y\,dt$ depends on the rates only through the mass delivered before $T$ and the tail of the response past $T$; as $T\to\infty$ it depends on neither.
 \end{proposition}
 
+The iAUC integrates $[y]_+$ instead of $y$; the two agree while the excursion stays above baseline, which holds for most of a typical meal window, so the proposition describes the iAUC approximately.
 Moment methods for absorption are classical in pharmacokinetics \citep{cutler1978theory,yamaoka1978statistical,riegelman1980application}.
-Their consequence here is an ordering of the targets: a long-window area sees the delivered mass, the centroid adds the first moment and so $\tau_1$, and only the shape of the trace can carry the second moment and so $p$.
+Their consequence here is an ordering of the targets: a long-window area sees the delivered mass, the centroid adds the first moment, and only the shape of the trace can carry the second moment and so $p$.
+In the linearized system the excursion is $R_a$ convolved with the glucose impulse response, so its centroid is $\tau_1$ plus the centroid of that response, which depends on $\SI$; the centroid therefore determines $\tau_1$ only jointly with $\SI$.
 
 \begin{proposition}[Exchange symmetry of an empty gut]
 \label{prop:exchange}
-If the intestine starts empty, the Laplace transform of $R_a$ is $\ke\ka\,(D_0+\hat m(s))/((s+\ke)(s+\ka))$, which is symmetric in $(\ke,\ka)$.
+If the intestine starts empty, the Laplace transform of $R_a$ is $\ke\ka\,(D_0+\hat u(s))/((s+\ke)(s+\ka))$, which is symmetric in $(\ke,\ka)$.
 Exchanging the two rates therefore leaves $R_a$, the trajectory of $(G,I,X)$ and every observable unchanged.
 \end{proposition}
 
@@ -32,5 +34,4 @@ If $Q_0>0$, the two orderings differ by $Q_0\bigl(\ka e^{-\ka t}-\ke e^{-\ke t}\
 
 Numerically, the largest glucose change under exchange grows from $\resGutSweepMaxHalf$\,mg\,dL$^{-1}$ at $0.5\%$ residual content to $\resGutSweepMaxFive$ at $5\%$ and $\resGutSweepMaxTen$ at $10\%$ (Figure~\ref{fig:gutsweep} in Appendix~\ref{app:results}), against $\resGutSweepMaxZero$ for an empty gut.
 
-These statements describe any linear two-compartment cascade, and they make three predictions that the data can contradict: the centroid should bound $\tau_1$, a gut model without the symmetry should be recoverable, and a known residue should make the rates identifiable.
-Section~\ref{sec:results} finds each of the three only partly true, which points to the information in the data as the main limit and to the symmetry as a secondary one.
+These statements describe any linear two-compartment cascade, and they suggest three checks: whether the centroid, together with the area that fixes $\SI$, bounds $\tau_1$; whether a gut model without the symmetry is recoverable; and whether a known residual content makes the rates identifiable.

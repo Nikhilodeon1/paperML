@@ -7,18 +7,18 @@
 Our primary simulator is a Bergman-type glucose--insulin ODE model implemented in JAX and integrated in double precision with Diffrax's adaptive Tsit5 solver, coupled to a two-compartment gut.
 After a meal at time $0$, plasma glucose $G$, plasma insulin $I$, remote insulin action $X$, stomach glucose $Q_1$, and intestinal glucose $Q_2$ evolve as
 \begin{align}
-\dot Q_1 &= -\ke\, Q_1 + m(t), &
+\dot Q_1 &= -\ke\, Q_1 + u(t), &
 \dot Q_2 &= \ke\, Q_1 - \ka\, Q_2, \label{eq:gut}\\
 \dot G &= -(p_1 + X)\,G + p_1 G_b + \frac{\ka\, Q_2}{V_g}, &
 \dot I &= -n\,(I - I_b) + \gamma\,[G - G_b]_+, \label{eq:glucose}\\
 \dot X &= -p_2 X + p_3\, \SI\,(I - I_b), \label{eq:action}
 \end{align}
-where $m(t)$ is a Gaussian rate pulse (width $2$\,min) delivering the meal's glucose mass, $V_g=1.6\,W$\,dL for each subject's recorded body weight $W$, and $G_b$ and $I_b$ are basal glucose and insulin levels.
+where $u(t)$ is a Gaussian rate pulse (width $2$\,min) delivering the meal's glucose mass, $V_g=1.6\,W$\,dL for each subject's recorded body weight $W$, and $G_b$ and $I_b$ are basal glucose and insulin levels.
 A softplus smooths $[\cdot]_+$.
 Appendix~\ref{app:spec} details the full vector field, fixed constants, and solver tolerances.
 
-Each subject has three free parameters, $\theta=(\SI,\ke,\ka)$, constrained to a box (Table~\ref{tab:bounds}); all remaining physiological constants are fixed at population values (so all identifiability conclusions are conditional on these fixed constants and subject biometrics).
-Alongside the \emph{primary box} ($1\times$), we evaluate a half-width ($0.5\times$) and double-width ($2\times$) box, scaled logarithmically about each interval's center.
+Each subject has three free parameters, $\theta=(\SI,\ke,\ka)$, constrained to a box, the search range (Table~\ref{tab:bounds}); all remaining physiological constants are fixed at population values (so all identifiability conclusions are conditional on these fixed constants and subject biometrics).
+Alongside the \emph{primary box} ($1\times$), the iAUC analyses also use boxes of half ($0.5\times$), twice ($2\times$), and four times ($4\times$) its width, scaled logarithmically about each interval's center; the trace analyses use the primary box.
 Every meal simulation initializes an empty gut ($Q_1(0)=Q_2(0)=0$).
 
 \begin{table}[tbp]
@@ -65,8 +65,8 @@ For negative log-likelihood $\NLL(\theta)$, the $95\%$ profile interval for $\th
 A profile is \emph{bounded} if it exceeds $\delta$ on both sides of the optimum within the box, \emph{one-sided} if on one side only, and \emph{flat} if it stays below $\delta$ across the box.
 \end{definition}
 
-A bounded interval is necessary for practical identifiability and insufficient on its own: it says that the likelihood closes inside the box, and only a known truth can show that the estimate is accurate. We use \emph{identified} only for a parameter whose bounded interval also covers the truth in a simulation, and say \emph{bounded} otherwise.
-For $\ke$ and $\ka$ we also report the primary box, a box twice as wide, and a box four times as wide, because a bounded interval cannot be found for an estimate on the wall of a narrow box.
+A bounded interval shows that the likelihood closes inside the box; whether it contains the true value can be checked only in simulation, through the coverage defined below.
+For $\ke$ and $\ka$ we report the primary box and the boxes twice and four times as wide, because an estimate on the bound of a narrow box cannot have a bounded interval.
 
 \begin{definition}[Interior subject]
 \label{def:interior}
@@ -83,19 +83,20 @@ We compute $J=\partial(\text{weighted predictions})/\partial\log\theta$ by rever
 The \emph{exchange tangent} $(1/\ka,\,-1/\ke)$ in $(\log\ke,\log\ka)$ is the direction along which $\tau_1=1/\ke+1/\ka$ is locally constant; we measure its absolute cosine with the weakest timing-block eigenvector.
 Generic numerical rank of $J$ across random draws (tolerance $10^{-6}$) separates ill-conditioning from rank deficiency, while StructuralIdentifiability.jl \citep{dong2023differential} tests symbolic identifiability under alternative initial-gut assumptions.
 
-\paragraph{Replica and synthetic controls.}
-In the \emph{true-model replica}, each subject's prediction-fit estimate (moved at least $5\%$ inside the box) is the ground truth; real meals are simulated from that truth, corrupted with first-order autoregressive (AR($1$)) CGM noise matching the subject's empirical residual variance and lag-$1$ correlation, and fed to the estimator with lognormal carbohydrate logging error (unit mean, $\mathrm{CV}=0.25$ unless stated). A unit mean is not a unit median: the median multiplier is \resMedianMultThreeQuarter{} at a CV of $0.75$ and \resMedianMultQuarter{} at $0.25$, so the typical logged load is below the true one, and the sweeps of Section~\ref{sec:more} mix scatter with typical under-logging.
-In the \emph{synthetic study}, truths are drawn independently and uniformly inside the box.
-The replica's fitted truths sit near the upper bound of the rates, and therefore near one edge of the range searched in the combined coordinates of Section~\ref{sec:more}, so we also draw replica truths at random through the box (\emph{random-truth replica}).
-Both controls evaluate coverage conditional on their simulation assumptions and give no independent physiological validation.
-\emph{Coverage} means one thing throughout: the share of all subjects whose $95\%$ profile interval, clipped to the box, contains the true value.
-An interval open to the box edge covers the truth almost for free, so we also report the share of bounded intervals, the coverage of bounded intervals narrower than $0.5$ in log units, and the median interval score.
+\paragraph{Replicas.}
+A \emph{replica} simulates each subject's real meal schedule from known true parameters with the same model, adds first-order autoregressive (AR($1$)) CGM noise matching the subject's residual variance and lag-$1$ correlation, and gives the estimator the logged carbohydrate with a lognormal logging error of unit mean (coefficient of variation, CV, $0.25$ unless stated), drawn independently for each meal.
+The multiplier has unit mean, so its median is below one (\resMedianMultThreeQuarter{} at a CV of $0.75$ and \resMedianMultQuarter{} at $0.25$), and the typical logged load is below the true one.
+In the \emph{fitted-truth replica} the truth is each subject's prediction-fit estimate, moved at least $5\%$ inside the box.
+These truths sit near the upper bound of the rates, and therefore near one edge of the range searched in the trace coordinates of Section~\ref{sec:more}, so in the \emph{random-truth replica} the truths are instead drawn independently and uniformly through the box.
+Each replica seed fixes the truths (for random truths), the sensor noise, and the logging errors.
+\emph{Coverage} is the share of all subjects whose $95\%$ profile interval, clipped to the box, contains the true value.
+An interval open to the box edge covers the truth almost for free, so we also report the share of bounded intervals, the coverage of bounded intervals narrower than $0.5$ in log units, and the median interval score $(u-l)+(2/\alpha)\,\mathrm{dist}(\theta,[l,u])$ for an interval $[l,u]$ and $\alpha=0.05$ \citep{gneiting2007strictly}.
 
 \paragraph{Cohorts, cross-validation, and statistics.}
 We use CGMacros \citep{das2025cgmacros,gutierrezosuna2025cgmacros}, a Shanghai type~$2$ diabetes cohort \citep{zhao2023shanghai}, and a standardized-meal cohort \citep{hall2018glucotypes}, retaining subjects with at least $10$ meals ($5$ for the standardized-meal cohort): \resCohortCgmSubjects, \resCohortShanghaiSubjects, and \resCohortHallSubjects{} subjects.
 CGMacros breakfasts were protein shakes and its lunches restaurant meals, both designed to cover a range of macronutrient contents, and participants chose their own dinners; \resMealsSnack{} of its \resMealsAll{} meals are snacks, which the dataset descriptions do not cover. We use the \dexcomname{}, which reads every $5$ minutes, for every subject. The released files give one row per minute, linearly interpolated between readings, and we average the rows into $5$-minute bins around each meal, so a bin mixes neighboring readings and neighboring errors are correlated by construction; \resLibreAny{} meal windows contain rows from the second sensor (Libre Pro, every $15$ minutes, interpolated likewise), \resLibreMost{} of them mostly. The Shanghai carbohydrates are estimated by keyword from free-text dietary records and its sensor samples every $15$ minutes, so that cohort carries both a larger logging error and a coarser trace than CGMacros. Its records also list the patients' medications, which the model omits, so a fitted sensitivity there reflects treated physiology; we use that cohort only to ask whether intervals are bounded and whether the pattern repeats, and never to interpret $\SI$.
-Held-out prediction uses $5$ repeats of $5$-fold within-subject cross-validation with identical SHA-256-seeded folds across methods.
-Two fits are called equivalent when the $90\%$ bootstrap interval of their paired difference lies inside a margin (two one-sided tests; \citealp{schuirmann1987comparison}). The margin is $150$\,mg\,dL$^{-1}$\,min, which is \resMarginShareGain\% of the gain of the three-parameter fit over the personal mean, so Section~\ref{sec:prediction} also reports the differences themselves.
-Proportions report $95\%$ Wilson intervals \citep{wilson1927probable}, paired differences report subject-level BCa bootstrap intervals \citep{efron1987better}, and test families use Holm correction \citep{holm1979simple}.
-Ten hypotheses were fixed in version control before any analysis (Table~\ref{tab:plan} in Appendix~\ref{app:setting}). Every other analysis was added after earlier results had been seen and is exploratory; the full record is kept with the code. Cohort and protocol details, and a table of every experiment (Table~\ref{tab:experiments}), are in Appendix~\ref{app:setting}.
+Held-out prediction uses $5$ repeats of $5$-fold within-subject cross-validation, with the same folds for every method.
+Two fits are called equivalent when the $90\%$ bootstrap interval of their paired difference lies inside a margin (two one-sided tests; \citealp{schuirmann1987comparison}). The margin is $150$\,mg\,dL$^{-1}$\,min, set in the plan before any fit, with $90$ and $300$ as sensitivity margins.
+Proportions report $95\%$ Wilson intervals \citep{wilson1927probable}, paired differences report subject-level BCa bootstrap intervals \citep{efron1987better}, and Holm correction \citep{holm1979simple} is applied within each family of tests: all paired comparisons of one cohort's prediction study, and all steps of one ladder of observables.
+Ten hypotheses were registered before any analysis, and Table~\ref{tab:plan} in Appendix~\ref{app:setting} reports each with its outcome. Every other analysis was chosen after earlier results had been seen; it is exploratory, and its intervals are descriptive. Cohort details and a list of every experiment (Table~\ref{tab:experiments}) are in Appendix~\ref{app:setting}.
 

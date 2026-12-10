@@ -10,13 +10,13 @@ missing. The supplement holds an anonymized archive with the code, tests, and co
 version-control history, or author identifiers.
 
 \paragraph{Data.}
-The three cohorts are public \citep{das2025cgmacros,zhao2023shanghai,hall2018glucotypes}. Their licences are those of
+The three cohorts are public \citep{das2025cgmacros,zhao2023shanghai,hall2018glucotypes}. Their licenses are those of
 the original releases, and we do not redistribute the raw files. The code reads a content-hashed cache of the parsed
 cohorts. Its manifest records the source, the selection rule, and a checksum, so a machine without the raw files
 reproduces the same subjects.
 
 \paragraph{Compute.}
-The analyses run on CPU. Random streams are seeded from SHA-256 hashes of the unit, so results do not depend on the number
+The analyses run on CPU. Random streams are seeded from a hash of the unit name, so results do not depend on the number
 of workers or their order. The package pins the version of every dependency, and a three-subject pilot run of the whole
 pipeline fits on a laptop. Commands for every experiment are listed in the release notes of the code archive.
 

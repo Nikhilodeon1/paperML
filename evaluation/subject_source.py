@@ -174,7 +174,7 @@ def _ar1_noise(rng, rho: float, innovation_sd: float, shape: tuple[int, int]) ->
 def _replica_cached(cohort: str, min_meals: int, unit: str, seed: int, cgm: bool, carb_cv: float,
                     limit, truth_mode: str = "fit", cgm_scale: float = 1.0, residual: float = 0.0,
                     perturb_key: str = "", carb_bias: float = 0.0, calibrate: str = "",
-                    generator: str = "") -> tuple:
+                    generator: str = "", carb_error: str = "") -> tuple:
     from simulation import jax_engine
     config = {"cohort": cohort, "min_meals": min_meals, "limit": limit}
     subject = _cohort_subject(config, unit)
@@ -212,6 +212,15 @@ def _replica_cached(cohort: str, min_meals: int, unit: str, seed: int, cgm: bool
     if carb_cv > 0:
         sigma2 = np.log1p(carb_cv ** 2)
         multiplier = _rng(unit, seed, "carb").lognormal(-0.5 * sigma2, np.sqrt(sigma2), carbs.shape)
+        # Decision rule R33: the same draws with median one, or kept only on one side of one.
+        if carb_error == "median":
+            multiplier = multiplier * np.exp(0.5 * sigma2)
+        elif carb_error == "under":
+            multiplier = np.minimum(multiplier, 1.0)
+        elif carb_error == "over":
+            multiplier = np.maximum(multiplier, 1.0)
+        elif carb_error:
+            raise ValueError(f"unknown carbohydrate error {carb_error!r}")
         logged = carbs * multiplier
     else:
         logged = carbs
@@ -243,7 +252,8 @@ def _replica_args(config: dict, replica: dict, unit: str) -> tuple:
             float(replica.get("carb_cv", 0.25)), config.get("limit"), str(replica.get("truth", "fit")),
             float(replica.get("cgm_scale", 1.0)), float(replica.get("residual_gut", 0.0)),
             json.dumps(perturb, sort_keys=True) if perturb else "", float(replica.get("carb_bias", 0.0)),
-            str(replica.get("calibrate", "")), str(replica.get("generator", "")))
+            str(replica.get("calibrate", "")), str(replica.get("generator", "")),
+            str(replica.get("carb_error", "")))
 
 
 def _replica_subject(subject: Subject, replica: dict, config: dict) -> Subject:

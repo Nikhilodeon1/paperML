@@ -233,3 +233,46 @@ Recorded 9 December 2026, before any of these sweeps was run or opened. They ans
   the unchanged stream of every earlier run; the replica seed selects it), and the Dalla Man replica now accepts a
   logging error, applied to the logged load after the generator has used the true load. The three result directories
   were moved out of `results/` and the three sweeps are rerun. R23 itself is unchanged.
+
+## Stage 5: checks asked for by the third mock review (written 10 December 2026, before any of these numbers were read)
+
+The third review (`REPORTS/mock_review_tmlr_2026-12-10.md`) asked for the analyses below. Those marked *stored* use
+results already on disk; those marked *new run* need sweeps that had not been run when this section was written.
+
+- **R27. The tied-rate boundary (stored).** For every converged trace-coordinate sweep used in the paper (real CGMacros,
+  `rand{0,0.25,0.75}_s{0..3}`, `fit{0,0.25,0.75}_s0`), count the estimates on the boundary `p = tau1^2 / 4` and the
+  interval endpoints reached while the inner optimum sits on that boundary. Recompute bounded counts and coverage with
+  the cutoff of a 50:50 mixture of chi-square(0) and chi-square(1), 1.353, as well as 1.921. The paper keeps its
+  coverage statements if random-truth exact-input coverage of `tau1` at the mixture cutoff stays at or above 38 of 45
+  on every seed, and the real-data bounded statements if the bounded count of `p` changes by at most 5 subjects;
+  otherwise the affected sentence reports both cutoffs.
+- **R28. Ranking against model-free features (stored plus simulation of the stored replicas).** For random truths
+  (seeds 0 to 3, CV 0, 0.25, 0.75) and fitted truths (seed 0), compute the probability that a random pair of subjects is
+  ordered the same way by the estimate and by the truth (concordance, from Kendall's tau), for `tau1_hat` and for two
+  features that use no model and no carbohydrate value: each subject's median time to the glucose peak and median
+  excursion centroid over its replica meals. The ranking sentence of the abstract and discussion stays only if the
+  concordance of `tau1_hat` at CV 0.75 exceeds that of the better feature on at least 3 of the 4 seeds; otherwise it
+  says that a model-free feature ranks subjects at least as well.
+- **R29. Pooled coverage (stored).** Coverage of `tau1` and `p` pooled over seeds 0 to 3 at each CV, with a bootstrap
+  interval that resamples subjects (all seeds of a subject together). Reporting only.
+- **R30. Fisher information at a tight tolerance (new run if it takes under five minutes).** Recompute the iAUC Fisher
+  spectrum at relative and absolute tolerance 1e-10 for every CGMacros subject. The sentence on the eigenvalues stays if
+  the median relative change of each eigenvalue from the published tolerance is under 10% and the median cosine with
+  the exchange tangent changes by under 0.01; otherwise the smallest eigenvalue is described as unresolved and the
+  section rests on the alignment and the profiles.
+- **R31. Diagnosis groups in CGMacros (stored).** Real-data `tau1` and `p` bounded counts, and `S_I` and `tau1`
+  estimates, split by the dataset's diagnosis group. Reporting only; the medication fields of the release are listed.
+- **R32. The meal-gap filter (stored).** Count the subjects that keep at least 10 meals after the 4 h and 6 h filters and
+  recompute the bounded share of `tau1` among them. Reporting only.
+- **R33. Direction of the logging-error shift (new run).** Two random-truth seed-0 trace sweeps at CV 0.75: (a) a
+  multiplier with median one (`exp(N(0, s^2))`, s^2 = log(1 + CV^2)) instead of mean one; (b) the same mean-one error
+  applied only to meals whose multiplier is below one (under-logging only) and (c) above one (over-logging only). The
+  under-logging explanation is kept as the main one if the median signed log error of `tau1` falls below half its
+  mean-one value in (a); the over-logging explanation (a peak that slower absorption can lower) is named if (c) gives at
+  least two thirds of the mean-one shift and (b) at most one third.
+- **R34. An error-aware likelihood (new run).** The trace likelihood with a per-meal lognormal carbohydrate multiplier of
+  known CV integrated out by Gauss-Hermite quadrature (7 nodes), on random truths seed 0 at CV 0.25 and 0.75. The paper
+  says it restores coverage if `tau1` coverage at CV 0.75 is at least 38 of 45, partly if it rises by at least 10
+  subjects, and otherwise that it does not help.
+- **R35. More seeds (new run).** Random-truth seeds 4 to 9 at CV 0, 0.25 and 0.75. The four-seed statements are
+  re-evaluated over ten seeds with the R22 criteria.

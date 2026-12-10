@@ -129,6 +129,22 @@ def stage4_sweeps() -> dict[str, dict]:
     return out
 
 
+def stage5_sweeps() -> dict[str, dict]:
+    """The new runs of decision rules R33 to R35 (third mock review): the direction of the logging-error shift,
+    an error-aware likelihood, and random-truth seeds 4 to 9."""
+    out = {}
+    for mode in ("median", "under", "over"):
+        out[f"rand0.75_s0_{mode}"] = converged({"seed": 0, "cgm": True, "carb_cv": 0.75, "truth": "random",
+                                                "carb_error": mode})
+    for cv in (0.25, 0.75):
+        out[f"rand{cv}_s0_aware"] = converged({"seed": 0, "cgm": True, "carb_cv": cv, "truth": "random"},
+                                              carb_error_cv=cv)
+    for seed in range(4, 10):
+        for cv in (0.0, 0.25, 0.75):
+            out[f"rand{cv}_s{seed}"] = converged({"seed": seed, "cgm": True, "carb_cv": cv, "truth": "random"})
+    return out
+
+
 def other_sweeps() -> dict[str, tuple[str, dict]]:
     """Sweeps of other analyses: name to (module, configuration)."""
     from evaluation import dalla_man_identifiability as dm
@@ -138,7 +154,7 @@ def other_sweeps() -> dict[str, tuple[str, dict]]:
 
 
 def profile_sweeps() -> dict[str, dict]:
-    return {**phase21_sweeps(), **stage2_sweeps(), **stage3_sweeps(), **stage4_sweeps()}
+    return {**phase21_sweeps(), **stage2_sweeps(), **stage3_sweeps(), **stage4_sweeps(), **stage5_sweeps()}
 
 
 @lru_cache(maxsize=None)

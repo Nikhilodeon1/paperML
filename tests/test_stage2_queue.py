@@ -4,7 +4,7 @@ import json
 
 from evaluation import profile_lik, stage2_queue
 from evaluation.manifest import (other_sweeps, phase21_sweeps, profile_sweeps, stage2_sweeps, stage3_sweeps,
-                                 stage4_sweeps)
+                                 stage4_sweeps, stage5_sweeps)
 
 
 def test_every_sweep_uses_the_one_converged_protocol():
@@ -20,7 +20,7 @@ def test_every_sweep_uses_the_one_converged_protocol():
 def test_pods_partition_the_sweeps():
     queued = [name for names in stage2_queue.PODS.values() for name in names]
     assert sorted(queued) == sorted(stage2_queue.all_sweeps())
-    parts = (phase21_sweeps(), stage2_sweeps(), stage3_sweeps(), stage4_sweeps(), other_sweeps())
+    parts = (phase21_sweeps(), stage2_sweeps(), stage3_sweeps(), stage4_sweeps(), stage5_sweeps(), other_sweeps())
     assert len(stage2_queue.all_sweeps()) == sum(map(len, parts)), "a name is used twice"
 
 

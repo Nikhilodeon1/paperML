@@ -4,22 +4,27 @@
 \paragraph{Identifiability and profile likelihood.}
 Structural identifiability asks whether parameters can be recovered from noise-free outputs, and practical identifiability asks the same of finite, noisy data \citep{bellman1970structural,rothenberg1971identification,chis2011structural,wieland2021structural}.
 Profile likelihood diagnoses both \citep{raue2009structural}, and combined with Fisher-information subset selection it locates identifiable parameter combinations \citep{eisenberg2014determining}.
-Wide eigenvalue spectra like the one in Section~\ref{sec:timing} are the signature of sloppy models in systems biology \citep{brown2003statistical,gutenkunst2007universally}.
+Wide eigenvalue spectra like the one in Section~\ref{sec:timing} are the signature of sloppy models \citep{brown2003statistical,gutenkunst2007universally}, whose behavior is controlled by a few parameter combinations \citep{transtrum2015perspective}, so that a model can predict well while most of its parameters stay loose.
+Profile-wise analysis propagates profile-likelihood sets for parameters to predictions \citep{simpson2023profilewise}.
+That literature establishes that good prediction and loose parameters can coexist. We ask a narrower question for one model class: which held-out targets would reveal the loose parameters, and whether the intervals of the combinations that are bounded are also calibrated when the model input is mismeasured.
 Symbolic tools include SIAN \citep{hong2019sian} and StructuralIdentifiability.jl \citep{dong2023differential}; we run the latter.
 Recent work also studies non-identifiable hemodynamic models by neural inversion \citep{tong2025invaert}.
 To these diagnostics we add simulations with known truth, which test whether a bounded interval is also a calibrated one.
 
 \paragraph{Glucose models and personalization.}
-The minimal model estimates insulin sensitivity from intravenous glucose data \citep{bergman1979,bergman1981}; for meals, see also the oral glucose minimal model \citep{dallaman2002oral}.
+The minimal model estimates insulin sensitivity from intravenous glucose data \citep{bergman1979,bergman1981}; the oral glucose minimal model adds a parametric rate of appearance to estimate it from a meal \citep{dallaman2002oral}.
+A common way to avoid the exchange of two gut rates is to give both compartments one rate, as in the gut of \citet{hovorka2004nonlinear}; Appendix~\ref{apx:numerics} compares that choice with ours.
 Bayesian estimation has been proposed as a remedy for the zero-sensitivity estimates that least squares can return in type~$2$ diabetes \citep{pillonetto2002minimal}.
 Meal simulators add gastrointestinal dynamics with several compartments \citep{dallaman2007,dallaman2014uva,cobelli2009diabetes}.
 \citet{erdos2024leveraging} examine practical identifiability during an oral glucose tolerance test with plasma insulin; we have free-living meals and no insulin.
 \citet{garciatirado2018identifiability} study the structural and practical identifiability of three control-oriented models for type~$1$ diabetes, using CGM, insulin pump, and meal records from five patients; we have no insulin records, and we check intervals against known truth.
 For data assimilation applied to personalized glucose forecasting, see \citet{albers2017personalized}.
+From free-living or sensor-augmented-pump data, \citet{schiavon2014quantitative} estimate insulin sensitivity per meal from CGM and pump records, and ReplayBG identifies a personalized type~$1$ diabetes model from insulin, carbohydrate, and CGM data \citep{cappon2023replaybg}; both use recorded insulin, which our cohorts lack.
 
 \paragraph{Input error and misspecification.}
-In our setting the carbohydrate content of a meal is an input that the user estimates; on the accuracy of carbohydrate counting, see \citet{brazeau2013carbohydrate}.
-For a measurement-error remedy, simulation-extrapolation, see \citet{cook1994simulation}, and for maximum likelihood under a misspecified model, see \citet{white1982maximum}.
+In our setting the carbohydrate content of a meal is an input that the user estimates, and in one study most meals were underestimated \citep{brazeau2013carbohydrate}.
+Treating a mismeasured covariate as exact biases estimates; regression calibration and simulation-extrapolation are the standard corrections \citep{cook1994simulation,carroll2006measurement}, and \citet{white1982maximum} describes maximum likelihood under a misspecified model.
+When the estimate can lie on the boundary of the parameter space, as on the tied-rate boundary of Section~\ref{sec:more}, the likelihood-ratio statistic follows a mixture of chi-squared distributions \citep{self1987asymptotic}.
 In simulation-based inference \citep{greenberg2019automatic,tejerocantero2020sbi}, recent work studies and detects gaps between simulator and data \citep{ward2022robust,schmitt2023detecting}, and simulation-based calibration checks the validity of posterior computations \citep{talts2018sbc}.
 Our replicas play a similar role for frequentist profile intervals.
 

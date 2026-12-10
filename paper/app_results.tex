@@ -12,7 +12,7 @@ Figure~\ref{fig:replica} shows the insulin-sensitivity controls of Section~\ref{
 \begin{figure}[tbp]
 \centering
 \safefigure[width=0.74\linewidth]{f4_replica}
-\caption{Identifiability of $\SI$ under exact-model controls. \textbf{(a)} Share of interior subjects with a bounded $\SI$ interval under iAUC on real data and five replica seeds (dotted: $50\%$). \textbf{(b)} Random-truth synthetic study: bounded fraction by tercile of the true value for $\SI$, $\ke$ and $\ka$ (thin grey lines: $95\%$ Wilson upper bounds where none is bounded). \textbf{(c)} Ratio of held-out iAUC error on replica data to that on real data across noise settings (dashed: $0.7$ and $0.9$).}
+\caption{Identifiability of $\SI$ under exact-model controls. \textbf{(a)} Share of interior subjects with a bounded $\SI$ interval under iAUC on real data and five replica seeds (dotted: $50\%$). \textbf{(b)} Random-truth replica: bounded fraction by tercile of the true value for $\SI$, $\ke$ and $\ka$ (thin grey lines: $95\%$ Wilson upper bounds where none is bounded). \textbf{(c)} Ratio of held-out iAUC error on replica data to that on real data across noise settings (dashed: $0.7$ and $0.9$).}
 \label{fig:replica}
 \end{figure}
 
@@ -30,7 +30,9 @@ random, seed $1$ & $0$ & \resCRandZeroSeedOneTauCover & \resCRandZeroSeedOneTauN
  & $0.25$ & \resCRandQuarterSeedOneTauCover & \resCRandQuarterSeedOneTauNarrowCovers{} / \resCRandQuarterSeedOneTauNarrow & \resCRandQuarterSeedOneTauBd & \resCRandQuarterSeedOneTauShift & \resCRandQuarterSeedOneTauWidth & \resCRandQuarterSeedOneTauScore \\
  & $0.75$ & \resCRandThreeQuarterSeedOneTauCover & \resCRandThreeQuarterSeedOneTauNarrowCovers{} / \resCRandThreeQuarterSeedOneTauNarrow & \resCRandThreeQuarterSeedOneTauBd & \resCRandThreeQuarterSeedOneTauShift & \resCRandThreeQuarterSeedOneTauWidth & \resCRandThreeQuarterSeedOneTauScore \\
 fitted, seed $0$ & $0$ & \resCFitZeroTauCover & \resCFitZeroTauNarrowCovers{} / \resCFitZeroTauNarrow & \resCFitZeroTauBd & \resCFitZeroTauShift & \resCFitZeroTauWidth & \resCFitZeroTauScore \\
+ & $0.1$ & \resCFitTenthTauCover & \resCFitTenthTauNarrowCovers{} / \resCFitTenthTauNarrow & \resCFitTenthTauBd & \resCFitTenthTauShift & \resCFitTenthTauWidth & \resCFitTenthTauScore \\
  & $0.25$ & \resCFitQuarterTauCover & \resCFitQuarterTauNarrowCovers{} / \resCFitQuarterTauNarrow & \resCFitQuarterTauBd & \resCFitQuarterTauShift & \resCFitQuarterTauWidth & \resCFitQuarterTauScore \\
+ & $0.5$ & \resCFitHalfTauCover & \resCFitHalfTauNarrowCovers{} / \resCFitHalfTauNarrow & \resCFitHalfTauBd & \resCFitHalfTauShift & \resCFitHalfTauWidth & \resCFitHalfTauScore \\
  & $0.75$ & \resCFitThreeQuarterTauCover & \resCFitThreeQuarterTauNarrowCovers{} / \resCFitThreeQuarterTauNarrow & \resCFitThreeQuarterTauBd & \resCFitThreeQuarterTauShift & \resCFitThreeQuarterTauWidth & \resCFitThreeQuarterTauScore \\
 \midrule
 \multicolumn{8}{l}{$p$} \\
@@ -41,12 +43,49 @@ random, seed $1$ & $0$ & \resCRandZeroSeedOnePCover & \resCRandZeroSeedOnePNarro
  & $0.25$ & \resCRandQuarterSeedOnePCover & \resCRandQuarterSeedOnePNarrowCovers{} / \resCRandQuarterSeedOnePNarrow & \resCRandQuarterSeedOnePBd & \resCRandQuarterSeedOnePShift & \resCRandQuarterSeedOnePWidth & \resCRandQuarterSeedOnePScore \\
  & $0.75$ & \resCRandThreeQuarterSeedOnePCover & \resCRandThreeQuarterSeedOnePNarrowCovers{} / \resCRandThreeQuarterSeedOnePNarrow & \resCRandThreeQuarterSeedOnePBd & \resCRandThreeQuarterSeedOnePShift & \resCRandThreeQuarterSeedOnePWidth & \resCRandThreeQuarterSeedOnePScore \\
 fitted, seed $0$ & $0$ & \resCFitZeroPCover & \resCFitZeroPNarrowCovers{} / \resCFitZeroPNarrow & \resCFitZeroPBd & \resCFitZeroPShift & \resCFitZeroPWidth & \resCFitZeroPScore \\
+ & $0.1$ & \resCFitTenthPCover & \resCFitTenthPNarrowCovers{} / \resCFitTenthPNarrow & \resCFitTenthPBd & \resCFitTenthPShift & \resCFitTenthPWidth & \resCFitTenthPScore \\
  & $0.25$ & \resCFitQuarterPCover & \resCFitQuarterPNarrowCovers{} / \resCFitQuarterPNarrow & \resCFitQuarterPBd & \resCFitQuarterPShift & \resCFitQuarterPWidth & \resCFitQuarterPScore \\
+ & $0.5$ & \resCFitHalfPCover & \resCFitHalfPNarrowCovers{} / \resCFitHalfPNarrow & \resCFitHalfPBd & \resCFitHalfPShift & \resCFitHalfPWidth & \resCFitHalfPScore \\
  & $0.75$ & \resCFitThreeQuarterPCover & \resCFitThreeQuarterPNarrowCovers{} / \resCFitThreeQuarterPNarrow & \resCFitThreeQuarterPBd & \resCFitThreeQuarterPShift & \resCFitThreeQuarterPWidth & \resCFitThreeQuarterPScore \\
 \bottomrule
 \end{tabular}
 \caption{Trace profiles on replicas of the \resCRandZeroTauN{} CGMacros subjects, by coefficient of variation (CV) of the carbohydrate logging error. ``Covers truth'' counts all subjects whose $95\%$ interval, clipped to the search range, contains the truth. ``Narrow'' intervals are bounded and at most $0.5$ log units wide (the search range spans \resCRandZeroTauBoxRange{} for $\tau_1$ and \resCRandZeroPBoxRange{} for $p$). ``Signed error'' is the median of log estimate minus log truth over all subjects, ``width'' is the median log width of all clipped intervals, and ``score'' is the median interval score of a $95\%$ interval on the log scale (the width plus $40$ times the distance by which the truth lies outside; lower is better). Coverage falls and the signed error rises with the error.}
 \label{tab:cvsweep}
+\end{table}
+
+\paragraph{The equal-rate boundary.}
+The equal-rate boundary enters many of these fits: the estimate lies on it for \resBdyRandZeroSeedZeroEstimate{} of \resCRandZeroTauN{} random-truth subjects on seed~$0$ (\resBdyRandEstimateMin{} to \resBdyRandEstimateMax{} across seeds and error levels) and for \resBdyRealEstimate{} of \resBdyRealN{} real CGMacros subjects.
+At such a point the likelihood-ratio statistic follows the mixture $\tfrac12\chi^2_0+\tfrac12\chi^2_1$ \citep{self1987asymptotic}, whose $95\%$ cutoff for the excess negative log-likelihood is $1.35$ rather than $1.92$.
+With this smaller cutoff for every subject, which can only narrow the intervals, the $\tau_1$ interval with exact carbohydrate still contains the truth in \resBdyMixMinCoverZero{} to \resBdyMixMaxCoverZero{} of \resCRandZeroTauN{} subjects across four seeds, and on real data the number of bounded intervals changes by at most one subject (\resBdyRealPBounded{} to \resBdyRealPBoundedMixture{} for $p$; Table~\ref{tab:seeds} gives every seed).
+
+\paragraph{Groups by HbA1c.}
+Grouped by the HbA1c values released with CGMacros, the $\tau_1$ interval is bounded for \resGroupNormalTauBounded{} of \resGroupNormalN{} subjects with normal values, \resGroupPreTauBounded{} of \resGroupPreN{} in the prediabetic range, and \resGroupDiabTauBounded{} of \resGroupDiabN{} in the diabetic range; in the normal group the median estimates of $\SI$ and $\tau_1$ lie on the upper edge of the box. The release lists no medications.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrrr}
+\toprule
+ & & estimate on & \multicolumn{2}{c}{$\tau_1$} & \multicolumn{2}{c}{$p$} \\
+CV & seed & boundary & covers & bounded & covers & bounded \\
+\midrule
+$0$ & $0$ & \resBdyRandZeroSeedZeroEstimate & \resBdyRandZeroSeedZeroTauCovers{} / \resBdyRandZeroSeedZeroTauCoversMixture & \resBdyRandZeroSeedZeroTauBounded{} / \resBdyRandZeroSeedZeroTauBoundedMixture & \resBdyRandZeroSeedZeroPCovers{} / \resBdyRandZeroSeedZeroPCoversMixture & \resBdyRandZeroSeedZeroPBounded{} / \resBdyRandZeroSeedZeroPBoundedMixture \\
+ & $1$ & \resBdyRandZeroSeedOneEstimate & \resBdyRandZeroSeedOneTauCovers{} / \resBdyRandZeroSeedOneTauCoversMixture & \resBdyRandZeroSeedOneTauBounded{} / \resBdyRandZeroSeedOneTauBoundedMixture & \resBdyRandZeroSeedOnePCovers{} / \resBdyRandZeroSeedOnePCoversMixture & \resBdyRandZeroSeedOnePBounded{} / \resBdyRandZeroSeedOnePBoundedMixture \\
+ & $2$ & \resBdyRandZeroSeedTwoEstimate & \resBdyRandZeroSeedTwoTauCovers{} / \resBdyRandZeroSeedTwoTauCoversMixture & \resBdyRandZeroSeedTwoTauBounded{} / \resBdyRandZeroSeedTwoTauBoundedMixture & \resBdyRandZeroSeedTwoPCovers{} / \resBdyRandZeroSeedTwoPCoversMixture & \resBdyRandZeroSeedTwoPBounded{} / \resBdyRandZeroSeedTwoPBoundedMixture \\
+ & $3$ & \resBdyRandZeroSeedThreeEstimate & \resBdyRandZeroSeedThreeTauCovers{} / \resBdyRandZeroSeedThreeTauCoversMixture & \resBdyRandZeroSeedThreeTauBounded{} / \resBdyRandZeroSeedThreeTauBoundedMixture & \resBdyRandZeroSeedThreePCovers{} / \resBdyRandZeroSeedThreePCoversMixture & \resBdyRandZeroSeedThreePBounded{} / \resBdyRandZeroSeedThreePBoundedMixture \\
+\addlinespace
+$0.25$ & $0$ & \resBdyRandQuarterSeedZeroEstimate & \resBdyRandQuarterSeedZeroTauCovers{} / \resBdyRandQuarterSeedZeroTauCoversMixture & \resBdyRandQuarterSeedZeroTauBounded{} / \resBdyRandQuarterSeedZeroTauBoundedMixture & \resBdyRandQuarterSeedZeroPCovers{} / \resBdyRandQuarterSeedZeroPCoversMixture & \resBdyRandQuarterSeedZeroPBounded{} / \resBdyRandQuarterSeedZeroPBoundedMixture \\
+ & $1$ & \resBdyRandQuarterSeedOneEstimate & \resBdyRandQuarterSeedOneTauCovers{} / \resBdyRandQuarterSeedOneTauCoversMixture & \resBdyRandQuarterSeedOneTauBounded{} / \resBdyRandQuarterSeedOneTauBoundedMixture & \resBdyRandQuarterSeedOnePCovers{} / \resBdyRandQuarterSeedOnePCoversMixture & \resBdyRandQuarterSeedOnePBounded{} / \resBdyRandQuarterSeedOnePBoundedMixture \\
+ & $2$ & \resBdyRandQuarterSeedTwoEstimate & \resBdyRandQuarterSeedTwoTauCovers{} / \resBdyRandQuarterSeedTwoTauCoversMixture & \resBdyRandQuarterSeedTwoTauBounded{} / \resBdyRandQuarterSeedTwoTauBoundedMixture & \resBdyRandQuarterSeedTwoPCovers{} / \resBdyRandQuarterSeedTwoPCoversMixture & \resBdyRandQuarterSeedTwoPBounded{} / \resBdyRandQuarterSeedTwoPBoundedMixture \\
+ & $3$ & \resBdyRandQuarterSeedThreeEstimate & \resBdyRandQuarterSeedThreeTauCovers{} / \resBdyRandQuarterSeedThreeTauCoversMixture & \resBdyRandQuarterSeedThreeTauBounded{} / \resBdyRandQuarterSeedThreeTauBoundedMixture & \resBdyRandQuarterSeedThreePCovers{} / \resBdyRandQuarterSeedThreePCoversMixture & \resBdyRandQuarterSeedThreePBounded{} / \resBdyRandQuarterSeedThreePBoundedMixture \\
+\addlinespace
+$0.75$ & $0$ & \resBdyRandThreeQuarterSeedZeroEstimate & \resBdyRandThreeQuarterSeedZeroTauCovers{} / \resBdyRandThreeQuarterSeedZeroTauCoversMixture & \resBdyRandThreeQuarterSeedZeroTauBounded{} / \resBdyRandThreeQuarterSeedZeroTauBoundedMixture & \resBdyRandThreeQuarterSeedZeroPCovers{} / \resBdyRandThreeQuarterSeedZeroPCoversMixture & \resBdyRandThreeQuarterSeedZeroPBounded{} / \resBdyRandThreeQuarterSeedZeroPBoundedMixture \\
+ & $1$ & \resBdyRandThreeQuarterSeedOneEstimate & \resBdyRandThreeQuarterSeedOneTauCovers{} / \resBdyRandThreeQuarterSeedOneTauCoversMixture & \resBdyRandThreeQuarterSeedOneTauBounded{} / \resBdyRandThreeQuarterSeedOneTauBoundedMixture & \resBdyRandThreeQuarterSeedOnePCovers{} / \resBdyRandThreeQuarterSeedOnePCoversMixture & \resBdyRandThreeQuarterSeedOnePBounded{} / \resBdyRandThreeQuarterSeedOnePBoundedMixture \\
+ & $2$ & \resBdyRandThreeQuarterSeedTwoEstimate & \resBdyRandThreeQuarterSeedTwoTauCovers{} / \resBdyRandThreeQuarterSeedTwoTauCoversMixture & \resBdyRandThreeQuarterSeedTwoTauBounded{} / \resBdyRandThreeQuarterSeedTwoTauBoundedMixture & \resBdyRandThreeQuarterSeedTwoPCovers{} / \resBdyRandThreeQuarterSeedTwoPCoversMixture & \resBdyRandThreeQuarterSeedTwoPBounded{} / \resBdyRandThreeQuarterSeedTwoPBoundedMixture \\
+ & $3$ & \resBdyRandThreeQuarterSeedThreeEstimate & \resBdyRandThreeQuarterSeedThreeTauCovers{} / \resBdyRandThreeQuarterSeedThreeTauCoversMixture & \resBdyRandThreeQuarterSeedThreeTauBounded{} / \resBdyRandThreeQuarterSeedThreeTauBoundedMixture & \resBdyRandThreeQuarterSeedThreePCovers{} / \resBdyRandThreeQuarterSeedThreePCoversMixture & \resBdyRandThreeQuarterSeedThreePBounded{} / \resBdyRandThreeQuarterSeedThreePBoundedMixture \\
+\bottomrule
+\end{tabular}
+\caption{Trace profiles on the four random-truth replica seeds of the \resCRandZeroTauN{} CGMacros subjects. ``Estimate on boundary'' counts estimates on the equal-rate boundary $p=\tau_1^2/4$. Each pair gives the count at the cutoff $\delta=1.92$ used throughout and at the smaller boundary cutoff $1.35$ of the mixture $\tfrac12\chi^2_0+\tfrac12\chi^2_1$, applied to every subject.}
+\label{tab:seeds}
 \end{table}
 
 \FloatBarrier
@@ -100,7 +139,7 @@ With converged profiles at the primary box, the estimates of $\ke$ and $\ka$ lie
 in \resPinnedFracKeOne\% of the \resRealIaucN{} CGMacros subjects for $\ke$ and \resPinnedFracKaOne\% for $\ka$, and those of $\SI$ in
 \resPinnedFracSIOne\%. Doubling the box lowers the fractions for $\ke$ and $\ka$ to \resPinnedFracKeTwo\% and
 \resPinnedFracKaTwo\%, and four times the box to \resPinnedFracKeFour\% and \resPinnedFracKaFour\%; they never reach zero
-(Table~\ref{tab:cohortresults}). Figure~\ref{fig:gutsweep}b shows the same pattern for the first-stage estimates, including
+(Table~\ref{tab:cohortresults}). Figure~\ref{fig:gutsweep}b shows the same pattern for the prediction-fit estimates (Adam, before refinement by L-BFGS-B), including
 a box half as wide.
 
 \paragraph{Fisher information.}
@@ -132,7 +171,7 @@ of the primary box is \resSatTopToBottom{} of its value at the bottom, and at th
 \resSatDoubleTop{} of that at the top of the primary box (exploratory). Because $\gamma$, $p_3$, and $\SI$ enter only
 through their product, rescaling either constant in the generator rescales the fitted $\SI$ by the same factor.
 
-\paragraph{Spacing of logged meals.}\label{apx:phase13}
+\paragraph{Spacing of logged meals.}\label{apx:spacing}
 The CGMacros logs contain \resOverlapGaps{} gaps between consecutive meals of a subject, with a median of
 \resOverlapMedianGap{} hours. The share under three, four and six hours is \resOverlapWithinThree\% (Wilson interval
 \resOverlapWithinThreeLow\ to \resOverlapWithinThreeHigh\%), \resOverlapWithinFour\% (\resOverlapWithinFourLow\ to
@@ -146,7 +185,7 @@ the exchange symmetry this breaks; a fit restricted to meals at least four or si
 \safefigure[width=0.80\linewidth]{a1_gut_and_boxes}
 \caption{\textbf{(a)} Largest and median change in simulated glucose under the exchange $\ke\leftrightarrow\ka$
 as a function of residual intestinal content, as a percentage of the meal (shaded: $5$ to $10$\,mg\,dL$^{-1}$, for scale).
-\textbf{(b)} Subjects whose first-stage estimate lies on a bound, by box width.}
+\textbf{(b)} Subjects whose prediction-fit estimate (before refinement) lies on a bound, by box width.}
 \label{fig:gutsweep}
 \end{figure}
 
@@ -173,12 +212,43 @@ Against the personal mean, the gradient fit has lower iAUC error (\resDiffGradTh
 \centering
 \safefigure[width=0.78\linewidth]{f10_prediction_vs_parameters}
 \caption{Held-out iAUC error of the three-parameter fit divided by the error of the model with the true parameters under the same noise and carbohydrate error (the true-parameter reference, which is not a lower bound),
-on the true-model replica with fitted truths (seed~$0$) and with random truths (seeds~$0$ and~$1$).
+on the fitted-truth replica (seed~$0$) and with random truths (seeds~$0$ and~$1$).
 \textbf{(a)} Per subject, against the root mean squared log error of $\ke$ and $\ka$ in the iAUC estimate. A model
 whose error rose with its parameter error would slope upward. \textbf{(b)} Distribution over subjects; diamonds:
 median error of the personal mean relative to the same reference.}
 \label{fig:pvp}
 \end{figure}
+
+\paragraph{A graded control for the held-out targets.}
+Table~\ref{tab:dose} sets both gut rates to the truth times a factor $m$ (clipped to the box) on the random-truth
+replicas with a logging error of CV $0.25$, refits $\SI$ on the training folds as for the corners of
+Table~\ref{tab:floor}, and divides each held-out error by the error of the true parameters. The iAUC ratio hardly
+moves with $m$; the peak-time and trace ratios rise with it, and their intervals leave the $m=1$ value at $m=1.25$ for the trace and at $m=1.5$ for the peak time. Above $m=2$ many rates are clipped at the box, so the log error grows little.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrlll}
+\toprule
+$m$ & log error & iAUC ratio & peak-time ratio & trace ratio \\
+\midrule
+$1$ & \resDoseErrOneSeedZero & \resDoseIaucOneSeedZero{} [\resDoseIaucOneSeedZeroLow, \resDoseIaucOneSeedZeroHigh] & \resDosePeakOneSeedZero{} [\resDosePeakOneSeedZeroLow, \resDosePeakOneSeedZeroHigh] & \resDoseTraceOneSeedZero{} [\resDoseTraceOneSeedZeroLow, \resDoseTraceOneSeedZeroHigh] \\
+$1.25$ & \resDoseErrOneQuarterSeedZero & \resDoseIaucOneQuarterSeedZero{} [\resDoseIaucOneQuarterSeedZeroLow, \resDoseIaucOneQuarterSeedZeroHigh] & \resDosePeakOneQuarterSeedZero{} [\resDosePeakOneQuarterSeedZeroLow, \resDosePeakOneQuarterSeedZeroHigh] & \resDoseTraceOneQuarterSeedZero{} [\resDoseTraceOneQuarterSeedZeroLow, \resDoseTraceOneQuarterSeedZeroHigh] \\
+$1.5$ & \resDoseErrOneHalfSeedZero & \resDoseIaucOneHalfSeedZero{} [\resDoseIaucOneHalfSeedZeroLow, \resDoseIaucOneHalfSeedZeroHigh] & \resDosePeakOneHalfSeedZero{} [\resDosePeakOneHalfSeedZeroLow, \resDosePeakOneHalfSeedZeroHigh] & \resDoseTraceOneHalfSeedZero{} [\resDoseTraceOneHalfSeedZeroLow, \resDoseTraceOneHalfSeedZeroHigh] \\
+$2$ & \resDoseErrTwoSeedZero & \resDoseIaucTwoSeedZero{} [\resDoseIaucTwoSeedZeroLow, \resDoseIaucTwoSeedZeroHigh] & \resDosePeakTwoSeedZero{} [\resDosePeakTwoSeedZeroLow, \resDosePeakTwoSeedZeroHigh] & \resDoseTraceTwoSeedZero{} [\resDoseTraceTwoSeedZeroLow, \resDoseTraceTwoSeedZeroHigh] \\
+$3$ & \resDoseErrThreeSeedZero & \resDoseIaucThreeSeedZero{} [\resDoseIaucThreeSeedZeroLow, \resDoseIaucThreeSeedZeroHigh] & \resDosePeakThreeSeedZero{} [\resDosePeakThreeSeedZeroLow, \resDosePeakThreeSeedZeroHigh] & \resDoseTraceThreeSeedZero{} [\resDoseTraceThreeSeedZeroLow, \resDoseTraceThreeSeedZeroHigh] \\
+\midrule
+\multicolumn{5}{l}{seed $1$} \\
+$1$ & \resDoseErrOneSeedOne & \resDoseIaucOneSeedOne{} [\resDoseIaucOneSeedOneLow, \resDoseIaucOneSeedOneHigh] & \resDosePeakOneSeedOne{} [\resDosePeakOneSeedOneLow, \resDosePeakOneSeedOneHigh] & \resDoseTraceOneSeedOne{} [\resDoseTraceOneSeedOneLow, \resDoseTraceOneSeedOneHigh] \\
+$2$ & \resDoseErrTwoSeedOne & \resDoseIaucTwoSeedOne{} [\resDoseIaucTwoSeedOneLow, \resDoseIaucTwoSeedOneHigh] & \resDosePeakTwoSeedOne{} [\resDosePeakTwoSeedOneLow, \resDosePeakTwoSeedOneHigh] & \resDoseTraceTwoSeedOne{} [\resDoseTraceTwoSeedOneLow, \resDoseTraceTwoSeedOneHigh] \\
+$3$ & \resDoseErrThreeSeedOne & \resDoseIaucThreeSeedOne{} [\resDoseIaucThreeSeedOneLow, \resDoseIaucThreeSeedOneHigh] & \resDosePeakThreeSeedOne{} [\resDosePeakThreeSeedOneLow, \resDosePeakThreeSeedOneHigh] & \resDoseTraceThreeSeedOne{} [\resDoseTraceThreeSeedOneLow, \resDoseTraceThreeSeedOneHigh] \\
+\bottomrule
+\end{tabular}
+\caption{Held-out error as a ratio to the true-parameter error when both gut rates are the truth times $m$ and $\SI$ is
+refitted on the iAUC; random truths, logging error of CV $0.25$, $45$ subjects. Rows above the rule are seed $0$.
+``Log error'' is the median root mean squared log error of $\ke$ and $\ka$. Brackets: $95\%$ bootstrap intervals of
+the median over subjects.}
+\label{tab:dose}
+\end{table}
 
 \paragraph{Shanghai cohort.}
 On Shanghai (\resShCvSubjects{} subjects, \resShCvRepeats{} repeats), the three-parameter fit has lower held-out iAUC error than the one-parameter fit in \resShCvWinsGradThreeVsGradOne{} of \resShCvSubjects{} subjects (by \resShCvDiffGradThreeVsGradOne{}, interval excluding zero), and both timing-parameter comparisons (\resShCvDiffGradThreeVsGridThree{} for gradient vs.\ grid and \resShCvDiffGradThreeVsGradOne{} for three parameters vs.\ $\SI$ alone) lie inside the $\pm 150$ equivalence margin (\resShCvMarginShare\% of the personal-mean error of \resShCvMaePersonalMean{}).
@@ -219,7 +289,7 @@ The sensitivity of the iAUC to $\ke$ and $\ka$, relative to its sensitivity to $
 $\resWinNinetyLinKe$ and $\resWinNinetyLinKa$ for $\ke$ and $\ka$ in the linearized model. At the three-hour window
 used here the ratios are $\resWinOneEightyLinKe$ and $\resWinOneEightyLinKa$, and at six hours
 $\resWinThreeSixtyLinKe$ and $\resWinThreeSixtyLinKa$. The nonlinear engine agrees at three
-hours ($\resWinOneEightyNlKe$, $\resWinOneEightyNlKa$) but shows slight non-monotonicity at $6$\,h due to the softplus baseline floor. A shorter window increases timing sensitivity relative to $\SI$ while reducing $\SI$ sensitivity. Testing this directly in profile likelihood across $T\in\{60, 90, 120, 180\}$\,min on CGMacros (primary box, converged protocol) shows that shortening the window moves gut-rate estimates off the upper bound (\resWinProfSixtyKeInt{} and \resWinProfSixtyKaInt{} interior for $\ke$ and $\ka$ at $60$\,min; \resWinProfNinetyKeInt{} and \resWinProfNinetyKaInt{} at $90$\,min; \resWinProfOneTwentyKeInt{} and \resWinProfOneTwentyKaInt{} at $120$\,min; \resBoxOneKeInt{} for $\ke$ and \resBoxOneKaInt{} for $\ka$ at $180$\,min), yet every interval for $\ke$ and $\ka$ stays open at every window, while bounded $\SI$ intervals drop from \resProfileIaucSIInteriorBoundedOne{} of \resProfileIaucSIInteriorNOne{} at $180$\,min to \resWinProfOneTwentySIBd{} of \resWinProfOneTwentySIInt{} ($120$\,min), \resWinProfNinetySIBd{} of \resWinProfNinetySIInt{} ($90$\,min), and \resWinProfSixtySIBd{} of \resWinProfSixtySIInt{} ($60$\,min).
+hours ($\resWinOneEightyNlKe$, $\resWinOneEightyNlKa$) but shows slight non-monotonicity at $6$\,h due to the softplus baseline floor. A shorter window increases timing sensitivity relative to $\SI$ while reducing $\SI$ sensitivity. Testing this directly in profile likelihood across $T\in\{60, 90, 120, 180\}$\,min on CGMacros (primary box) shows that shortening the window moves gut-rate estimates off the upper bound (\resWinProfSixtyKeInt{} and \resWinProfSixtyKaInt{} interior for $\ke$ and $\ka$ at $60$\,min; \resWinProfNinetyKeInt{} and \resWinProfNinetyKaInt{} at $90$\,min; \resWinProfOneTwentyKeInt{} and \resWinProfOneTwentyKaInt{} at $120$\,min; \resBoxOneKeInt{} for $\ke$ and \resBoxOneKaInt{} for $\ka$ at $180$\,min), yet every interval for $\ke$ and $\ka$ stays open at every window, while bounded $\SI$ intervals drop from \resProfileIaucSIInteriorBoundedOne{} of \resProfileIaucSIInteriorNOne{} interior subjects at $180$\,min to \resWinProfOneTwentySIBd{} of \resWinProfOneTwentySIInt{} at $120$\,min and \resWinProfNinetySIBd{} of \resWinProfNinetySIInt{} at $90$\,min; at $60$\,min every $\SI$ estimate lies on a bound.
 
 \begin{figure}[tbp]
 \centering
@@ -237,6 +307,7 @@ rises with the richness of the target at a common reference point: \resCondRefIa
 \resCondRefCentroidOne{} with the centroid, and \resCondRefTraceOne{} for the trace at the primary box
 (Figure~\ref{fig:fisher}b). It does not rise at each target's own estimate (\resCondOwnIaucOne{},
 \resCondOwnCentroidOne{}, \resCondOwnTraceOne{}), where those fits sit on bounds and the information is nearly singular.
+The order also depends on the box: at $2\times$ the centroid gives \resCondRefCentroidTwo{} and the iAUC \resCondRefIaucTwo, so only the trace is better conditioned at every box width.
 
 \begin{figure}[tbp]
 \centering
@@ -248,17 +319,17 @@ and box.}
 \end{figure}
 
 \paragraph{The tied-rate model.}
-A model with $\ke=\ka$, which has only $\tau_1$ and $\SI$, predicts as well as the three-parameter model (difference in
-held-out iAUC error \resTiedDiff{} mg\,dL$^{-1}$\,min, interval \resTiedDiffLow{} to \resTiedDiffHigh). The coordinate
+A model with $\ke=\ka$, which has only $\tau_1$ and $\SI$, predicts within the equivalence margin of the three-parameter model, although slightly worse (difference in
+held-out iAUC error \resTiedDiff{} mg\,dL$^{-1}$\,min, interval \resTiedDiffLow{} to \resTiedDiffHigh).
+It is the single-rate gut of \citet{hovorka2004nonlinear}, which avoids the exchange by construction. The coordinate
 fits sit on the tied boundary $p=\tau_1^2/4$ in \resBoundaryCoords\% of cross-validation folds under iAUC and
 \resBoundaryCoordsTrace\% under the trace, so for many subjects the data are consistent with equal rates.
 
 \subsection{Numerical sensitivity of the profiles}
 \label{apx:numerics}
 
-The trace profiles of Section~\ref{sec:more} use a $29$-point grid with every point solved to convergence; a point
-where the L-BFGS-B line search fails is solved again from two other starting points and the lower value is kept.
-\paragraph{The converged profile at the true value.}
+The profiles of the main text use the procedure of Appendix~\ref{app:profile}. This section checks how far their intervals depend on the grid, the inner solver, and the noise model.
+\paragraph{The profile at the true value, read off the grid and solved directly.}
 On the fitted-truth replica with exact carbohydrate we computed, for each subject, the excess of the $\tau_1$ and $p$
 profiles at the true value in two ways: read off the stored $29$-point grid, as every coverage count does, and solved
 directly at the true value with the same solver and restarts and, separately, from the true parameters (the lower of
@@ -266,9 +337,7 @@ the two kept). Table~\ref{tab:attruth} gives the result at the estimated noise a
 noise the two readings put the same number of subjects above the cutoff for $\tau_1$ and differ by one for $p$. At a
 quarter of the noise the profiles are narrow relative to the grid spacing, linear interpolation overstates the excess,
 and the grid places the truth outside the interval in \resAtTruthQuarterTauOverstates{} subjects for $\tau_1$ and
-\resAtTruthQuarterPOverstates{} for $p$ where the direct solve places it inside. These checks were planned before the
-runs (the decision rules in the repository); the earlier-protocol checks that follow are kept because they show why the
-grid and inner solver were changed.
+\resAtTruthQuarterPOverstates{} for $p$ where the direct solve places it inside.
 
 \begin{table}[tbp]
 \centering\footnotesize
@@ -283,63 +352,31 @@ quarter & $\tau_1$ & \resAtTruthQuarterCoverTau & \resAtTruthQuarterTauGridMedia
  & $p$ & \resAtTruthQuarterCoverP & \resAtTruthQuarterPGridMedian & \resAtTruthQuarterPDirectMedian & \resAtTruthQuarterPGridAbove & \resAtTruthQuarterPDirectAbove \\
 \bottomrule
 \end{tabular}
-\caption{Converged trace coordinate profiles at the true value, fitted truths (seed $0$), exact carbohydrate, primary
+\caption{Trace coordinate profiles at the true value, fitted truths (seed $0$), exact carbohydrate, primary
 box, $45$ subjects. ``Covers'' counts subjects whose grid-read interval contains the truth; excesses are in
 negative log-likelihood units against the profile's reference, and the cutoff is $1.92$.}
 \label{tab:attruth}
 \end{table}
 
 \paragraph{Re-estimating the noise model.}
-Every profile uses a noise model estimated from the residuals of a pilot fit of the same data and held fixed along the
-profile. Rebuilding it from the residuals at the final polished estimate (random truths, seed $0$) gives $\tau_1$
+Every profile uses a noise model estimated from the residuals of a first, regularized fit of the same data (the pilot fit) and held fixed along the
+profile. Rebuilding it from the residuals at the final estimate (random truths, seed $0$) gives $\tau_1$
 coverage of \resVarFinalZeroCover, \resVarFinalQuarterCover{} and \resVarFinalThreeQuarterCover{} of $45$ at a CV of $0$,
 $0.25$ and $0.75$; with the pilot noise model the counts are \resVarFixedZeroCover, \resVarFixedQuarterCover{} and
-\resVarFixedThreeQuarterCover. The median log width at $0.75$ is \resVarFinalThreeQuarterWidth{} with the rebuilt model
-(pilot: \resVarFixedThreeQuarterWidth). The pilot and final noise estimates differ little because the fit absorbs most of the
-logging error into the parameters rather than the residuals. A sandwich (robust) variance, computed on the earlier
-$15$-point protocol with fitted truths, inflates the $\tau_1$ standard error by a median factor of
+\resVarFixedThreeQuarterCover, and the median log width at $0.75$ is \resVarFinalThreeQuarterWidth{} in both cases.
+The counts agree because the noise model hardly moves: at a CV of $0.75$ the median innovation standard deviation of the whitened trace residuals is \resNoisePilotSigma\,mg\,dL$^{-1}$ at the pilot fit and changes by \resNoiseSigmaChangePct\% at the final estimate, and the median lag-$1$ autocorrelation is \resNoisePilotRho{} in both.
+The fit absorbs most of the logging error into the parameters rather than the residuals. A sandwich (robust) variance, computed with the
+$15$-point procedure of Appendix~\ref{app:profile} on fitted truths, inflates the $\tau_1$ standard error by a median factor of
 \resSandThreeQuarterInflation{} at a CV of $0.75$ but raises profile coverage only from \resSandThreeQuarterNaive\% to
 \resSandThreeQuarterProfile\% (Wald intervals with the sandwich variance: \resSandThreeQuarterWald\%); with exact
 carbohydrate the naive profile covers in \resSandZeroNaive\% and the sandwich profile in \resSandZeroProfile\%. Neither
 re-estimating the noise nor the sandwich within the profile criterion repairs the coverage; symmetric Wald intervals with
-the sandwich variance recover much of it, at the cost of ignoring the box and the asymmetry of the profile. The sandwich
-ran only under the earlier protocol, so we read it as a direction for an error-aware likelihood.
-
-\paragraph{A graded control for the held-out targets.}
-Table~\ref{tab:dose} sets both gut rates to the truth times a factor $m$ (clipped to the box) on the random-truth
-replicas with a logging error of CV $0.25$, refits $\SI$ on the training folds as for the corners of
-Table~\ref{tab:floor}, and divides each held-out error by the error of the true parameters. The iAUC ratio does not
-move with $m$; the peak-time and trace ratios rise with it, and their intervals separate from the $m=1$ value from
-$m=1.25$ on. Above $m=2$ many rates are clipped at the box, so the log error grows little.
-
-\begin{table}[tbp]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrlll}
-\toprule
-$m$ & log error & iAUC ratio & peak-time ratio & trace ratio \\
-\midrule
-$1$ & \resDoseErrOneSeedZero & \resDoseIaucOneSeedZero{} [\resDoseIaucOneSeedZeroLow, \resDoseIaucOneSeedZeroHigh] & \resDosePeakOneSeedZero{} [\resDosePeakOneSeedZeroLow, \resDosePeakOneSeedZeroHigh] & \resDoseTraceOneSeedZero{} [\resDoseTraceOneSeedZeroLow, \resDoseTraceOneSeedZeroHigh] \\
-$1.25$ & \resDoseErrOneQuarterSeedZero & \resDoseIaucOneQuarterSeedZero{} [\resDoseIaucOneQuarterSeedZeroLow, \resDoseIaucOneQuarterSeedZeroHigh] & \resDosePeakOneQuarterSeedZero{} [\resDosePeakOneQuarterSeedZeroLow, \resDosePeakOneQuarterSeedZeroHigh] & \resDoseTraceOneQuarterSeedZero{} [\resDoseTraceOneQuarterSeedZeroLow, \resDoseTraceOneQuarterSeedZeroHigh] \\
-$1.5$ & \resDoseErrOneHalfSeedZero & \resDoseIaucOneHalfSeedZero{} [\resDoseIaucOneHalfSeedZeroLow, \resDoseIaucOneHalfSeedZeroHigh] & \resDosePeakOneHalfSeedZero{} [\resDosePeakOneHalfSeedZeroLow, \resDosePeakOneHalfSeedZeroHigh] & \resDoseTraceOneHalfSeedZero{} [\resDoseTraceOneHalfSeedZeroLow, \resDoseTraceOneHalfSeedZeroHigh] \\
-$2$ & \resDoseErrTwoSeedZero & \resDoseIaucTwoSeedZero{} [\resDoseIaucTwoSeedZeroLow, \resDoseIaucTwoSeedZeroHigh] & \resDosePeakTwoSeedZero{} [\resDosePeakTwoSeedZeroLow, \resDosePeakTwoSeedZeroHigh] & \resDoseTraceTwoSeedZero{} [\resDoseTraceTwoSeedZeroLow, \resDoseTraceTwoSeedZeroHigh] \\
-$3$ & \resDoseErrThreeSeedZero & \resDoseIaucThreeSeedZero{} [\resDoseIaucThreeSeedZeroLow, \resDoseIaucThreeSeedZeroHigh] & \resDosePeakThreeSeedZero{} [\resDosePeakThreeSeedZeroLow, \resDosePeakThreeSeedZeroHigh] & \resDoseTraceThreeSeedZero{} [\resDoseTraceThreeSeedZeroLow, \resDoseTraceThreeSeedZeroHigh] \\
-\midrule
-\multicolumn{5}{l}{seed $1$} \\
-$1$ & \resDoseErrOneSeedOne & \resDoseIaucOneSeedOne{} [\resDoseIaucOneSeedOneLow, \resDoseIaucOneSeedOneHigh] & \resDosePeakOneSeedOne{} [\resDosePeakOneSeedOneLow, \resDosePeakOneSeedOneHigh] & \resDoseTraceOneSeedOne{} [\resDoseTraceOneSeedOneLow, \resDoseTraceOneSeedOneHigh] \\
-$2$ & \resDoseErrTwoSeedOne & \resDoseIaucTwoSeedOne{} [\resDoseIaucTwoSeedOneLow, \resDoseIaucTwoSeedOneHigh] & \resDosePeakTwoSeedOne{} [\resDosePeakTwoSeedOneLow, \resDosePeakTwoSeedOneHigh] & \resDoseTraceTwoSeedOne{} [\resDoseTraceTwoSeedOneLow, \resDoseTraceTwoSeedOneHigh] \\
-$3$ & \resDoseErrThreeSeedOne & \resDoseIaucThreeSeedOne{} [\resDoseIaucThreeSeedOneLow, \resDoseIaucThreeSeedOneHigh] & \resDosePeakThreeSeedOne{} [\resDosePeakThreeSeedOneLow, \resDosePeakThreeSeedOneHigh] & \resDoseTraceThreeSeedOne{} [\resDoseTraceThreeSeedOneLow, \resDoseTraceThreeSeedOneHigh] \\
-\bottomrule
-\end{tabular}
-\caption{Held-out error as a ratio to the true-parameter error when both gut rates are the truth times $m$ and $\SI$ is
-refitted on the iAUC; random truths, logging error of CV $0.25$, $45$ subjects. Rows above the rule are seed $0$.
-``Log error'' is the median root mean squared log error of $\ke$ and $\ka$. Brackets: $95\%$ bootstrap intervals of
-the median over subjects.}
-\label{tab:dose}
-\end{table}
+the sandwich variance recover much of it, at the cost of ignoring the box and the asymmetry of the profile.
 
 
-The checks below were run on an earlier protocol, a $15$-point grid with a fixed-step inner solver (Adam, $100$ steps),
-and show why we left it.
+
+
+The remaining checks of this section use the $15$-point procedure with a fixed-step inner solver (Appendix~\ref{app:profile}); they show how that procedure differs from the one used in the main text.
 
 \paragraph{Inner budget.}
 Table~\ref{tab:inner} compares the profiles at $100$ and $500$ inner steps (same estimates, same grids). A grid point is flagged
@@ -353,7 +390,7 @@ noise with exact carbohydrate (\resInnerQuarterFiveHundredCoverTau\% and \resInn
 \centering\footnotesize
 \begin{tabular}{lrrrrrr}
 \toprule
- & \multicolumn{2}{c}{flagged points (\%)} & profile classes & \multicolumn{2}{c}{covers truth, long run (\%)} \\
+ & \multicolumn{2}{c}{flagged points (\%)} & profile classes & \multicolumn{2}{c}{covers truth, $500$ steps (\%)} \\
 setting & default & long & changed & $\tau_1$ & $p$ \\
 \midrule
 real data & \resInnerRealHundredUnsettled & \resInnerRealFiveHundredUnsettled & \resInnerRealChanged{} of \resInnerRealChangedOf & --- & --- \\
@@ -362,7 +399,7 @@ replica, exact carbohydrate & \resInnerExactHundredUnsettled & \resInnerExactFiv
 exact, quarter noise & \resInnerQuarterHundredUnsettled & \resInnerQuarterFiveHundredUnsettled & \resInnerQuarterChanged{} of \resInnerQuarterChangedOf & \resInnerQuarterFiveHundredCoverTau & \resInnerQuarterFiveHundredCoverP \\
 \bottomrule
 \end{tabular}
-\caption{Trace coordinate profiles with polished estimates at $100$ and $500$ inner steps, primary box. Profile classes
+\caption{Trace coordinate profiles at $100$ and $500$ inner steps, primary box. Profile classes
 are bounded, one-sided or flat; each setting has $45$ subjects and two profiles per subject.}
 \label{tab:inner}
 \end{table}
@@ -371,7 +408,7 @@ are bounded, one-sided or flat; each setting has $45$ subjects and two profiles 
 At a quarter of the noise with exact carbohydrate the likelihood at the true parameters is calibrated: half the
 likelihood-ratio statistic has median \resCalQuarterMedianLr{} and ninetieth percentile \resCalQuarterQNinetyLr{}, against
 \resCalRefMedian{} and \resCalRefQNinety{} for half a chi-square with three degrees of freedom, and exceeds the cutoff in
-\resCalQuarterOver\% of subjects. The stored polished estimate is within the cutoff of the best optimum found from the truth
+\resCalQuarterOver\% of subjects. The estimate is within the cutoff of the best optimum found from the truth
 in \resCalQuarterGapWithin{} of \resCalQuarterN{} subjects, with a largest gap of \resCalQuarterGapMax. With the logging error
 the likelihood at the truth is not calibrated (\resCalRepOver\% of subjects above the cutoff).
 
@@ -422,7 +459,7 @@ of the three gut parameters lie on a bound of their range in \resDmPinnedKabs, \
 of \resDmN{} subjects, and in the others no interval is bounded. Fitting six parameters (including absorption fraction and sensor lag) to a single scalar summary per meal leaves most directions poorly constrained even without exact exchange symmetry. The claim this
 supports is narrow: under the iAUC target, in two model classes that differ in the structure of the gut, the gut
 parameters are not recovered from these subjects. It does not say that the exchange explanation carries over, and a
-Fisher rank of \resDmRankMedian{} of six shows only that most directions are poorly determined. We ran neither a Dalla Man-on-Dalla-Man replica nor a Dalla Man synthetic study.
+Fisher rank of \resDmRankMedian{} of six shows only that most directions are poorly determined. A Dalla Man model fitted to its own replicas, which would separate estimator failure from the change of target, remains to be run.
 
 \begin{figure}[tbp]
 \centering

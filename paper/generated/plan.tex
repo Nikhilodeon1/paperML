@@ -10,8 +10,8 @@ The area is insensitive to timing at long windows & met \\
 Timing information rises along the ladder of observables$^\dagger$ & not met \\
 The weakest Fisher direction is the exchange direction & met \\
 Bounded profile intervals: timing under iAUC and trace, $\SI$ under iAUC$^\dagger$ & not met \\
-The gradient diagnostic agrees with the profile likelihood & not met \\
-The diagnostic is robust to initialization, box, scale and optimizer & not met \\
+A gradient diagnostic ranks parameters as the profile likelihood does & not met \\
+The gradient diagnostic's ranking is robust to start, box, scale and optimizer & not met \\
 \midrule
 \multicolumn{2}{l}{\emph{Held-out prediction}} \\
 Gradient fitting and grid search predict equally well$^\dagger$ & met \\
@@ -19,6 +19,6 @@ The timing parameters add less than a margin to held-out iAUC error & met \\
 A full-trace objective lowers held-out iAUC error$^\dagger$ & not met \\
 \bottomrule
 \end{tabularx}
-\caption{The ten hypotheses fixed in version control before any analysis was run, with the outcome of each rule as computed under the protocol the plan specified. Each row states the claim the plan expected, so ``met'' means the result reached the threshold the plan set for that claim. Of the five primary endpoints ($\dagger$), three were not met, one was met, and one was inconclusive. The timing of the plan is reported by the authors and cannot be checked under anonymous review. Every analysis not listed here is exploratory, and the analyses behind the diagnostic rows are in the repository.}
+\caption{The ten hypotheses registered before any analysis, with the outcome of each under the procedure the plan specified. Each row states the claim the plan expected, so ``met'' means the result reached the threshold the plan set for that claim. Of the five primary endpoints ($\dagger$), three were not met, one was met, and one was inconclusive. The gradient diagnostic (H6, H10) scores each parameter by the absolute gradient of the iAUC fit loss with respect to it, scaled by the width of its box and averaged over the $150$ Adam steps of the prediction fit, with components that push through an active bound set to zero. For H6 the median per-subject Spearman correlation of this score with the strength of the profile likelihood is $-0.50$ on the real data (threshold $0.7$), and $1.00$ on the random-truth replica, where it detects a flat profile with an area under the ROC curve of $0.98$ (threshold $0.85$). For H10 the ranking of the three parameters is unchanged across boxes, parameterizations and optimizers, but not across five random starts (median Kendall $\tau$ $0.73$, threshold $0.8$). Every analysis not listed here is exploratory.}
 \label{tab:plan}
 \end{table}

@@ -102,7 +102,7 @@ def default_config() -> dict:
     }
 
 
-VARIANT_KEYS = ("min_gap_h", "basal", "window_min", "sensor_lag_min")
+VARIANT_KEYS = ("min_gap_h", "basal", "window_min", "sensor_lag_min", "carb_error_cv")   # R34: error-aware likelihood
 
 
 def units(config: dict) -> list[str]:
@@ -213,8 +213,10 @@ def _run_unit(unit: str, config: dict) -> dict:
     log_space = parameterization != "rates"        # the fitted vector is already in log coordinates
     structure = config.get("noise_structure", "homoskedastic")
     lag = float(config.get("sensor_lag_min") or 0.0)
+    carb_error = float(config.get("carb_error_cv") or 0.0)          # decision rule R34
     spec = ObjectiveSpec(name=name, lam=0.0, normalization="nll", bounds_scale=scale, window=window,
-                         parameterization=parameterization, noise_structure=structure, sensor_lag_min=lag)
+                         parameterization=parameterization, noise_structure=structure, sensor_lag_min=lag,
+                         carb_error_cv=carb_error)
     names = list(spec.theta_names)
 
     stored = stored_estimate(config, unit)
@@ -225,7 +227,7 @@ def _run_unit(unit: str, config: dict) -> dict:
     else:
         ml = fit_ml(subject, ObjectiveSpec(name=name, bounds_scale=scale, window=window,
                                            parameterization=parameterization, noise_structure=structure,
-                                           sensor_lag_min=lag),
+                                           sensor_lag_min=lag, carb_error_cv=carb_error),
                     steps=config["fit_steps"], pilot_steps=config["pilot_steps"],
                     learning_rate=config["fit_learning_rate"])
         theta_hat = np.array([ml.ml.theta[n] for n in names], dtype=float)

@@ -111,3 +111,23 @@ the linter, the number check and the full test suite, and tag one commit. I repo
    `workshop/submission/b2e/Anonymous.pdf`. **Never submit `Draft.pdf`.**
 
 Details and risks: `workshop/checklist_b2e.md`.
+
+## Stage 5 runs still to do (third mock review, 10 December 2026)
+
+These 23 sweeps are coded and tested but too long to run on the laptop. Each is a full 45-subject trace profile; the
+two error-aware sweeps cost about seven times a normal trace sweep (7-node Gauss-Hermite integration per meal).
+
+| sweeps | rule | what it answers |
+|---|---|---|
+| `rand0.75_s0_median`, `_under`, `_over` | R33 | is the shift toward slower absorption caused by typical under-logging? |
+| `rand0.25_s0_aware`, `rand0.75_s0_aware` | R34 | does a likelihood that integrates the logging error restore coverage? |
+| `rand{0,0.25,0.75}_s{4..9}` (18 sweeps) | R35 | do the four-seed coverage ranges hold over ten seeds? |
+
+Run them on a pod after committing (the result folder is keyed by the commit):
+
+```powershell
+python -m evaluation.stage2_queue --pod 5
+```
+
+Then merge the results into `paperML/results` and tell me. Not coded at all: the Dalla Man self-replica, fitted
+truths taken from the trace fit, and sensor-resolution noise in the replicas.

@@ -3,28 +3,25 @@
 
 The exchange symmetry leaves $\tau_1=1/\ke+1/\ka$ and $p=1/(\ke\ka)$ unchanged, so we fit the trace in $(\log\SI,\log\tau_1,\log p)$.
 The search region is the smallest rectangle in these coordinates that contains the primary box.
-Where $p>\tau_1^2/4$ no real rates exist, and the fit projects onto the equal-rate boundary while holding any profiled coordinate fixed.
-Each estimate is refined by L-BFGS-B from several starting points, and every point of a $29$-point profile grid is solved to convergence with the same optimizer; where its line search fails, the point is solved again from two other starting points.
-A coarser grid with a fixed number of optimizer steps, which we used first, overstates the excess likelihood at the truth and therefore understates coverage (Appendix~\ref{apx:numerics}).
+Where $p>\tau_1^2/4$ no real rates exist, and the fit projects onto the equal-rate boundary $p=\tau_1^2/4$ by lowering $p$, or, while $p$ itself is profiled, by raising $\tau_1$.
+Every profile uses a $29$-point grid with the inner problem solved to convergence by L-BFGS-B at each point (Appendix~\ref{app:profile}); a $15$-point grid with a fixed number of optimizer steps overstates the excess likelihood at the truth and so understates coverage (Appendix~\ref{apx:numerics}).
 
 On real CGMacros traces the interval for $\tau_1$ is bounded in \resCRealNTauBd{} of \resCRealNTauInt{} interior subjects, and the interval for $p$ in \resCRealNPBd{} of \resCRealNPInt{} (Table~\ref{tab:coords}).
 By comparison, the iAUC with the excursion centroid bounded $\tau_1$ in only \resCentroidBounded{} of \resCentroidInterior{} interior subjects, although the centroid carries the first moment of the gut input; the interval covers the truth in \resCentroidReplicaCovers{} of \resRealIaucN{} subjects on the replica.
-These counts say that the likelihood closes inside the search region.
-Whether the interval contains the true value can be tested only in simulations with known truth.
 
 \begin{table}[tbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrr}
 \toprule
- & \multicolumn{3}{c}{$\tau_1$} & \multicolumn{3}{c}{$p$} \\
-cohort, real traces & interior & bounded, interior & bounded, all & interior & bounded, interior & bounded, all \\
+ & \multicolumn{2}{c}{$\tau_1$} & \multicolumn{2}{c}{$p$} \\
+cohort, real traces & interior & bounded & interior & bounded \\
 \midrule
-CGMacros ($n=\resCRealN$) & \resCRealNTauInt & \resCRealNTauBd & \resCRealNTauBdAll & \resCRealNPInt & \resCRealNPBd & \resCRealNPBdAll \\
-Shanghai ($n=\resCohortShanghaiSubjects$) & \resCShanghaiRealTauInt & \resCShanghaiRealTauBdInt & \resCShanghaiRealTauBd & \resCShanghaiRealPInt & \resCShanghaiRealPBdInt & \resCShanghaiRealPBd \\
-standardized meal ($n=\resCohortHallSubjects$) & \resCHallRealTauInt & \resCHallRealTauBdInt & \resCHallRealTauBd & \resCHallRealPInt & \resCHallRealPBdInt & \resCHallRealPBd \\
+CGMacros ($N=\resCRealN$) & \resCRealNTauInt & \resCRealNTauBd & \resCRealNPInt & \resCRealNPBd \\
+Shanghai ($N=\resCohortShanghaiSubjects$) & \resCShanghaiRealTauInt & \resCShanghaiRealTauBdInt & \resCShanghaiRealPInt & \resCShanghaiRealPBdInt \\
+standardized meal ($N=\resCohortHallSubjects$) & \resCHallRealTauInt & \resCHallRealTauBdInt & \resCHallRealPInt & \resCHallRealPBdInt \\
 \bottomrule
 \end{tabular}
-\caption{Subjects whose $95\%$ profile interval for $\tau_1$ or $p$ is bounded under the full trace, with converged profiles. An estimate is interior when it lies more than $1\%$ of the search range from both edges. The standardized-meal cohort has fewer than $10$ interior estimates for $\tau_1$, so we report counts for it and no fraction.}
+\caption{Subjects whose $95\%$ profile interval for $\tau_1$ or $p$ is bounded under the full trace. An estimate is interior when it lies more than $1\%$ of the box from both edges, and only interior estimates can have a bounded interval. The standardized-meal cohort has fewer than $10$ interior estimates for $\tau_1$, so we report counts for it and no fraction.}
 \label{tab:coords}
 \end{table}
 
@@ -32,9 +29,12 @@ standardized meal ($n=\resCohortHallSubjects$) & \resCHallRealTauInt & \resCHall
 In the replicas the truth is known and the fitted model is the one that generated the data.
 We use two sets of truths: random draws through the box, with two seeds (four for coverage and width), and each subject's fitted values.
 With exact carbohydrate and the subject's own estimated sensor noise, the $\tau_1$ interval contains the truth in \resCRandZeroTauCover{} of \resCRandZeroTauN{} subjects on random-truth seed~$0$ ($95\%$ Wilson interval \resCovRandZeroLow--\resCovRandZeroHigh\%), and the $p$ interval in \resCRandZeroPCover.
+Pooled over four seeds, \resPoolTauZeroPct\% of \resPoolTauZeroN{} $\tau_1$ intervals contain the truth (subject-clustered bootstrap interval \resPoolTauZeroLow--\resPoolTauZeroHigh\%), and \resPoolPZeroPct\% of the $p$ intervals.
 Many of these intervals are informative.
 For $\tau_1$ on seed~$0$, \resCRandZeroTauNarrow{} intervals are bounded and narrower than $0.5$ log units, and \resCRandZeroTauNarrowCovers{} of those contain the truth (Table~\ref{tab:cvsweep} in Appendix~\ref{apx:main}).
 So the trace can identify the two combinations when the simulator and its inputs are right.
+
+Many estimates lie on the equal-rate boundary, where the likelihood-ratio statistic has a smaller cutoff \citep{self1987asymptotic}; with that cutoff the $\tau_1$ interval still contains the truth in \resBdyMixMinCoverZero{} to \resBdyMixMaxCoverZero{} of \resCRandZeroTauN{} subjects across four seeds (Appendix~\ref{apx:main}).
 Reading each profile off its $29$-point grid agrees with solving it directly at the true value at the estimated noise; at a quarter of the noise the grid overstates in \resAtTruthQuarterTauOverstates{} of \resAtTruthQuarterTauN{} subjects (Appendix~\ref{apx:numerics}).
 
 \paragraph{Logging error lowers coverage, and the intervals stay about as narrow.}
@@ -45,22 +45,21 @@ At $0.75$ most intervals for $\tau_1$ miss: on seed~$0$, \resCRandThreeQuarterTa
 The estimate moves toward slower absorption.
 The median signed log error of $\tau_1$ on seed~$0$ rises from \resCRandZeroTauShift{} with exact carbohydrate to \resCRandQuarterTauShift{} at $0.25$ and \resCRandThreeQuarterTauShift{} at $0.75$.
 With random truths the median interval width barely changes.
-Across four random-truth seeds it is \resSeedsMinWidthZero{} to \resSeedsMaxWidthZero{} log units with exact carbohydrate and \resSeedsMinWidthThreeQuarter{} to \resSeedsMaxWidthThreeQuarter{} at $0.75$, while $\tau_1$ covers the truth in \resSeedsMinCoverZero{} to \resSeedsMaxCoverZero{} and in \resSeedsMinCoverThreeQuarter{} to \resSeedsMaxCoverThreeQuarter{} of \resCRandZeroTauN{} subjects.
+Across four random-truth seeds it is \resSeedsMinWidthZero{} to \resSeedsMaxWidthZero{} log units with exact carbohydrate and \resSeedsMinWidthThreeQuarter{} to \resSeedsMaxWidthThreeQuarter{} at $0.75$, while $\tau_1$ covers the truth in \resSeedsMinCoverZero{} to \resSeedsMaxCoverZero{} and in \resSeedsMinCoverThreeQuarter{} to \resSeedsMaxCoverThreeQuarter{} of \resCRandZeroTauN{} subjects (pooled at $0.75$: \resPoolTauThreeQuarterPct\%, subject-clustered interval \resPoolTauThreeQuarterLow--\resPoolTauThreeQuarterHigh\%).
 With fitted truths the $\tau_1$ width grows slightly, from \resCFitZeroTauWidth{} to \resCFitThreeQuarterTauWidth, while coverage still falls.
 At the larger error the typical shift therefore exceeds half the typical width.
 The likelihood treats the logged load as exact, so the interval reflects sensor noise and has no term for the input error.
-Why the shift runs toward slower absorption is open.
 
 \paragraph{Calibrating the logged load recovers only part of the coverage.}
 Part of the shift could come from typical under-logging, because a unit-mean multiplier has a median below one.
 We replaced each logged load by its conditional expectation given the error level, which we took as known (regression calibration; a best case for the remedy).
 At a CV of $0.75$ this raises the number of intervals for $\tau_1$ that contain the truth from \resCalZeroCoverNaive{} to \resCalZeroCoverCalibrated{} of \resRealIaucN{} on seed~$0$ and from \resCalOneCoverNaive{} to \resCalOneCoverCalibrated{} on seed~$1$, against \resCalZeroCoverExact{} with exact carbohydrate, and lowers the median signed log error from \resCalZeroShiftNaive{} to \resCalZeroShiftCalibrated{} and from \resCalOneShiftNaive{} to \resCalOneShiftCalibrated.
 At a CV of $0.25$ it leaves the count unchanged (\resCalZeroQuarterCoverNaive{} and \resCalOneQuarterCoverNaive{} on the two seeds).
-The remedy changes only the input, and the mechanism of the shift stays open.
 
-The order of subjects survives better than the coverage does.
-On seed~$0$ the rank correlation between estimated and true $\tau_1$ is \resCRandZeroTauRankRho{} with exact carbohydrate, \resCRandQuarterTauRankRho{} at a CV of $0.25$, and \resCRandThreeQuarterTauRankRho{} at $0.75$, and on seed~$1$ it is \resCRandZeroSeedOneTauRankRho, \resCRandQuarterSeedOneTauRankRho, and \resCRandThreeQuarterSeedOneTauRankRho.
-With fitted truths, which are bunched near one edge, it is lower even with exact inputs (\resCFitZeroTauRankRho).
+The order of subjects survives better than the coverage does (Figure~\ref{fig:cvsweep}d, h).
+Two model-free features of the same replica traces rank subjects as a baseline: the median time to the glucose peak and the median excursion centroid over each subject's meals.
+Measured by the concordance probability $(1+\tau_K)/2$, where $\tau_K$ is Kendall's rank correlation with the true $\tau_1$, the estimate ranks better than either feature with exact carbohydrate (\resConcEstimateZeroMin--\resConcEstimateZeroMax{} across four seeds, against at most \resConcCentroidZeroMax{} for the features) and at a CV of $0.25$ (\resConcEstimateQuarterMin--\resConcEstimateQuarterMax).
+At a CV of $0.75$ it falls to \resConcEstimateThreeQuarterMin--\resConcEstimateThreeQuarterMax{} against \resConcPeakThreeQuarterMin--\resConcCentroidThreeQuarterMax{} for the features, and beats the better feature on \resConcWins{} of \resConcSeeds{} seeds, so under heavy logging error the fitted model adds little to the ordering that the raw trace already gives.
 
 \begin{figure}[tbp]
 \centering
@@ -74,7 +73,7 @@ The number of bounded intervals responds to the same error in opposite direction
 With random truths it falls for $\tau_1$, from \resCRandZeroTauBd{} subjects with exact carbohydrate to \resCRandThreeQuarterTauBd{} at a CV of $0.75$ on seed~$0$.
 With fitted truths it rises, from \resCFitZeroTauBd{} to \resCFitQuarterTauBd{} between exact carbohydrate and $0.25$.
 The difference lies in where the truths are.
-The fitted truths of $\tau_1$ sit at a median of \resCFitZeroTauTruthPosPct\% of the search range above its lower edge, and the random truths at \resCRandZeroTauTruthPosPct\%.
+The fitted truths of $\tau_1$ sit at a median of \resCFitZeroTauTruthPosPct\% of the box above its lower edge, and the random truths at \resCRandZeroTauTruthPosPct\%.
 Near the edge, \resCFitZeroTauOpenLow{} intervals are open on the lower side with exact carbohydrate.
 The shift toward larger $\tau_1$ carries estimates away from that edge, and only \resCFitQuarterTauOpenLow{} remain open below at $0.25$.
 In the middle of the range the same shift moves estimates toward the upper edge, where the number of intervals open above grows from \resCRandZeroTauOpenHigh{} with exact carbohydrate to \resCRandThreeQuarterTauOpenHigh{} at a CV of $0.75$ on seed~$0$.
@@ -82,10 +81,9 @@ Hence the bounded count on real data cannot be turned into a statement about the
 
 \paragraph{Breaking the symmetry by design.}
 If the exchange symmetry alone kept $\ke$ and $\ka$ unbounded, a known residue in the gut should bound them (Proposition~\ref{prop:breaking}).
-We added a residue of $10\%$ of each meal, equal in the truth and in the fit, to a random-truth replica with exact carbohydrate.
-The interval is then bounded for $\ke$ in \resResTenKeBoundedCount{} of \resResTenKeBoundedN{} interior subjects and for $\ka$ in \resResTenKaBoundedCount{} of \resResTenKaBoundedN.
-At a residue of $20\%$ the counts are \resResTwentyKeBoundedCount{} of \resResTwentyKeBoundedN{} for $\ke$ and \resResTwentyKaBoundedCount{} of \resResTwentyKaBoundedN{} for $\ka$. Removing the symmetry therefore helps a few subjects, and most rates stay unbounded at this noise level.
+We added a residue of $10\%$ or $20\%$ of each meal, equal in the truth and in the fit, to a random-truth replica with exact carbohydrate, and profiled $\ke$ and $\ka$ under the trace objective in rate coordinates.
+At residues of $0$, $10$ and $20\%$ the interval for $\ke$ is bounded in \resResZeroKeBoundedCount{} of \resResZeroKeBoundedN, \resResTenKeBoundedCount{} of \resResTenKeBoundedN{} and \resResTwentyKeBoundedCount{} of \resResTwentyKeBoundedN{} interior subjects, and for $\ka$ in \resResZeroKaBoundedCount{} of \resResZeroKaBoundedN, \resResTenKaBoundedCount{} of \resResTenKaBoundedN{} and \resResTwentyKaBoundedCount{} of \resResTwentyKaBoundedN; removing the symmetry helps a few subjects, and most rates stay unbounded.
 
 \paragraph{Overlapping meals and the basal glucose.}
-Keeping only meals at least $4$\,h (or $6$\,h) after the previous logged meal leaves \resGapFourN{} subjects and changes the share of interior subjects with a bounded $\tau_1$ from \resGapFourTraceShareFull\% to \resGapFourTraceShare\% (\resGapSixTraceShare\%), and every $\ke$ and $\ka$ interval under the iAUC stays open.
-Replacing the fixed $90$\,mg\,dL$^{-1}$ by each subject's own basal glucose changes the share from \resBasalCgmTraceShareFull\% to \resBasalCgmTraceShare\% on CGMacros and from \resBasalShanghaiTraceShareFull\% to \resBasalShanghaiTraceShare\% on Shanghai, and the iAUC rate intervals again stay open.
+Keeping only meals at least $4$\,h (or $6$\,h) after the previous logged meal leaves all \resGapFourN{} subjects with at least \resGapSixMinMeals{} isolated meals each and changes the share of interior subjects with a bounded $\tau_1$ from \resGapFourTraceShareFull\% to \resGapFourTraceShare\% (\resGapSixTraceShare\%), and every $\ke$ and $\ka$ interval under the iAUC stays open.
+Replacing the fixed $90$\,mg\,dL$^{-1}$ by each subject's own basal glucose leaves the share at \resBasalCgmTraceShare\% on CGMacros and moves it from \resBasalShanghaiTraceShareFull\% to \resBasalShanghaiTraceShare\% on Shanghai, and the iAUC rate intervals again stay open.

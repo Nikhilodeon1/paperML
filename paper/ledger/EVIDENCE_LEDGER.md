@@ -1,8 +1,8 @@
 # Evidence ledger
 
-Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:53-0800, combined SHA-256 `48865bf6e430dc11e9fed097194d04ceae109c9ea56eb1df8812e1c717d9ead7`; repository commit `317143c` when this file was generated. Every value below is a macro written from that index by `evaluation/make_macros.py`; the code that computes each macro is in `evaluation/paper_numbers.py` and the summaries under `results/`. The ledger lists the macros that the manuscript text uses.
+Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:53-0800, combined SHA-256 `48865bf6e430dc11e9fed097194d04ceae109c9ea56eb1df8812e1c717d9ead7`; repository commit `607e00d` when this file was generated. Every value below is a macro written from that index by `evaluation/make_macros.py`; the code that computes each macro is in `evaluation/paper_numbers.py` and the summaries under `results/`. The ledger lists the macros that the manuscript text uses.
 
-696 macros used, 0 used but undefined.
+863 macros used, 0 used but undefined.
 
 | macro | value | analysis | used in |
 |---|---|---|---|
@@ -30,9 +30,124 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resAtTruthQuarterTauN` | 45 | phase 2 summary | sec_trace.tex |
 | `resAtTruthQuarterTauOverstates` | 4 | phase 2 summary | app_results.tex, sec_trace.tex |
 | `resBasalCgmTraceShare` | 83 | phase 2 summary | sec_trace.tex |
-| `resBasalCgmTraceShareFull` | 83 | phase 2 summary | sec_trace.tex |
 | `resBasalShanghaiTraceShare` | 63 | phase 2 summary | sec_trace.tex |
 | `resBasalShanghaiTraceShareFull` | 61 | phase 2 summary | sec_trace.tex |
+| `resBdyMixMaxCoverZero` | 43 | phase 2 summary | app_results.tex, sec_trace.tex |
+| `resBdyMixMinCoverZero` | 41 | phase 2 summary | app_results.tex, sec_trace.tex |
+| `resBdyRandEstimateMax` | 32 | phase 2 summary | app_results.tex |
+| `resBdyRandEstimateMin` | 17 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedOneEstimate` | 24 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedOnePBounded` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedOnePBoundedMixture` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedOnePCovers` | 41 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedOnePCoversMixture` | 37 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedOneTauBounded` | 33 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedOneTauBoundedMixture` | 34 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedOneTauCovers` | 37 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedOneTauCoversMixture` | 36 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedThreeEstimate` | 24 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedThreePBounded` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedThreePBoundedMixture` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedThreePCovers` | 40 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedThreePCoversMixture` | 38 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedThreeTauBounded` | 41 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedThreeTauBoundedMixture` | 41 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedThreeTauCovers` | 37 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedThreeTauCoversMixture` | 35 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedTwoEstimate` | 27 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedTwoPBounded` | 43 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedTwoPBoundedMixture` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedTwoPCovers` | 37 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedTwoPCoversMixture` | 34 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedTwoTauBounded` | 38 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedTwoTauBoundedMixture` | 38 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedTwoTauCovers` | 34 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedTwoTauCoversMixture` | 33 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedZeroEstimate` | 20 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedZeroPBounded` | 43 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedZeroPBoundedMixture` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedZeroPCovers` | 40 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedZeroPCoversMixture` | 37 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedZeroTauBounded` | 33 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedZeroTauBoundedMixture` | 35 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedZeroTauCovers` | 34 | phase 2 summary | app_results.tex |
+| `resBdyRandQuarterSeedZeroTauCoversMixture` | 32 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedOneEstimate` | 27 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedOnePBounded` | 35 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedOnePBoundedMixture` | 37 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedOnePCovers` | 13 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedOnePCoversMixture` | 13 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedOneTauBounded` | 25 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedOneTauBoundedMixture` | 27 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedOneTauCovers` | 10 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedOneTauCoversMixture` | 7 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedThreeEstimate` | 31 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedThreePBounded` | 40 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedThreePBoundedMixture` | 43 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedThreePCovers` | 18 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedThreePCoversMixture` | 14 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedThreeTauBounded` | 32 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedThreeTauBoundedMixture` | 32 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedThreeTauCovers` | 14 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedThreeTauCoversMixture` | 12 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedTwoEstimate` | 32 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedTwoPBounded` | 41 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedTwoPBoundedMixture` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedTwoPCovers` | 20 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedTwoPCoversMixture` | 15 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedTwoTauBounded` | 28 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedTwoTauBoundedMixture` | 30 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedTwoTauCovers` | 14 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedTwoTauCoversMixture` | 13 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedZeroEstimate` | 22 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedZeroPBounded` | 36 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedZeroPBoundedMixture` | 37 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedZeroPCovers` | 22 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedZeroPCoversMixture` | 19 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedZeroTauBounded` | 23 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedZeroTauBoundedMixture` | 24 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedZeroTauCovers` | 13 | phase 2 summary | app_results.tex |
+| `resBdyRandThreeQuarterSeedZeroTauCoversMixture` | 9 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedOneEstimate` | 17 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedOnePBounded` | 43 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedOnePBoundedMixture` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedOnePCovers` | 41 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedOnePCoversMixture` | 40 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedOneTauBounded` | 35 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedOneTauBoundedMixture` | 36 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedOneTauCovers` | 43 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedOneTauCoversMixture` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedThreeEstimate` | 25 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedThreePBounded` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedThreePBoundedMixture` | 43 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedThreePCovers` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedThreePCoversMixture` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedThreeTauBounded` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedThreeTauBoundedMixture` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedThreeTauCovers` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedThreeTauCoversMixture` | 41 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedTwoEstimate` | 23 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedTwoPBounded` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedTwoPBoundedMixture` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedTwoPCovers` | 45 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedTwoPCoversMixture` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedTwoTauBounded` | 38 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedTwoTauBoundedMixture` | 39 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedTwoTauCovers` | 45 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedTwoTauCoversMixture` | 43 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedZeroEstimate` | 17 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedZeroPBounded` | 43 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedZeroPBoundedMixture` | 44 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedZeroPCovers` | 42 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedZeroPCoversMixture` | 39 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedZeroTauBounded` | 37 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedZeroTauBoundedMixture` | 38 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedZeroTauCovers` | 43 | phase 2 summary | app_results.tex |
+| `resBdyRandZeroSeedZeroTauCoversMixture` | 41 | phase 2 summary | app_results.tex |
+| `resBdyRealEstimate` | 27 | phase 2 summary | app_results.tex |
+| `resBdyRealN` | 45 | phase 2 summary | app_results.tex |
+| `resBdyRealPBounded` | 32 | phase 2 summary | app_results.tex |
+| `resBdyRealPBoundedMixture` | 33 | phase 2 summary | app_results.tex |
 | `resBiasObsOtherKe` | 2638 | phase 2 summary | app_results.tex |
 | `resBiasObsPinnedKe` | 5618 | phase 2 summary | app_results.tex |
 | `resBiasSignedKe` | -1008 | phase 2 summary | app_results.tex |
@@ -58,6 +173,20 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resBoxTwoKeInt` | 13 | phase 2 summary | sec_results.tex |
 | `resBoxTwoSIBdAllCount` | 7 | phase 2 summary | sec_results.tex |
 | `resBoxTwoSIInt` | 34 | phase 2 summary | sec_results.tex |
+| `resCFitHalfPBd` | 23 | phase 2 summary | app_results.tex |
+| `resCFitHalfPCover` | 22 | phase 2 summary | app_results.tex |
+| `resCFitHalfPNarrow` | 21 | phase 2 summary | app_results.tex |
+| `resCFitHalfPNarrowCovers` | 4 | phase 2 summary | app_results.tex |
+| `resCFitHalfPScore` | 1.25 | phase 2 summary | app_results.tex |
+| `resCFitHalfPShift` | 0.16 | phase 2 summary | app_results.tex |
+| `resCFitHalfPWidth` | 0.28 | phase 2 summary | app_results.tex |
+| `resCFitHalfTauBd` | 28 | phase 2 summary | app_results.tex |
+| `resCFitHalfTauCover` | 15 | phase 2 summary | app_results.tex |
+| `resCFitHalfTauNarrow` | 28 | phase 2 summary | app_results.tex |
+| `resCFitHalfTauNarrowCovers` | 3 | phase 2 summary | app_results.tex |
+| `resCFitHalfTauScore` | 1.55 | phase 2 summary | app_results.tex |
+| `resCFitHalfTauShift` | 0.13 | phase 2 summary | app_results.tex |
+| `resCFitHalfTauWidth` | 0.17 | phase 2 summary | app_results.tex |
 | `resCFitQuarterPBd` | 16 | phase 2 summary | app_results.tex |
 | `resCFitQuarterPCover` | 40 | phase 2 summary | app_results.tex |
 | `resCFitQuarterPNarrow` | 14 | phase 2 summary | app_results.tex |
@@ -73,6 +202,20 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCFitQuarterTauScore` | 0.19 | phase 2 summary | app_results.tex |
 | `resCFitQuarterTauShift` | 0.06 | phase 2 summary | app_results.tex |
 | `resCFitQuarterTauWidth` | 0.14 | phase 2 summary | app_results.tex |
+| `resCFitTenthPBd` | 10 | phase 2 summary | app_results.tex |
+| `resCFitTenthPCover` | 45 | phase 2 summary | app_results.tex |
+| `resCFitTenthPNarrow` | 8 | phase 2 summary | app_results.tex |
+| `resCFitTenthPNarrowCovers` | 8 | phase 2 summary | app_results.tex |
+| `resCFitTenthPScore` | 0.22 | phase 2 summary | app_results.tex |
+| `resCFitTenthPShift` | -0.01 | phase 2 summary | app_results.tex |
+| `resCFitTenthPWidth` | 0.22 | phase 2 summary | app_results.tex |
+| `resCFitTenthTauBd` | 13 | phase 2 summary | app_results.tex |
+| `resCFitTenthTauCover` | 43 | phase 2 summary | app_results.tex |
+| `resCFitTenthTauNarrow` | 13 | phase 2 summary | app_results.tex |
+| `resCFitTenthTauNarrowCovers` | 11 | phase 2 summary | app_results.tex |
+| `resCFitTenthTauScore` | 0.15 | phase 2 summary | app_results.tex |
+| `resCFitTenthTauShift` | 0.03 | phase 2 summary | app_results.tex |
+| `resCFitTenthTauWidth` | 0.14 | phase 2 summary | app_results.tex |
 | `resCFitThreeQuarterPBd` | 28 | phase 2 summary | app_results.tex |
 | `resCFitThreeQuarterPCover` | 15 | phase 2 summary | app_results.tex |
 | `resCFitThreeQuarterPNarrow` | 24 | phase 2 summary | app_results.tex |
@@ -99,15 +242,12 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCFitZeroTauNarrow` | 6 | phase 2 summary | app_results.tex |
 | `resCFitZeroTauNarrowCovers` | 6 | phase 2 summary | app_results.tex |
 | `resCFitZeroTauOpenLow` | 28 | phase 2 summary | sec_trace.tex |
-| `resCFitZeroTauRankRho` | 0.79 | phase 2 summary | sec_trace.tex |
 | `resCFitZeroTauScore` | 0.13 | phase 2 summary | app_results.tex |
 | `resCFitZeroTauShift` | 0.02 | phase 2 summary | app_results.tex |
 | `resCFitZeroTauTruthPosPct` | 3 | phase 2 summary | sec_trace.tex |
 | `resCFitZeroTauWidth` | 0.13 | phase 2 summary | app_results.tex, sec_trace.tex |
-| `resCHallRealPBd` | 9 | phase 2 summary | sec_trace.tex |
 | `resCHallRealPBdInt` | 9 | phase 2 summary | sec_trace.tex |
 | `resCHallRealPInt` | 12 | phase 2 summary | sec_trace.tex |
-| `resCHallRealTauBd` | 7 | phase 2 summary | sec_trace.tex |
 | `resCHallRealTauBdInt` | 7 | phase 2 summary | sec_trace.tex |
 | `resCHallRealTauInt` | 9 | phase 2 summary | sec_trace.tex |
 | `resCRandQuarterPBd` | 43 | phase 2 summary | app_results.tex |
@@ -128,7 +268,6 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCRandQuarterSeedOneTauCover` | 37 | phase 2 summary | app_results.tex |
 | `resCRandQuarterSeedOneTauNarrow` | 31 | phase 2 summary | app_results.tex |
 | `resCRandQuarterSeedOneTauNarrowCovers` | 26 | phase 2 summary | app_results.tex |
-| `resCRandQuarterSeedOneTauRankRho` | 0.93 | phase 2 summary | sec_trace.tex |
 | `resCRandQuarterSeedOneTauScore` | 0.32 | phase 2 summary | app_results.tex |
 | `resCRandQuarterSeedOneTauShift` | 0.04 | phase 2 summary | app_results.tex |
 | `resCRandQuarterSeedOneTauWidth` | 0.27 | phase 2 summary | app_results.tex |
@@ -136,7 +275,6 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCRandQuarterTauCover` | 34 | phase 2 summary | app_results.tex |
 | `resCRandQuarterTauNarrow` | 33 | phase 2 summary | app_results.tex |
 | `resCRandQuarterTauNarrowCovers` | 25 | phase 2 summary | app_results.tex |
-| `resCRandQuarterTauRankRho` | 0.90 | phase 2 summary | sec_trace.tex |
 | `resCRandQuarterTauScore` | 0.34 | phase 2 summary | app_results.tex |
 | `resCRandQuarterTauShift` | 0.06 | phase 2 summary | app_results.tex, sec_trace.tex |
 | `resCRandQuarterTauWidth` | 0.31 | phase 2 summary | app_results.tex |
@@ -158,7 +296,6 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCRandThreeQuarterSeedOneTauCover` | 10 | phase 2 summary | app_results.tex |
 | `resCRandThreeQuarterSeedOneTauNarrow` | 25 | phase 2 summary | app_results.tex |
 | `resCRandThreeQuarterSeedOneTauNarrowCovers` | 6 | phase 2 summary | app_results.tex |
-| `resCRandThreeQuarterSeedOneTauRankRho` | 0.74 | phase 2 summary | sec_trace.tex |
 | `resCRandThreeQuarterSeedOneTauScore` | 4.74 | phase 2 summary | app_results.tex |
 | `resCRandThreeQuarterSeedOneTauShift` | 0.24 | phase 2 summary | app_results.tex |
 | `resCRandThreeQuarterSeedOneTauWidth` | 0.23 | phase 2 summary | app_results.tex |
@@ -168,7 +305,6 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCRandThreeQuarterTauNarrow` | 23 | phase 2 summary | app_results.tex |
 | `resCRandThreeQuarterTauNarrowCovers` | 11 | phase 2 summary | app_results.tex |
 | `resCRandThreeQuarterTauOpenHigh` | 22 | phase 2 summary | sec_trace.tex |
-| `resCRandThreeQuarterTauRankRho` | 0.70 | phase 2 summary | sec_trace.tex |
 | `resCRandThreeQuarterTauScore` | 2.82 | phase 2 summary | app_results.tex |
 | `resCRandThreeQuarterTauShift` | 0.21 | phase 2 summary | app_results.tex, sec_trace.tex |
 | `resCRandThreeQuarterTauWidth` | 0.27 | phase 2 summary | app_results.tex |
@@ -191,33 +327,27 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCRandZeroSeedOneTauCover` | 43 | phase 2 summary | app_results.tex |
 | `resCRandZeroSeedOneTauNarrow` | 33 | phase 2 summary | app_results.tex |
 | `resCRandZeroSeedOneTauNarrowCovers` | 32 | phase 2 summary | app_results.tex |
-| `resCRandZeroSeedOneTauRankRho` | 0.94 | phase 2 summary | sec_trace.tex |
 | `resCRandZeroSeedOneTauScore` | 0.29 | phase 2 summary | app_results.tex |
 | `resCRandZeroSeedOneTauShift` | 0.02 | phase 2 summary | app_results.tex |
 | `resCRandZeroSeedOneTauWidth` | 0.29 | phase 2 summary | app_results.tex |
 | `resCRandZeroTauBd` | 37 | phase 2 summary | app_results.tex, sec_trace.tex |
 | `resCRandZeroTauBoxRange` | 0.98 | phase 2 summary | app_results.tex |
-| `resCRandZeroTauCover` | 43 | phase 2 summary | app_results.tex, sec_abstract.tex, sec_trace.tex |
+| `resCRandZeroTauCover` | 43 | phase 2 summary | app_results.tex, sec_trace.tex |
 | `resCRandZeroTauN` | 45 | phase 2 summary | app_results.tex, sec_abstract.tex, sec_discussion.tex, sec_trace.tex |
 | `resCRandZeroTauNarrow` | 36 | phase 2 summary | app_results.tex, sec_trace.tex |
 | `resCRandZeroTauNarrowCovers` | 34 | phase 2 summary | app_results.tex, sec_trace.tex |
 | `resCRandZeroTauOpenHigh` | 8 | phase 2 summary | sec_trace.tex |
-| `resCRandZeroTauRankRho` | 0.93 | phase 2 summary | sec_trace.tex |
 | `resCRandZeroTauScore` | 0.32 | phase 2 summary | app_results.tex |
 | `resCRandZeroTauShift` | 0.03 | phase 2 summary | app_results.tex, sec_trace.tex |
 | `resCRandZeroTauTruthPosPct` | 47 | phase 2 summary | sec_trace.tex |
 | `resCRandZeroTauWidth` | 0.32 | phase 2 summary | app_results.tex |
 | `resCRealN` | 45 | phase 2 summary | sec_trace.tex |
 | `resCRealNPBd` | 32 | phase 2 summary | sec_trace.tex |
-| `resCRealNPBdAll` | 32 | phase 2 summary | sec_trace.tex |
 | `resCRealNPInt` | 34 | phase 2 summary | sec_trace.tex |
 | `resCRealNTauBd` | 24 | phase 2 summary | sec_trace.tex |
-| `resCRealNTauBdAll` | 24 | phase 2 summary | sec_trace.tex |
 | `resCRealNTauInt` | 29 | phase 2 summary | sec_trace.tex |
-| `resCShanghaiRealPBd` | 20 | phase 2 summary | sec_trace.tex |
 | `resCShanghaiRealPBdInt` | 20 | phase 2 summary | sec_trace.tex |
 | `resCShanghaiRealPInt` | 29 | phase 2 summary | sec_trace.tex |
-| `resCShanghaiRealTauBd` | 17 | phase 2 summary | sec_trace.tex |
 | `resCShanghaiRealTauBdInt` | 17 | phase 2 summary | sec_trace.tex |
 | `resCShanghaiRealTauInt` | 28 | phase 2 summary | sec_trace.tex |
 | `resCalOneCoverCalibrated` | 17 | phase 2 summary | sec_trace.tex |
@@ -255,11 +385,24 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCohortCgmSubjects` | 45 | phase 2 summary | sec_setting.tex |
 | `resCohortHallSubjects` | 15 | phase 2 summary | sec_setting.tex, sec_trace.tex |
 | `resCohortShanghaiSubjects` | 87 | phase 2 summary | sec_setting.tex, sec_trace.tex |
+| `resConcCentroidThreeQuarterMax` | 0.79 | phase 2 summary | sec_trace.tex |
+| `resConcCentroidZeroMax` | 0.79 | phase 2 summary | sec_trace.tex |
+| `resConcEstimateQuarterMax` | 0.90 | phase 2 summary | sec_trace.tex |
+| `resConcEstimateQuarterMin` | 0.86 | phase 2 summary | sec_trace.tex |
+| `resConcEstimateThreeQuarterMax` | 0.79 | phase 2 summary | sec_trace.tex |
+| `resConcEstimateThreeQuarterMin` | 0.73 | phase 2 summary | sec_trace.tex |
+| `resConcEstimateZeroMax` | 0.91 | phase 2 summary | sec_trace.tex |
+| `resConcEstimateZeroMin` | 0.88 | phase 2 summary | sec_trace.tex |
+| `resConcPeakThreeQuarterMin` | 0.71 | phase 2 summary | sec_trace.tex |
+| `resConcSeeds` | 4 | phase 2 summary | sec_trace.tex |
+| `resConcWins` | 2 | phase 2 summary | sec_trace.tex |
 | `resCondOwnCentroidOne` | $2.8\times10^{7}$ | phase 2 summary | app_results.tex |
 | `resCondOwnIaucOne` | $4.3\times10^{5}$ | phase 2 summary | app_results.tex |
 | `resCondOwnTraceOne` | $8.8\times10^{7}$ | phase 2 summary | app_results.tex |
 | `resCondRefCentroidOne` | $8.7\times10^{4}$ | phase 2 summary | app_results.tex |
+| `resCondRefCentroidTwo` | $1.0\times10^{5}$ | phase 2 summary | app_results.tex |
 | `resCondRefIaucOne` | $3.3\times10^{5}$ | phase 2 summary | app_results.tex |
+| `resCondRefIaucTwo` | $7.8\times10^{3}$ | phase 2 summary | app_results.tex |
 | `resCondRefTraceOne` | $8.1\times10^{2}$ | phase 2 summary | app_results.tex |
 | `resCosineCentroidOne` | 1.000 | phase 2 summary | app_results.tex |
 | `resCosineIaucOne` | 0.999 | phase 2 summary | app_results.tex, sec_results.tex |
@@ -317,7 +460,7 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resDoseIaucOneSeedOne` | 1.02 | phase 2 summary | app_results.tex |
 | `resDoseIaucOneSeedOneHigh` | 1.04 | phase 2 summary | app_results.tex |
 | `resDoseIaucOneSeedOneLow` | 1.02 | phase 2 summary | app_results.tex |
-| `resDoseIaucOneSeedZero` | 1.02 | phase 2 summary | app_results.tex |
+| `resDoseIaucOneSeedZero` | 1.02 | phase 2 summary | app_results.tex, sec_results.tex |
 | `resDoseIaucOneSeedZeroHigh` | 1.05 | phase 2 summary | app_results.tex |
 | `resDoseIaucOneSeedZeroLow` | 1.01 | phase 2 summary | app_results.tex |
 | `resDoseIaucThreeSeedOne` | 1.02 | phase 2 summary | app_results.tex |
@@ -418,14 +561,20 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resGapFourN` | 45 | phase 2 summary | sec_trace.tex |
 | `resGapFourTraceShare` | 84 | phase 2 summary | sec_trace.tex |
 | `resGapFourTraceShareFull` | 83 | phase 2 summary | sec_trace.tex |
+| `resGapSixMinMeals` | 10 | phase 2 summary | sec_trace.tex |
 | `resGapSixTraceShare` | 85 | phase 2 summary | sec_trace.tex |
 | `resGapWithinTolerance` | 96.6 | phase 2 summary | app_results.tex |
+| `resGroupDiabN` | 14 | phase 2 summary | app_results.tex |
+| `resGroupDiabTauBounded` | 11 | phase 2 summary | app_results.tex |
+| `resGroupNormalN` | 15 | phase 2 summary | app_results.tex |
+| `resGroupNormalTauBounded` | 3 | phase 2 summary | app_results.tex |
+| `resGroupPreN` | 16 | phase 2 summary | app_results.tex |
+| `resGroupPreTauBounded` | 10 | phase 2 summary | app_results.tex |
 | `resGuessCentreErrA` | 0.25 | phase 2 summary | sec_results.tex |
 | `resGuessCentreErrB` | 0.27 | phase 2 summary | sec_results.tex |
 | `resGuessFitErrA` | 0.53 | phase 2 summary | sec_results.tex |
 | `resGuessFitErrB` | 0.46 | phase 2 summary | sec_results.tex |
 | `resGuessPopErrA` | 0.23 | phase 2 summary | sec_results.tex |
-| `resGuessPopErrB` | 0.28 | phase 2 summary | sec_results.tex |
 | `resGuessWorseA` | 44 | phase 2 summary | sec_results.tex |
 | `resGuessWorseB` | 38 | phase 2 summary | sec_results.tex |
 | `resGutSweepMaxFive` | 5.94 | phase 2 summary | sec_theory.tex |
@@ -463,7 +612,7 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resLibreMost` | 30 | phase 2 summary | sec_setting.tex |
 | `resMaeGradThree` | 3025 | phase 2 summary | app_setting.tex, sec_results.tex, sec_setting.tex |
 | `resMaePersonalMean` | 3257 | phase 2 summary | sec_results.tex |
-| `resMarginShareGain` | 65 | phase 2 summary | sec_results.tex, sec_setting.tex |
+| `resMarginShareGain` | 65 | phase 2 summary | sec_results.tex |
 | `resMealsAll` | 1640 | phase 2 summary | sec_setting.tex |
 | `resMealsSnack` | 314 | phase 2 summary | sec_setting.tex |
 | `resMedianMultQuarter` | 0.97 | phase 2 summary | sec_setting.tex |
@@ -489,9 +638,14 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resNegZeroSlowRefitIaucLow` | 1.01 | phase 2 summary | sec_results.tex |
 | `resNegZeroSlowRefitPeak` | 1.34 | phase 2 summary | sec_results.tex |
 | `resNegZeroSlowRefitTrace` | 1.14 | phase 2 summary | sec_results.tex |
+| `resNoiseFallback` | 0 | H24, noise-scaled replica (phase 11) | app_spec.tex |
+| `resNoiseFallbackN` | 45 | H24, noise-scaled replica (phase 11) | app_spec.tex |
 | `resNoiseHalfIaucSI` | 37 | H24, noise-scaled replica (phase 11) | sec_results.tex |
 | `resNoiseOneIaucSI` | 27 | H24, noise-scaled replica (phase 11) | sec_results.tex |
+| `resNoisePilotRho` | 0.99 | H24, noise-scaled replica (phase 11) | app_results.tex |
+| `resNoisePilotSigma` | 6.2 | H24, noise-scaled replica (phase 11) | app_results.tex |
 | `resNoiseQuarterIaucSI` | 49 | H24, noise-scaled replica (phase 11) | sec_results.tex |
+| `resNoiseSigmaChangePct` | 0.1 | H24, noise-scaled replica (phase 11) | app_results.tex |
 | `resOverlapGaps` | 1595 | phase 2 summary | app_results.tex |
 | `resOverlapMedianGap` | 4.8 | phase 2 summary | app_results.tex, sec_discussion.tex, sec_results.tex |
 | `resOverlapWithinFour` | 37 | phase 2 summary | app_results.tex, sec_discussion.tex, sec_results.tex |
@@ -514,8 +668,9 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resPertGammaDownSIBounded` | 33 | phase 2 summary | sec_results.tex |
 | `resPertGammaDownSICover` | 67 | phase 2 summary | sec_results.tex |
 | `resPertInteriorBias` | -0.12 | phase 2 summary | sec_results.tex |
-| `resPertNMaterial` | 5 | phase 2 summary | sec_results.tex |
-| `resPertNTotal` | 10 | phase 2 summary | sec_results.tex |
+| `resPertMetList` | $n$ times $0.7$, $\gamma p_3$ times $0.7$, $\gamma p_3$ times $1.3$ | phase 2 summary | sec_results.tex |
+| `resPertNMaterial` | 3 | phase 2 summary | sec_results.tex |
+| `resPertNTotal` | 8 | phase 2 summary | sec_results.tex |
 | `resPertPOnePTwoNMaxCover` | 13 | phase 2 summary | sec_results.tex |
 | `resPertPOnePTwoNMaxShift` | 0.23 | phase 2 summary | sec_results.tex |
 | `resPinnedFracKaFour` | 53 | phase 2 summary | app_results.tex |
@@ -525,17 +680,25 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resPinnedFracKeOne` | 91 | phase 2 summary | app_results.tex, sec_results.tex |
 | `resPinnedFracKeTwo` | 71 | phase 2 summary | app_results.tex, sec_results.tex |
 | `resPinnedFracSIOne` | 49 | phase 2 summary | app_results.tex |
+| `resPoolPZeroPct` | 96 | phase 2 summary | sec_trace.tex |
+| `resPoolTauThreeQuarterHigh` | 35 | phase 2 summary | sec_trace.tex |
+| `resPoolTauThreeQuarterLow` | 22 | phase 2 summary | sec_trace.tex |
+| `resPoolTauThreeQuarterPct` | 28 | phase 2 summary | sec_trace.tex |
+| `resPoolTauZeroHigh` | 99 | phase 2 summary | sec_trace.tex |
+| `resPoolTauZeroLow` | 93 | phase 2 summary | sec_trace.tex |
+| `resPoolTauZeroN` | 180 | phase 2 summary | sec_trace.tex |
+| `resPoolTauZeroPct` | 96 | phase 2 summary | sec_trace.tex |
 | `resProfileIaucSIInteriorBoundedOne` | 2 | H5, profile intervals (phase 2) | app_results.tex, sec_results.tex |
 | `resProfileIaucSIInteriorFracOne` | 9 | H5, profile intervals (phase 2) | sec_results.tex |
 | `resProfileIaucSIInteriorFracOneHigh` | 27 | H5, profile intervals (phase 2) | sec_results.tex |
 | `resProfileIaucSIInteriorFracOneLow` | 2 | H5, profile intervals (phase 2) | sec_results.tex |
 | `resProfileIaucSIInteriorNOne` | 23 | H5, profile intervals (phase 2) | app_results.tex, sec_results.tex |
 | `resPtAbsGap` | 1.1 | phase 2 summary | sec_results.tex |
-| `resPtBias` | 33 | phase 2 summary | sec_discussion.tex, sec_intro.tex, sec_results.tex |
+| `resPtBias` | 33 | phase 2 summary | sec_intro.tex, sec_results.tex |
 | `resPtBiasTd` | 22 | phase 2 summary | sec_results.tex |
 | `resPtBounded` | 45 | phase 2 summary | sec_results.tex |
 | `resPtCoversPseudo` | 45 | phase 2 summary | sec_results.tex |
-| `resPtLagBias` | 15 | phase 2 summary | sec_discussion.tex, sec_results.tex |
+| `resPtLagBias` | 15 | phase 2 summary | sec_results.tex |
 | `resPtLagBounded` | 45 | phase 2 summary | sec_results.tex |
 | `resPtLagCoversPseudo` | 45 | phase 2 summary | sec_results.tex |
 | `resPtLagMedianDm` | 72 | phase 2 summary | sec_results.tex |
@@ -592,6 +755,10 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resResTwentyKaBoundedN` | 31 | phase 2 summary | sec_trace.tex |
 | `resResTwentyKeBoundedCount` | 12 | phase 2 summary | sec_trace.tex |
 | `resResTwentyKeBoundedN` | 31 | phase 2 summary | sec_trace.tex |
+| `resResZeroKaBoundedCount` | 1 | phase 2 summary | sec_trace.tex |
+| `resResZeroKaBoundedN` | 36 | phase 2 summary | sec_trace.tex |
+| `resResZeroKeBoundedCount` | 1 | phase 2 summary | sec_trace.tex |
+| `resResZeroKeBoundedN` | 32 | phase 2 summary | sec_trace.tex |
 | `resSIBiasHalf` | -0.01 | phase 2 summary | sec_results.tex |
 | `resSIBiasQuarter` | 0.04 | phase 2 summary | sec_results.tex |
 | `resSandThreeQuarterInflation` | 1.66 | phase 2 summary | app_results.tex |
@@ -603,11 +770,11 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resSatDoubleTop` | 0.66 | phase 2 summary | app_results.tex |
 | `resSatTopToBottom` | 0.82 | phase 2 summary | app_results.tex |
 | `resSeedsMaxCoverThreeQuarter` | 14 | H17, replica seeds (phase 9) | sec_abstract.tex, sec_trace.tex |
-| `resSeedsMaxCoverZero` | 45 | H17, replica seeds (phase 9) | sec_trace.tex |
+| `resSeedsMaxCoverZero` | 45 | H17, replica seeds (phase 9) | sec_abstract.tex, sec_trace.tex |
 | `resSeedsMaxWidthThreeQuarter` | 0.27 | H17, replica seeds (phase 9) | sec_trace.tex |
 | `resSeedsMaxWidthZero` | 0.32 | H17, replica seeds (phase 9) | sec_trace.tex |
 | `resSeedsMinCoverThreeQuarter` | 10 | H17, replica seeds (phase 9) | sec_abstract.tex, sec_trace.tex |
-| `resSeedsMinCoverZero` | 42 | H17, replica seeds (phase 9) | sec_trace.tex |
+| `resSeedsMinCoverZero` | 42 | H17, replica seeds (phase 9) | sec_abstract.tex, sec_trace.tex |
 | `resSeedsMinWidthThreeQuarter` | 0.23 | H17, replica seeds (phase 9) | sec_trace.tex |
 | `resSeedsMinWidthZero` | 0.25 | H17, replica seeds (phase 9) | sec_trace.tex |
 | `resSeedsSIBounded` | 19 | H17, replica seeds (phase 9) | sec_results.tex |
@@ -627,16 +794,19 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resStepsGradThreeFiveHundredVsGridThreeHigh` | 0 | phase 2 summary | app_results.tex |
 | `resStepsGradThreeFiveHundredVsGridThreeLow` | -4 | phase 2 summary | app_results.tex |
 | `resSubjectsOne` | 45 | phase 2 summary | app_results.tex |
-| `resSynthTercileSIHigh` | 25 | H19, synthetic study (phase 9) | sec_results.tex |
-| `resSynthTercileSILow` | 48 | H19, synthetic study (phase 9) | sec_results.tex |
-| `resSynthTercileSIMid` | 38 | H19, synthetic study (phase 9) | sec_results.tex |
+| `resSynthTercileSIHighCount` | 7 | H19, synthetic study (phase 9) | sec_results.tex |
+| `resSynthTercileSIHighN` | 28 | H19, synthetic study (phase 9) | sec_results.tex |
+| `resSynthTercileSILowCount` | 13 | H19, synthetic study (phase 9) | sec_results.tex |
+| `resSynthTercileSILowN` | 27 | H19, synthetic study (phase 9) | sec_results.tex |
+| `resSynthTercileSIMidCount` | 11 | H19, synthetic study (phase 9) | sec_results.tex |
+| `resSynthTercileSIMidN` | 29 | H19, synthetic study (phase 9) | sec_results.tex |
 | `resTiedDiff` | 8 | phase 2 summary | app_results.tex |
 | `resTiedDiffHigh` | 17 | phase 2 summary | app_results.tex |
 | `resTiedDiffLow` | 3 | phase 2 summary | app_results.tex |
-| `resTolMaxRelChange` | 77 | phase 2 summary | sec_results.tex |
-| `resTolMedianRelChange` | 3.1 | phase 2 summary | sec_results.tex |
-| `resTolMinCosine` | 0.980 | phase 2 summary | sec_results.tex |
-| `resTolN` | 45 | phase 2 summary | sec_results.tex |
+| `resTightCosMax` | 0.002 | phase 2 summary | sec_results.tex |
+| `resTightN` | 45 | phase 2 summary | sec_results.tex |
+| `resTightSmallestMaxPct` | 96 | phase 2 summary | sec_results.tex |
+| `resTightSmallestPct` | 3 | phase 2 summary | sec_results.tex |
 | `resTraceRmseGradOne` | 33.1 | phase 2 summary | sec_results.tex |
 | `resTraceRmseGradThree` | 35.9 | phase 2 summary | app_results.tex, sec_results.tex |
 | `resTraceRmseGradThreeTrace` | 31.2 | phase 2 summary | app_results.tex |
@@ -674,12 +844,11 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resTruthRepTauStoredMedian` | 1.1 | phase 2 summary | app_results.tex |
 | `resTruthRepTauStoredOver` | 38 | phase 2 summary | app_results.tex |
 | `resVarFinalQuarterCover` | 34 | phase 2 summary | app_results.tex |
-| `resVarFinalThreeQuarterCover` | 13 | phase 2 summary | app_results.tex, sec_discussion.tex |
+| `resVarFinalThreeQuarterCover` | 13 | phase 2 summary | app_results.tex |
 | `resVarFinalThreeQuarterWidth` | 0.27 | phase 2 summary | app_results.tex |
 | `resVarFinalZeroCover` | 43 | phase 2 summary | app_results.tex |
 | `resVarFixedQuarterCover` | 34 | phase 2 summary | app_results.tex |
 | `resVarFixedThreeQuarterCover` | 13 | phase 2 summary | app_results.tex |
-| `resVarFixedThreeQuarterWidth` | 0.27 | phase 2 summary | app_results.tex |
 | `resVarFixedZeroCover` | 43 | phase 2 summary | app_results.tex |
 | `resWinNinetyLinKa` | 1.73 | phase 2 summary | app_results.tex |
 | `resWinNinetyLinKe` | 1.56 | phase 2 summary | app_results.tex |
@@ -697,8 +866,6 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resWinProfOneTwentySIInt` | 21 | phase 2 summary | app_results.tex |
 | `resWinProfSixtyKaInt` | 19 | phase 2 summary | app_results.tex, sec_results.tex |
 | `resWinProfSixtyKeInt` | 18 | phase 2 summary | app_results.tex, sec_results.tex |
-| `resWinProfSixtySIBd` | 0 | phase 2 summary | app_results.tex |
-| `resWinProfSixtySIInt` | 0 | phase 2 summary | app_results.tex |
 | `resWinThreeSixtyLinKa` | 0.01 | phase 2 summary | app_results.tex |
 | `resWinThreeSixtyLinKe` | 0.00 | phase 2 summary | app_results.tex |
 | `resWinsGradThreeVsPersonalMean` | 35 | phase 2 summary | app_results.tex |

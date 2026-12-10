@@ -3,12 +3,12 @@
 
 \begin{proof}[Proof of Proposition~\ref{prop:exchange}]
 Take Laplace transforms of Eq.~\eqref{eq:gut} with $Q_1(0)=D_0$ and $Q_2(0)=Q_0$:
-$(s+\ke)\hat Q_1=D_0+\hat m$ and $(s+\ka)\hat Q_2=Q_0+\ke\hat Q_1$. Hence
+$(s+\ke)\hat Q_1=D_0+\hat u$ and $(s+\ka)\hat Q_2=Q_0+\ke\hat Q_1$. Hence
 \begin{equation}
-\hat Q_2=\frac{Q_0}{s+\ka}+\frac{\ke\,(D_0+\hat m)}{(s+\ke)(s+\ka)},\qquad \hat R_a=\ka\hat Q_2.
+\hat Q_2=\frac{Q_0}{s+\ka}+\frac{\ke\,(D_0+\hat u)}{(s+\ke)(s+\ka)},\qquad \hat R_a=\ka\hat Q_2.
 \label{eq:laplace}
 \end{equation}
-With $Q_0=0$, $\hat R_a=\ke\ka(D_0+\hat m)/((s+\ke)(s+\ka))$, which is unchanged under $\ke\leftrightarrow\ka$.
+With $Q_0=0$, $\hat R_a=\ke\ka(D_0+\hat u)/((s+\ke)(s+\ka))$, which is unchanged under $\ke\leftrightarrow\ka$.
 The parameters $\ke$ and $\ka$ appear in Eqs.~\eqref{eq:glucose}--\eqref{eq:action} only through $R_a$, so
 the solution $(G,I,X)$, which is unique for given $R_a$, and every observable computed from it, are unchanged.
 \end{proof}

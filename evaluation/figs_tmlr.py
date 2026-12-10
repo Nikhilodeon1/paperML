@@ -118,7 +118,7 @@ def fig1_symmetry():
     drawn = False
     for key, box, cohort, label, color in (("cgmacros", 1.0, "cgmacros", "CGMacros", C["iauc"]),
                                            ("shanghai", 1.0, "shanghai", "Shanghai", C["trace"]),
-                                           ("hall", 1.0, "hall", "Hall", C["iauc_centroid"])):
+                                           ("hall", 1.0, "hall", "standardized meal", C["iauc_centroid"])):
         rows = a4_results("iauc", box, cohort=cohort)
         if not rows:
             continue
@@ -329,7 +329,7 @@ def fig4_replica():
     if drawn:
         ax.legend(frameon=False, fontsize=7.5, loc="upper left")
     else:
-        ax.text(0.5, 0.5, "synthetic study\nnot available", transform=ax.transAxes, ha="center", va="center",
+        ax.text(0.5, 0.5, "random-truth replica\nnot available", transform=ax.transAxes, ha="center", va="center",
                 color=C["grey"])
     _panel(ax, "b")
 
@@ -369,9 +369,9 @@ def fig5_coordinates():
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.7), sharey=True)
     series = [("real, Adam estimate", lambda o, k: (p8.get("h11", {}).get(o, {}).get(k) or {}).get("interior"),
                C["grey"]),
-              ("real, polished", lambda o, k: ((p9.get("h21", {}).get("h11_on_polished_estimates", {}).get(o, {}) or {})
+              ("real data", lambda o, k: ((p9.get("h21", {}).get("h11_on_polished_estimates", {}).get(o, {}) or {})
                                                .get(k) or {}).get("interior"), C["iauc"]),
-              ("true-model replica, polished", lambda o, k: (p9.get("h18", {}).get(o, {}) or {}).get(
+              ("fitted-truth replica", lambda o, k: (p9.get("h18", {}).get(o, {}) or {}).get(
                   "tau1" if k == "tau1" else "p"), C["trace"])]
     for ax, (key, title) in zip(axes, (("tau1", r"$\tau_1=1/k_e+1/k_a$"), ("p", r"$p=1/(k_e k_a)$"))):
         for j, (label, getter, color) in enumerate(series):
@@ -404,7 +404,7 @@ def fig6_cohorts():
     from evaluation import ladder, profile_lik
     plt = _plt()
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.7))
-    cohorts = (("CGMacros", "cgmacros", C["iauc"]), ("Shanghai", "shanghai", C["trace"]), ("Hall", "hall", C["iauc_centroid"]))
+    cohorts = (("CGMacros", "cgmacros", C["iauc"]), ("Shanghai", "shanghai", C["trace"]), ("standardized meal", "hall", C["iauc_centroid"]))
     ax = axes[0]
     for j, (label, cohort, color) in enumerate(cohorts):
         rows = ladder.a4_results("iauc", 1.0, cohort=cohort)

@@ -46,6 +46,10 @@ PODS = {
 PODS[4] = ["fit0.0_s0_noise0.25", "rand0.75_s0_final", "rand0.0_s0_final", "rand0.25_s0_final",
            "rand0.0_s2", "rand0.0_s3", "rand0.75_s2", "rand0.75_s3", "rand0.25_s2", "rand0.25_s3",
            "dm_clean_s1", "dm_cgm_s1", "dm_cgm_cv0.25"]
+# Stage 5 (third mock review, decision rules R33 to R35): the direction of the logging-error shift, the error-aware
+# likelihood (about seven times the cost of a trace sweep), then the extra seeds, exact input first.
+PODS[5] = (["rand0.75_s0_median", "rand0.75_s0_under", "rand0.75_s0_over", "rand0.75_s0_aware", "rand0.25_s0_aware"]
+           + [f"rand{cv}_s{seed}" for cv in (0.0, 0.75, 0.25) for seed in range(4, 10)])
 UNIT_TIMEOUT = 7200
 
 

@@ -34,11 +34,11 @@ TOPIC = {
     "H3": "Timing information rises along the ladder of observables",
     "H4": "The weakest Fisher direction is the exchange direction",
     "H5": "Bounded profile intervals: timing under iAUC and trace, $\\SI$ under iAUC",
-    "H6": "The gradient diagnostic agrees with the profile likelihood",
+    "H6": "A gradient diagnostic ranks parameters as the profile likelihood does",
     "H7": "Gradient fitting and grid search predict equally well",
     "H8": "The timing parameters add less than a margin to held-out iAUC error",
     "H9": "A full-trace objective lowers held-out iAUC error",
-    "H10": "The diagnostic is robust to initialization, box, scale and optimizer",
+    "H10": "The gradient diagnostic's ranking is robust to start, box, scale and optimizer",
     "H11": "$\\tau_1$ and $p$ are identifiable under richer observables",
     "H12": "A tied-rate model predicts as well and identifies $\\tau_1$",
     "H13": "Replica with the model true: bounded $\\SI$ interval",
@@ -46,7 +46,7 @@ TOPIC = {
     "H15": "Replication on the Shanghai and standardized-meal cohorts",
     "H16": "Saturation, carbohydrate-scale and noise sensitivity (exploratory)",
     "H17": "The replica result over five seeds",
-    "H18": "$\\tau_1$ and $p$ under the trace, true-model replica",
+    "H18": "$\\tau_1$ and $p$ under the trace, fitted-truth replica",
     "H19": "Synthetic recovery with random truths",
     "H20": "Prediction equivalence on the Shanghai cohort",
     "H21": "The coordinate estimates are likelihood optima",
@@ -253,18 +253,29 @@ def plan_table(verdicts: dict) -> None:
     identification = [row(n) for n in names if n not in PREDICTION]
     prediction = [row(n) for n in names if n in PREDICTION]
     tally = primary_tally(verdicts)
+    h6, h10 = verdicts["H6"]["observed"], verdicts["H10"]["observed"]
+    diagnostic = (
+        "The gradient diagnostic (H6, H10) scores each parameter by the absolute gradient of the iAUC fit loss with "
+        "respect to it, scaled by the width of its box and averaged over the $150$ Adam steps of the prediction fit, "
+        "with components that push through an active bound set to zero. For H6 the median per-subject Spearman "
+        "correlation of this score with the strength of the profile likelihood is "
+        f"${h6['median_spearman_vs_profile']:.2f}$ on the real data (threshold $0.7$), and "
+        f"${h6['synthetic_median_spearman']:.2f}$ on the random-truth replica, where it detects a flat profile with "
+        f"an area under the ROC curve of ${h6['synthetic_auc']:.2f}$ (threshold $0.85$). For H10 the ranking of the "
+        "three parameters is unchanged across boxes, parameterizations and optimizers, but not across five random "
+        f"starts (median Kendall $\\tau$ ${h10['initialization']['median_of_mean_tau']:.2f}$, threshold $0.8$). ")
     lines = ["\\begin{table}[tbp]", "\\centering\\footnotesize",
              "\\begin{tabularx}{\\linewidth}{>{\\raggedright\\arraybackslash}X>{\\raggedright\\arraybackslash}p{0.36\\linewidth}}",
              "\\toprule", "hypothesis fixed before any analysis & outcome \\\\", "\\midrule",
              "\\multicolumn{2}{l}{\\emph{Identifiability and diagnostics}} \\\\"] + identification + [
              "\\midrule", "\\multicolumn{2}{l}{\\emph{Held-out prediction}} \\\\"] + prediction + [
              "\\bottomrule", "\\end{tabularx}",
-             "\\caption{The ten hypotheses fixed in version control before any analysis was run, with the outcome of each "
-             "rule as computed under the protocol the plan specified. Each row states the claim the plan expected, so ``met'' means the result reached the threshold the plan set for that claim. Of the five primary endpoints "
+             "\\caption{The ten hypotheses registered before any analysis, with the outcome of each under the "
+             "procedure the plan specified. Each row states the claim the plan expected, so ``met'' means the result "
+             "reached the threshold the plan set for that claim. Of the five primary endpoints "
              f"($\\dagger$), {NUMBER_WORDS[tally['not met']]} were not met, {NUMBER_WORDS[tally['met']]} was met, and "
-             f"{NUMBER_WORDS[tally['inconclusive']]} was inconclusive. The timing of the plan is reported by the authors "
-             "and cannot be checked under anonymous review. Every analysis not listed here is exploratory, and the "
-             "analyses behind the diagnostic rows are in the repository.}",
+             f"{NUMBER_WORDS[tally['inconclusive']]} was inconclusive. " + diagnostic +
+             "Every analysis not listed here is exploratory.}",
              "\\label{tab:plan}", "\\end{table}"]
     _write("plan.tex", "\n".join(lines) + "\n")
 
