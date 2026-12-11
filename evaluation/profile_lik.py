@@ -95,6 +95,7 @@ def default_config() -> dict:
         "basal": None,
         "window_min": None,
         "sensor_lag_min": None,
+        "carb_error_cv": None,        # R34: error-aware likelihood (lognormal CV of the logging error)
         "lbfgsb_maxiter": 200,
         # Amendment 14: "pilot" freezes the noise model at the pilot estimate (every earlier result); "final" estimates the
         # residual standard deviation and autocorrelation again at the polished estimate and profiles with those.

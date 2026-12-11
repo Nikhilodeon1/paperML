@@ -51,6 +51,24 @@ PODS[4] = ["fit0.0_s0_noise0.25", "rand0.75_s0_final", "rand0.0_s0_final", "rand
 PODS[5] = (["rand0.75_s0_median", "rand0.75_s0_under", "rand0.75_s0_over", "rand0.75_s0_aware", "rand0.25_s0_aware"]
            + [f"rand{cv}_s{seed}" for cv in (0.0, 0.75, 0.25) for seed in range(4, 10)])
 UNIT_TIMEOUT = 7200
+SAVE_EVERY = 600            # seconds between archive copies to Drive while a sweep runs
+
+
+def cost(name: str) -> float:
+    """Expected cost of a sweep in trace-sweep units (the error-aware likelihood integrates 7 nodes per meal)."""
+    return 7.0 if name.endswith("_aware") else 1.0
+
+
+def share(names: list[str], window: int, windows: int) -> list[str]:
+    """Window `window` of `windows`: longest sweeps first, each to the least-loaded window, ties to the lower number.
+    Deterministic, so every window computes the same split without talking to the others."""
+    load = [0.0] * windows
+    out: list[list[str]] = [[] for _ in range(windows)]
+    for name in sorted(names, key=lambda n: (-cost(n), names.index(n))):
+        target = min(range(windows), key=lambda w: (load[w], w))
+        out[target].append(name)
+        load[target] += cost(name)
+    return sorted(out[window - 1], key=names.index)
 
 
 def all_sweeps() -> dict[str, tuple[str, dict]]:
@@ -67,8 +85,8 @@ def runner_args(module: str, config: dict, workers: int) -> list[str]:
     return args
 
 
-def archive(pod: int, drive: str | None) -> Path:
-    path = ROOT / f"stage2_pod{pod}_results.tgz"
+def archive(pod: int, drive: str | None, tag: str = "") -> Path:
+    path = ROOT / f"stage2_pod{pod}{tag}_results.tgz"
     with tarfile.open(path, "w:gz") as tar:
         for name in ("results/A5_profile", "results/A12_dalla_man", "logs"):
             if (ROOT / name).exists():
@@ -84,23 +102,46 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--drive", default="/content/drive/MyDrive", help="copy the archive here if the folder exists")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--window", type=int, default=1, help="this window's number when the pod is split over --of windows")
+    ap.add_argument("--of", type=int, default=1, help="number of windows sharing the pod's sweeps")
+    ap.add_argument("--only", default="", help="comma-separated sweep names: run only these, in the pod's order")
+    ap.add_argument("--skip", default="", help="comma-separated sweep names to leave out")
     args = ap.parse_args(argv)
+    if not 1 <= args.window <= args.of:
+        ap.error("--window must be between 1 and --of")
+    only = {n for n in args.only.split(",") if n}
+    skip = {n for n in args.skip.split(",") if n}
+    unknown = (only | skip) - set(PODS[args.pod])
+    if unknown:
+        ap.error(f"not in pod {args.pod}: {sorted(unknown)}")
+    names = [n for n in PODS[args.pod] if (not only or n in only) and n not in skip]   # filter, then split
+    tag = ("_only" if only else "_skip" if skip else "")
+    if args.of > 1:
+        names = share(names, args.window, args.of)
+        tag += f"_w{args.window}of{args.of}"
     sweeps = all_sweeps()
     environment = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
     unfinished = []
-    for number, name in enumerate(PODS[args.pod], start=1):
+    for number, name in enumerate(names, start=1):
         command = [sys.executable, "-m", "evaluation.runner"] + runner_args(*sweeps[name], args.workers)
-        print(f"=== {time.strftime('%F %T')} [{number}/{len(PODS[args.pod])}] {name}", flush=True)
+        print(f"=== {time.strftime('%F %T')} [{number}/{len(names)}] {name}", flush=True)
         if args.dry_run:
             print(" ".join(command[1:]))
             continue
-        if subprocess.run(command, cwd=ROOT, env=environment).returncode:
+        process = subprocess.Popen(command, cwd=ROOT, env=environment)
+        last = time.time()
+        while process.poll() is None:                      # copy to Drive every SAVE_EVERY s while the sweep runs
+            time.sleep(15)
+            if time.time() - last > SAVE_EVERY:
+                archive(args.pod, args.drive, tag)
+                last = time.time()
+        if process.returncode:
             unfinished.append(name)
             print(f"!!! {name} did not finish; continuing", flush=True)
-        archive(args.pod, args.drive)                      # after every sweep, so a lost pod loses one sweep at most
+        archive(args.pod, args.drive, tag)                 # after every sweep as well
     if not args.dry_run:
-        print(f"wrote {archive(args.pod, args.drive).name}")
-    print(f"=== STAGE2 POD {args.pod} DONE; unfinished: {unfinished or 'none'}")
+        print(f"wrote {archive(args.pod, args.drive, tag).name}")
+    print(f"=== STAGE2 POD {args.pod}{tag} DONE; unfinished: {unfinished or 'none'}")
     return 1 if unfinished else 0
 
 

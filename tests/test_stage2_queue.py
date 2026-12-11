@@ -70,3 +70,12 @@ def test_sweeps_are_distinct_to_the_result_matcher():
                    "noise_source": config.get("noise_source", "pilot"), "polish": {"start_values": [0] * 6}, "inner_steps": config["steps"]}
         matched = [other for other, c in sweeps.items() if profile_lik._matches(payload, c)]
         assert matched == [name], (name, matched)
+
+
+def test_window_split_covers_every_sweep_once():
+    from evaluation.stage2_queue import PODS, share
+    for windows in (1, 2, 3, 4):
+        parts = [share(PODS[5], w, windows) for w in range(1, windows + 1)]
+        flat = [name for part in parts for name in part]
+        assert sorted(flat) == sorted(PODS[5])
+        assert parts == [share(PODS[5], w, windows) for w in range(1, windows + 1)]
