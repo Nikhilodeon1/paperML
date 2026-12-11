@@ -116,7 +116,7 @@ peak / trace, $\SI$ alone (population rates) & \resFloorPeakRandomZeroOneRatio{}
 
 The Dalla Man meal model \citep{dallaman2007} has a nonlinear, three-compartment gut and no exact exchange symmetry.
 Fitted to the same iAUC records, its Fisher information has median effective rank \resDmRankMedian{} of six parameters, no interval for $k_{abs}$, $k_{max}$ or $k_{min}$ is bounded, and the estimates sit on a bound for \resDmPinnedKabs, \resDmPinnedKmax{} and \resDmPinnedKmin{} of \resDmN{} subjects.
-A gut without the symmetry therefore stays unrecovered as well, which supports the reading that the iAUC lacks the information.
+A gut without the symmetry thus also stays unrecovered, as expected if the iAUC lacks the information.
 
 We also use the same model as a generator.
 We simulated traces from it for the \resMisspecN{} CGMacros meal schedules with exact carbohydrates, Dalla Man parameters drawn for each subject from the distribution of Appendix~\ref{app:spec} (median mean appearance time $\tau_{1,\mathrm{DM}}$ of \resMisspecTrueTauMed{}\,min), matched subject weights, and AR($1$) CGM noise, and fitted the Bergman-type simulator with the same profile procedure.
@@ -127,4 +127,4 @@ That value has a median of \resPtMedianPseudo{}\,min against \resPtMedianDm{}\,m
 The estimator lands within \resPtAbsGap{}\,min of its pseudo-true value, the intervals are narrow (median log width \resPtWidth), and they cover it in \resPtCoversPseudo{} of the \resPtBounded{} bounded cases.
 Subject order is preserved against the pseudo-true value (Spearman $\rho$ of \resPtRhoEstPseudo) and less so against $\tau_{1,\mathrm{DM}}$ (\resMisspecRhoDm), so $\hat\tau_1$ can rank subjects when it cannot measure timing.
 Adding a first-order sensor lag of $10$\,min to the fitted Bergman model lowers the bias to \resPtLagBias{}\,min (pseudo-true median \resPtLagMedianPseudo{}\,min against \resPtLagMedianDm{}\,min for the generator), and the intervals still cover their pseudo-true value in \resPtLagCoversPseudo{} of \resPtLagBounded{} cases.
-An independent second draw of generator parameters gives the same picture (bias \resDmDrawOneBias{}\,min, pseudo-true covered in \resDmDrawOneCoversPseudo{} of \resPtBounded), and with a logging error of CV $0.25$ the intervals cover the pseudo-true value in \resDmCvCoversPseudo{} of \resDmCvN.
+A second draw of generator parameters gives a bias of \resDmDrawOneBias{}\,min and covers the pseudo-true value in \resDmDrawOneCoversPseudo{} of \resPtBounded; with a logging error of CV $0.25$ the intervals cover the pseudo-true value in \resDmCvCoversPseudo{} of \resDmCvN.

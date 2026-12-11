@@ -96,6 +96,12 @@ width from either bound, with a stream seeded by the subject and the seed.
 For a subject with logged loads $W_j=X_j U_j$ and known $\sigma^2$, $\log X_j$ is taken as normal across the subject's meals with mean $\mu=\overline{\log W}+\sigma^2/2$ and variance $v=\max(s^2_{\log W}-\sigma^2,\,v_{\min})$, where $s^2_{\log W}$ is the sample variance of the log loads.
 Each load is replaced by its conditional mean, $\exp\bigl(\mu+w(\log W_j+\sigma^2/2-\mu)+v(1-w)/2\bigr)$ with $w=v/(v+\sigma^2)$, which shrinks every log load toward the subject's mean.
 
+\paragraph{Error-aware likelihood.}
+The trace negative log-likelihood is a sum over meals.
+For each meal $j$ the error-aware version replaces the term $\ell_j(\theta;W_j)$ by $-\log\sum_{k=1}^{7}\omega_k\exp\{-\ell_j(\theta;c_kW_j)\}$, where $c_k=\exp(\sigma^2/2+\sqrt{2\sigma^2}\,z_k)$ and $(z_k,\omega_k)$ are the $7$-node Gauss--Hermite nodes and normalized weights.
+This averages the meal's likelihood over a true-to-logged load factor with $\log c\sim\mathcal N(\sigma^2/2,\sigma^2)$, the inverse of the logging multiplier, and ignores how true loads spread across a subject's meals.
+Everything else, including the noise model and the profile procedure, is unchanged.
+
 \subsection{Second model class}
 
 The Dalla Man model (three-compartment gut with a $\tanh$ gastric-emptying law, two glucose and two insulin

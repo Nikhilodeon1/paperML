@@ -58,6 +58,11 @@ The equal-rate boundary enters many of these fits: the estimate lies on it for \
 At such a point the likelihood-ratio statistic follows the mixture $\tfrac12\chi^2_0+\tfrac12\chi^2_1$ \citep{self1987asymptotic}, whose $95\%$ cutoff for the excess negative log-likelihood is $1.35$ rather than $1.92$.
 With this smaller cutoff for every subject, which can only narrow the intervals, the $\tau_1$ interval with exact carbohydrate still contains the truth in \resBdyMixMinCoverZero{} to \resBdyMixMaxCoverZero{} of \resCRandZeroTauN{} subjects across four seeds, and on real data the number of bounded intervals changes by at most one subject (\resBdyRealPBounded{} to \resBdyRealPBoundedMixture{} for $p$; Table~\ref{tab:seeds} gives every seed).
 
+\paragraph{Direction of the logging error.}\label{apx:direction}
+On random-truth seed~$0$ at a CV of $0.75$, the $\tau_1$ interval contains the truth in \resDirMeanCover{} of \resDirN{} subjects with the full unit-mean error, \resDirOverCover{} when only over-logged meals carry it, and \resDirUnderCover{} when only under-logged meals do; the median signed log errors are \resDirMeanShift, \resDirOverShift{} and \resDirUnderShift.
+A multiplier with median one rather than mean one, which over-logs half the meals and raises the average load, gives \resDirMedianShift{} and \resDirMedianCover{} covering intervals.
+Under the error-aware likelihood the median $\tau_1$ width at $0.75$ grows from \resAwareBaseThreeQuarterWidth{} to \resAwareAwareThreeQuarterWidth{} log units, and $p$ covers the truth in \resAwareAwareThreeQuarterPCover{} of \resAwareN{} subjects against \resAwareBaseThreeQuarterPCover{} without it.
+
 \paragraph{Groups by HbA1c.}
 Grouped by the HbA1c values released with CGMacros, the $\tau_1$ interval is bounded for \resGroupNormalTauBounded{} of \resGroupNormalN{} subjects with normal values, \resGroupPreTauBounded{} of \resGroupPreN{} in the prediabetic range, and \resGroupDiabTauBounded{} of \resGroupDiabN{} in the diabetic range; in the normal group the median estimates of $\SI$ and $\tau_1$ lie on the upper edge of the box. The release lists no medications.
 

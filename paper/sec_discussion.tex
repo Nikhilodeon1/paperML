@@ -16,7 +16,6 @@ Because the trace intervals are near nominal with exact carbohydrate, their loss
 \item Compare targets, solvers, or datasets on coverage and interval width where the truth is known, rather than on the number of bounded intervals.
 \item Score held-out targets that the fit did not use, and read a pass as evidence about prediction only. In our replicas population rates scored better on held-out trace and peak time than fitted ones.
 \end{itemize}
-Of the remedies that treat the carbohydrate content as uncertain, we tested only regression calibration with the error level known, which recovered part of the coverage (Section~\ref{sec:more}).
 
 \subsection{Limitations}
 \label{sec:limits}
@@ -24,6 +23,7 @@ Of the remedies that treat the carbohydrate content as uncertain, we tested only
 \paragraph{One model family with fixed constants.}
 Every identifiability statement is conditional on the Bergman-type equations, the fixed constants ($\gamma$, $p_3$, $p_1$, $p_2$, $n$), a basal glucose of $90$\,mg\,dL$^{-1}$ (a subject-specific value leaves the conclusions unchanged; Section~\ref{sec:more}), and, in the Bergman fit, no sensor lag.
 Because $\gamma$ and $p_3$ enter only through their product with $\SI$, the fitted sensitivity is a lumped gain.
+The second generator uses one distribution of Dalla Man parameters, and a Dalla Man fit to its own replica remains to be done.
 
 \paragraph{Assumed input error.}
 The logging error is lognormal with unit mean, and its coefficient of variation is assumed rather than measured in these cohorts.
@@ -32,15 +32,11 @@ Real logging error may be biased or depend on meal type; we apply one coefficien
 \paragraph{Replica design.}
 The fitted truths come from one random seed and the random truths from four, all reusing the \resCRandZeroTauN{} CGMacros meal schedules and noise estimates.
 The simulated sensor noise is first-order autoregressive with parameters estimated from real residuals, which also absorb model misfit.
-Each meal starts from an empty gut, although the median gap between logged meals is \resOverlapMedianGap\,h and \resOverlapWithinFour\% of gaps are shorter than $4$\,h; the replicas simulate isolated meals only, and a fit restricted to isolated meals leaves the conclusions unchanged (Section~\ref{sec:more}).
-
-\paragraph{Structural misspecification.}
-The second generator uses one distribution of Dalla Man parameters.
-A Dalla Man fit to its own replica and a wider generator distribution remain to be done.
+Each meal starts from an empty gut, although \resOverlapWithinFour\% of gaps between logged meals are shorter than $4$\,h; a fit restricted to isolated meals leaves the conclusions unchanged (Section~\ref{sec:more}).
 
 \paragraph{Search range and cohorts.}
-The trace profiles search a rectangle in $(\log\tau_1,\log p)$ that contains rate pairs outside the primary box; profiles restricted to the feasible rates used only the $15$-point procedure (Appendix~\ref{app:profile}).
-The cohorts are small, and the real CGMacros traces are interpolated, bin-averaged Dexcom readings; the fits and replicas use these bins rather than the irregular raw readings. Shanghai records its patients' medications, which the model omits, and CGMacros records none (results by HbA1c group are in Appendix~\ref{apx:main}).
+The trace profiles search a rectangle in $(\log\tau_1,\log p)$ that contains rate pairs outside the primary box (Appendix~\ref{app:profile}).
+The cohorts are small, and the fits and replicas use interpolated, bin-averaged CGMacros Dexcom readings rather than the raw ones. Shanghai records its patients' medications, which the model omits, and CGMacros records none (results by HbA1c group are in Appendix~\ref{apx:main}).
 Many Shanghai and standardized-meal estimates lie on a bound, Shanghai carbohydrates are estimated from free-text records, and CGMacros windows end at $180$\,min.
 
 \subsection{Conclusion}
@@ -50,7 +46,7 @@ In a Bergman-type glucose twin fitted to postprandial CGM data, simulated subjec
 The full trace recovered two combinations of those rates in simulations where the model and its inputs were exact.
 With carbohydrate logging error the estimates moved while the intervals stayed narrow, and bounded counts did not reveal it.
 Such parameters should be reported only with coverage checked under realistic input error, or as rankings compared with rankings read from the trace.
-Whether modeling the input error or a designed meal protocol restores calibrated timing is open.
+Modeling the input error with its level known recovered part of the coverage; whether an estimated error level or a designed meal protocol restores calibrated timing is open.
 
 \subsubsection*{Broader Impact Statement}
 The simulator studied here is a research model and is not validated for clinical use.

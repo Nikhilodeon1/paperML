@@ -318,9 +318,91 @@ def noise_fallbacks() -> dict | None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# R33: direction of the logging-error shift; R34: the error-aware likelihood; R35: ten seeds
+# ---------------------------------------------------------------------------------------------------------------------
+
+ALL_SEEDS = tuple(range(10))
+
+
+def sweep_block(rows: list[dict]) -> dict:
+    return {"n": len(rows), "cover": rules.n_covers(rows, TAU), "cover_p": rules.n_covers(rows, P),
+            "bounded": rules.n_bounded(rows, TAU), "shift": rules.shift(rows, TAU),
+            "width": rules.median_width(rows, TAU), "rank": rules.rank(rows, TAU)}
+
+
+def r33() -> dict | None:
+    names = {"mean": "rand0.75_s0", "median": "rand0.75_s0_median", "under": "rand0.75_s0_under",
+             "over": "rand0.75_s0_over"}
+    rows = {k: rules.complete_rows(v) for k, v in names.items()}
+    if any(r is None for r in rows.values()):
+        return None
+    out = {k: sweep_block(r) for k, r in rows.items()}
+    mean = out["mean"]["shift"]
+    out["under_logging_kept"] = out["median"]["shift"] < 0.5 * mean
+    out["over_logging_named"] = out["over"]["shift"] >= 2 / 3 * mean and out["under"]["shift"] <= 1 / 3 * mean
+    return out
+
+
+def r34() -> dict | None:
+    out = {}
+    for cv in ("0.25", "0.75"):
+        base, aware = rules.complete_rows(f"rand{cv}_s0"), rules.complete_rows(f"rand{cv}_s0_aware")
+        if base is None or aware is None:
+            return None
+        out[cv] = {"base": sweep_block(base), "aware": sweep_block(aware)}
+    gain = out["0.75"]["aware"]["cover"] - out["0.75"]["base"]["cover"]
+    out["gain_075"] = gain
+    out["verdict"] = ("restores" if out["0.75"]["aware"]["cover"] >= 38 else "partly" if gain >= 10 else "does not help")
+    return out
+
+
+def r35() -> dict:
+    """The R22 statements over every seed that has all three sweeps (four before R35, ten after)."""
+    seeds = {}
+    for seed in ALL_SEEDS:
+        blocks = {}
+        for cv, word in CVS:
+            rows = rules.complete_rows(f"rand{cv}_s{seed}")
+            if rows is None:
+                break
+            blocks[word] = sweep_block(rows)
+        else:
+            seeds[seed] = blocks
+    out = {"seeds": {str(k): v for k, v in seeds.items()}, "n_seeds": len(seeds)}
+    if not seeds:
+        return out
+    b = list(seeds.values())
+    out["near_nominal_every_seed"] = all(x["Zero"]["cover"] >= 41 for x in b)
+    out["coverage_falls_every_seed"] = all(x["ThreeQuarter"]["cover"] < x["Zero"]["cover"] for x in b)
+    out["bounded_falls_every_seed"] = all(x["ThreeQuarter"]["bounded"] < x["Zero"]["bounded"] for x in b)
+    for cv, word in CVS:
+        for key in ("cover", "cover_p", "bounded"):
+            values = [x[word][key] for x in b]
+            out[f"{word}_{key}_range"] = [min(values), max(values)]
+        out[f"{word}_shift_range"] = [min(x[word]["shift"] for x in b), max(x[word]["shift"] for x in b)]
+        out[f"{word}_rank_range"] = [min(x[word]["rank"] for x in b), max(x[word]["rank"] for x in b)]
+    pooled_ = {}
+    for cv, word in CVS:
+        hits, counts, table = 0, 0, {}
+        for seed in seeds:
+            for r in rules.complete_rows(f"rand{cv}_s{seed}"):
+                table.setdefault(r["subject_id"], []).append(rules.covers(r, TAU))
+        subjects = sorted(table)
+        h = np.array([sum(table[x]) for x in subjects], dtype=float)
+        c = np.array([len(table[x]) for x in subjects], dtype=float)
+        draws = np.random.default_rng(20261211).integers(0, len(subjects), size=(4000, len(subjects)))
+        shares = h[draws].sum(axis=1) / c[draws].sum(axis=1)
+        pooled_[word] = {"covers": int(h.sum()), "n": int(c.sum()), "share": float(h.sum() / c.sum()),
+                         "low": float(np.quantile(shares, 0.025)), "high": float(np.quantile(shares, 0.975))}
+    out["pooled_tau"] = pooled_
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 
 def outcomes() -> dict:
     return {"R27": r27(), "R28": r28(), "R29": r29(), "R30": r30(), "R31": r31(), "R32": r32(),
+            "R33": r33(), "R34": r34(), "R35": r35(),
             "noise": noise_fallbacks(), "residue": residue_baseline(), "noise_model": noise_before_after()}
 
 
@@ -436,11 +518,54 @@ def macros(result: dict | None = None) -> dict[str, str]:
             num(f"resNoise{lword}Rho", block[label]["rho"], ".2f")
         change = abs(block["final"]["sigma"] - block["pilot"]["sigma"]) / block["pilot"]["sigma"]
         num("resNoiseSigmaChangePct", 100 * change, ".1f")
+    if result.get("R33"):
+        for kind, kword in (("mean", "Mean"), ("median", "Median"), ("under", "Under"), ("over", "Over")):
+            b = result["R33"][kind]
+            num(f"resDir{kword}Shift", b["shift"], ".2f")
+            num(f"resDir{kword}Cover", b["cover"])
+            num(f"resDir{kword}Bounded", b["bounded"])
+            num(f"resDir{kword}PCover", b["cover_p"])
+            num(f"resDir{kword}Rank", b["rank"], ".2f")
+        num("resDirN", result["R33"]["mean"]["n"])
+    if result.get("R34"):
+        for cv, word in (("0.25", "Quarter"), ("0.75", "ThreeQuarter")):
+            for kind, kword in (("base", "Base"), ("aware", "Aware")):
+                b = result["R34"][cv][kind]
+                num(f"resAware{kword}{word}Cover", b["cover"])
+                num(f"resAware{kword}{word}PCover", b["cover_p"])
+                num(f"resAware{kword}{word}Bounded", b["bounded"])
+                num(f"resAware{kword}{word}Shift", b["shift"], ".2f")
+                num(f"resAware{kword}{word}Width", b["width"], ".2f")
+        num("resAwareGain", result["R34"]["gain_075"])
+        num("resAwareN", result["R34"]["0.75"]["aware"]["n"])
+    r35_ = result.get("R35") or {}
+    if r35_.get("n_seeds"):
+        num("resTenSeeds", r35_["n_seeds"])
+        for cv, word in CVS:
+            for key, kword in (("cover", "Cover"), ("cover_p", "PCover"), ("bounded", "Bounded")):
+                low, high = r35_[f"{word}_{key}_range"]
+                num(f"resTen{kword}{word}Min", low)
+                num(f"resTen{kword}{word}Max", high)
+            low, high = r35_[f"{word}_shift_range"]
+            num(f"resTenShift{word}Min", low, ".2f")
+            num(f"resTenShift{word}Max", high, ".2f")
+            low, high = r35_[f"{word}_rank_range"]
+            num(f"resTenRank{word}Min", low, ".2f")
+            num(f"resTenRank{word}Max", high, ".2f")
+            block = r35_["pooled_tau"][word]
+            num(f"resTenPool{word}Pct", 100 * block["share"], ".0f")
+            num(f"resTenPool{word}Low", 100 * block["low"], ".0f")
+            num(f"resTenPool{word}High", 100 * block["high"], ".0f")
+            num(f"resTenPool{word}N", block["n"])
+        num("resTenNearNominalSeeds", sum(x["Zero"]["cover"] >= 41 for x in r35_["seeds"].values()))
+        num("resTenFallsSeeds", sum(x["ThreeQuarter"]["cover"] < x["Zero"]["cover"] for x in r35_["seeds"].values()))
+        num("resTenBoundedFallsSeeds",
+            sum(x["ThreeQuarter"]["bounded"] < x["Zero"]["bounded"] for x in r35_["seeds"].values()))
     return m
 
 
 def report(result: dict) -> str:
-    lines = ["# Stage 5 rule outcomes (R27 to R32)", "", "Generated by `python -m evaluation.stage5`.", ""]
+    lines = ["# Stage 5 rule outcomes (R27 to R35)", "", "Generated by `python -m evaluation.stage5`.", ""]
     r27_ = result["R27"]
     lines += ["## R27 boundary and mixture cutoff", "",
               f"- coverage statements kept (random-truth exact tau1 coverage at the mixture cutoff >= 38 on every seed): "
@@ -462,7 +587,10 @@ def report(result: dict) -> str:
               "", "## R30 Fisher at 1e-10", "", "```", json.dumps(result.get("R30"), indent=1), "```",
               "", "## R31 diagnosis groups", "", "```", json.dumps(result["R31"], indent=1), "```",
               "", "## R32 meal-gap filter", "", "```", json.dumps(result["R32"], indent=1), "```",
-              "", f"Noise fallback: {result['noise']}", ""]
+              "", f"Noise fallback: {result['noise']}", "",
+              "## R33 direction of the logging-error shift", "", "```", json.dumps(result.get("R33"), indent=1), "```",
+              "", "## R34 error-aware likelihood", "", "```", json.dumps(result.get("R34"), indent=1), "```",
+              "", "## R35 seeds", "", "```", json.dumps(result.get("R35"), indent=1), "```", ""]
     return "\n".join(lines)
 
 

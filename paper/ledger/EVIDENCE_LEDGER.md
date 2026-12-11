@@ -1,8 +1,8 @@
 # Evidence ledger
 
-Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:53-0800, combined SHA-256 `48865bf6e430dc11e9fed097194d04ceae109c9ea56eb1df8812e1c717d9ead7`; repository commit `607e00d` when this file was generated. Every value below is a macro written from that index by `evaluation/make_macros.py`; the code that computes each macro is in `evaluation/paper_numbers.py` and the summaries under `results/`. The ledger lists the macros that the manuscript text uses.
+Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:53-0800, combined SHA-256 `48865bf6e430dc11e9fed097194d04ceae109c9ea56eb1df8812e1c717d9ead7`; repository commit `bf4d1f9` when this file was generated. Every value below is a macro written from that index by `evaluation/make_macros.py`; the code that computes each macro is in `evaluation/paper_numbers.py` and the summaries under `results/`. The ledger lists the macros that the manuscript text uses.
 
-863 macros used, 0 used but undefined.
+876 macros used, 0 used but undefined.
 
 | macro | value | analysis | used in |
 |---|---|---|---|
@@ -29,6 +29,16 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resAtTruthQuarterTauGridMedian` | 0.94 | phase 2 summary | app_results.tex |
 | `resAtTruthQuarterTauN` | 45 | phase 2 summary | sec_trace.tex |
 | `resAtTruthQuarterTauOverstates` | 4 | phase 2 summary | app_results.tex, sec_trace.tex |
+| `resAwareAwareQuarterCover` | 42 | phase 2 summary | sec_trace.tex |
+| `resAwareAwareThreeQuarterCover` | 27 | phase 2 summary | sec_trace.tex |
+| `resAwareAwareThreeQuarterPCover` | 33 | phase 2 summary | app_results.tex |
+| `resAwareAwareThreeQuarterShift` | 0.19 | phase 2 summary | sec_trace.tex |
+| `resAwareAwareThreeQuarterWidth` | 0.37 | phase 2 summary | app_results.tex |
+| `resAwareBaseQuarterCover` | 34 | phase 2 summary | sec_trace.tex |
+| `resAwareBaseThreeQuarterCover` | 13 | phase 2 summary | sec_trace.tex |
+| `resAwareBaseThreeQuarterPCover` | 22 | phase 2 summary | app_results.tex |
+| `resAwareBaseThreeQuarterWidth` | 0.27 | phase 2 summary | app_results.tex |
+| `resAwareN` | 45 | phase 2 summary | app_results.tex |
 | `resBasalCgmTraceShare` | 83 | phase 2 summary | sec_trace.tex |
 | `resBasalShanghaiTraceShare` | 63 | phase 2 summary | sec_trace.tex |
 | `resBasalShanghaiTraceShareFull` | 61 | phase 2 summary | sec_trace.tex |
@@ -352,9 +362,6 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCShanghaiRealTauInt` | 28 | phase 2 summary | sec_trace.tex |
 | `resCalOneCoverCalibrated` | 17 | phase 2 summary | sec_trace.tex |
 | `resCalOneCoverNaive` | 10 | phase 2 summary | sec_trace.tex |
-| `resCalOneQuarterCoverNaive` | 37 | phase 2 summary | sec_trace.tex |
-| `resCalOneShiftCalibrated` | 0.14 | phase 2 summary | sec_trace.tex |
-| `resCalOneShiftNaive` | 0.24 | phase 2 summary | sec_trace.tex |
 | `resCalQuarterGapMax` | 0.00 | phase 2 summary | app_results.tex |
 | `resCalQuarterGapWithin` | 45 | phase 2 summary | app_results.tex |
 | `resCalQuarterMedianLr` | 1.0 | phase 2 summary | app_results.tex |
@@ -367,9 +374,6 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resCalZeroCoverCalibrated` | 21 | phase 2 summary | sec_trace.tex |
 | `resCalZeroCoverExact` | 43 | phase 2 summary | sec_trace.tex |
 | `resCalZeroCoverNaive` | 13 | phase 2 summary | sec_trace.tex |
-| `resCalZeroQuarterCoverNaive` | 34 | phase 2 summary | sec_trace.tex |
-| `resCalZeroShiftCalibrated` | 0.16 | phase 2 summary | sec_trace.tex |
-| `resCalZeroShiftNaive` | 0.21 | phase 2 summary | sec_trace.tex |
 | `resCentroidBounded` | 7 | phase 2 summary | sec_trace.tex |
 | `resCentroidInterior` | 31 | phase 2 summary | sec_trace.tex |
 | `resCentroidReplicaCovers` | 44 | phase 2 summary | sec_trace.tex |
@@ -427,6 +431,15 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resDiffGradThreeVsPersonalMean` | -232 | H7-H9, CGMacros prediction (phase 2) | app_results.tex, app_setting.tex, sec_results.tex |
 | `resDiffGradThreeVsPersonalMeanHigh` | -97 | H7-H9, CGMacros prediction (phase 2) | app_results.tex, sec_results.tex |
 | `resDiffGradThreeVsPersonalMeanLow` | -398 | H7-H9, CGMacros prediction (phase 2) | app_results.tex, sec_results.tex |
+| `resDirMeanCover` | 13 | phase 2 summary | app_results.tex |
+| `resDirMeanShift` | 0.21 | phase 2 summary | app_results.tex, sec_trace.tex |
+| `resDirMedianCover` | 2 | phase 2 summary | app_results.tex |
+| `resDirMedianShift` | 0.31 | phase 2 summary | app_results.tex |
+| `resDirN` | 45 | phase 2 summary | app_results.tex |
+| `resDirOverCover` | 4 | phase 2 summary | app_results.tex |
+| `resDirOverShift` | 0.24 | phase 2 summary | app_results.tex, sec_trace.tex |
+| `resDirUnderCover` | 30 | phase 2 summary | app_results.tex |
+| `resDirUnderShift` | -0.10 | phase 2 summary | app_results.tex, sec_trace.tex |
 | `resDmBoundedKabs` | 0 | H22, second model class (phase 9) | app_results.tex |
 | `resDmBoundedKmax` | 0 | H22, second model class (phase 9) | app_results.tex |
 | `resDmBoundedKmin` | 0 | H22, second model class (phase 9) | app_results.tex |
@@ -647,7 +660,7 @@ Frozen result index: `results/index.json`, 14712 files, frozen 2026-12-09T17:41:
 | `resNoiseQuarterIaucSI` | 49 | H24, noise-scaled replica (phase 11) | sec_results.tex |
 | `resNoiseSigmaChangePct` | 0.1 | H24, noise-scaled replica (phase 11) | app_results.tex |
 | `resOverlapGaps` | 1595 | phase 2 summary | app_results.tex |
-| `resOverlapMedianGap` | 4.8 | phase 2 summary | app_results.tex, sec_discussion.tex, sec_results.tex |
+| `resOverlapMedianGap` | 4.8 | phase 2 summary | app_results.tex, sec_results.tex |
 | `resOverlapWithinFour` | 37 | phase 2 summary | app_results.tex, sec_discussion.tex, sec_results.tex |
 | `resOverlapWithinFourHigh` | 39 | phase 2 summary | app_results.tex |
 | `resOverlapWithinFourLow` | 35 | phase 2 summary | app_results.tex |

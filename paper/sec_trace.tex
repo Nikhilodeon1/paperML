@@ -21,7 +21,7 @@ Shanghai ($N=\resCohortShanghaiSubjects$) & \resCShanghaiRealTauInt & \resCShang
 standardized meal ($N=\resCohortHallSubjects$) & \resCHallRealTauInt & \resCHallRealTauBdInt & \resCHallRealPInt & \resCHallRealPBdInt \\
 \bottomrule
 \end{tabular}
-\caption{Subjects whose $95\%$ profile interval for $\tau_1$ or $p$ is bounded under the full trace. An estimate is interior when it lies more than $1\%$ of the box from both edges, and only interior estimates can have a bounded interval. The standardized-meal cohort has fewer than $10$ interior estimates for $\tau_1$, so we report counts for it and no fraction.}
+\caption{Subjects whose $95\%$ profile interval for $\tau_1$ or $p$ is bounded under the full trace. An estimate is interior when it lies more than $1\%$ of the box from both edges, and only interior estimates can have a bounded interval. The standardized-meal cohort has fewer than $10$ interior estimates for $\tau_1$, so it has counts only.}
 \label{tab:coords}
 \end{table}
 
@@ -50,11 +50,13 @@ With fitted truths the $\tau_1$ width grows slightly, from \resCFitZeroTauWidth{
 At the larger error the typical shift therefore exceeds half the typical width.
 The likelihood treats the logged load as exact, so the interval reflects sensor noise and has no term for the input error.
 
-\paragraph{Calibrating the logged load recovers only part of the coverage.}
-Part of the shift could come from typical under-logging, because a unit-mean multiplier has a median below one.
-We replaced each logged load by its conditional expectation given the error level, which we took as known (regression calibration; a best case for the remedy).
-At a CV of $0.75$ this raises the number of intervals for $\tau_1$ that contain the truth from \resCalZeroCoverNaive{} to \resCalZeroCoverCalibrated{} of \resRealIaucN{} on seed~$0$ and from \resCalOneCoverNaive{} to \resCalOneCoverCalibrated{} on seed~$1$, against \resCalZeroCoverExact{} with exact carbohydrate, and lowers the median signed log error from \resCalZeroShiftNaive{} to \resCalZeroShiftCalibrated{} and from \resCalOneShiftNaive{} to \resCalOneShiftCalibrated.
-At a CV of $0.25$ it leaves the count unchanged (\resCalZeroQuarterCoverNaive{} and \resCalOneQuarterCoverNaive{} on the two seeds).
+\paragraph{Over-logged meals drive the shift; modeling the load error helps in part.}
+Applying the CV-$0.75$ error on seed~$0$ only to meals whose multiplier exceeds one gives a median signed log error of \resDirOverShift{} for $\tau_1$, close to the \resDirMeanShift{} of the full error, and applying it only to the others gives \resDirUnderShift{} (Appendix~\ref{apx:direction}).
+We read this as a load logged too large predicting too high a peak, which slower absorption lowers.
+Two remedies treat the load as uncertain, each with the error level known (a best case; Appendix~\ref{app:spec}).
+Regression calibration replaces each logged load by its conditional expectation.
+At a CV of $0.75$ it raises the number of $\tau_1$ intervals that contain the truth from \resCalZeroCoverNaive{} to \resCalZeroCoverCalibrated{} of \resRealIaucN{} on seed~$0$ and from \resCalOneCoverNaive{} to \resCalOneCoverCalibrated{} on seed~$1$, against \resCalZeroCoverExact{} with exact carbohydrate, and leaves the count unchanged at $0.25$.
+An error-aware likelihood, which averages each meal's likelihood over the load multiplier, raises it on seed~$0$ from \resAwareBaseThreeQuarterCover{} to \resAwareAwareThreeQuarterCover{} at $0.75$ and from \resAwareBaseQuarterCover{} to \resAwareAwareQuarterCover{} at $0.25$, by widening the intervals while the shift stays at \resAwareAwareThreeQuarterShift.
 
 The order of subjects survives better than the coverage does (Figure~\ref{fig:cvsweep}d, h).
 Two model-free features of the same replica traces rank subjects as a baseline: the median time to the glucose peak and the median excursion centroid over each subject's meals.
