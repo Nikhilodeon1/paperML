@@ -131,3 +131,39 @@ python -m evaluation.stage2_queue --pod 5
 
 Then merge the results into `paperML/results` and tell me. Not coded at all: the Dalla Man self-replica, fitted
 truths taken from the trace fit, and sensor-resolution noise in the replicas.
+
+### Colab cell for the 18 extra-seed sweeps (R35), three windows
+
+The laptop runs the five R33/R34 sweeps. The 18 seed sweeps go to three Colab CPU windows. In each window, mount
+Drive first:
+
+```python
+from google.colab import drive; drive.mount('/content/drive')
+```
+
+Then run this cell, changing only `W` (1, 2 or 3):
+
+```bash
+%%bash
+W=1
+SKIP=rand0.75_s0_median,rand0.75_s0_under,rand0.75_s0_over,rand0.75_s0_aware,rand0.25_s0_aware
+cd /content
+[ -d paperML ] || git clone -q https://github.com/Nikhilodeon1/paperML.git
+cd paperML
+pkill -f stage2_queue; pkill -f evaluation.runner; pkill -f multiprocessing; sleep 5
+git fetch -q origin cleanup && git checkout -q -f FETCH_HEAD && git log -1 --oneline
+pip install -q -r requirements-aistats.txt || pip install -q "jax[cpu]==0.11.0" diffrax equinox optax scipy scikit-learn numpy pandas
+tar xzf a4_fisher.tgz
+python -m evaluation.cohort_cache verify
+mkdir -p logs
+A=/content/drive/MyDrive/stage2_pod5_skip_w${W}of3_results.tgz
+if [ -f $A ]; then echo "restoring saved results"; tar xzf $A --wildcards 'results/*'; fi
+find results -name '*.claim' -delete; find results -name 'worker*.heartbeat' -delete
+nohup python -m evaluation.stage2_queue --pod 5 --window $W --of 3 --skip $SKIP --workers $(nproc --all) > logs/stage5.out 2>&1 &
+sleep 60; tail -n 4 logs/stage5.out
+```
+
+Good output: the commit shown is the one in my last message, the cohort checks say `ok`, and a line starts with
+`=== ... [1/6]`. Each window saves `stage2_pod5_skip_w<W>of3_results.tgz` to Drive every 10 minutes and after each
+sweep; rerunning the same cell after a disconnect resumes. Progress: `!tail -n 3 /content/paperML/logs/stage5.out`.
+When all three print `DONE`, download the three archives into `paperML/` and tell me.
